@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {Gateway,DEVNET} from '../packages/sdk/dist/index.js';
+import {listTools,invoke,asMcpResult,localGateway} from '../packages/transport/tools.mjs';
+import {mock,account,system,address} from './fixtures/rpc.mjs';
+const base={schema_version:1,network:DEVNET};
+const cli=(args,input)=>spawnSync(process.execPath,['packages/cli/index.mjs',...args],{encoding:'utf8',input,timeout:5000});
+test('T11 tool discovery exposes exactly seven shared schemas and no write routes',()=>{const tools=listTools();assert.deepEqual(tools.map(t=>t.name),['protocol_info','inspect','discover','simulate','build_self_test','verify_self_test','prepare_feedback']);for(const t of tools){assert.equal(t.inputSchema.additionalProperties,false);assert.equal(t.annotations.readOnlyHint,true);}});
+test('T11 offline CLI protocol_info matches SDK',async()=>{const r=cli(['protocol_info']);assert.equal(r.status,0);assert.equal(r.stderr,'');const a=JSON.parse(r.stdout),b=await invoke(localGateway(),'protocol_info',base);assert.deepEqual({...a,usage:{...a.usage,elapsed_ms:0}},{...b,usage:{...b.usage,elapsed_ms:0}});});
+test('T11 CLI invalid JSON and invalid address are JSON errors with zero RPC',()=>{for(const r of [cli(['inspect','0']),cli(['inspect','--stdin'],'{'),cli(['inspect','--stdin'],JSON.stringify({...base,target:address,extra:true}))]){assert.equal(r.status,1);const out=JSON.parse(r.stdout);assert.equal(out.error.code,'INVALID_INPUT');assert.equal(out.usage.rpc_calls,0);}});
+test('T11 MCP adapter keeps evidence and partial/error semantics',async()=>{const m=mock({getAccountInfo:account(system)});const g=new Gateway({fetcher:m.fetcher});const out=await invoke(g,'inspect',{...base,target:address});assert.equal(out.status,'ok');const res=asMcpResult(out);assert.deepEqual(JSON.parse(res.content[0].text),res.structuredContent);assert.equal(res.isError,false);const e=asMcpResult(await invoke(g,'inspect',{...base,target:'0'}));assert.equal(e.isError,true);assert.equal(e.structuredContent.usage.rpc_calls,0);});

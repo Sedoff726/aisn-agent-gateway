@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22.16.0 <23 || >=24.14.0 <25"
+  },
+  "name": "aisn-agent-gateway-devnet",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "node packages/cli/index.mjs",
+    "inspect": "node packages/cli/index.mjs inspect",
+    "mcp": "node packages/mcp/server.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:core": "npm run build && node --test tests/sdk.test.mjs tests/transport.test.mjs",
+    "test:mcp": "npm run build && node --test tests/mcp.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0-alpha",
+  "workspaces": [
+    "packages/sdk"
+  ]
+}

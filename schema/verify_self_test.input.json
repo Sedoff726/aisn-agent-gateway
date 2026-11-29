@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verify_self_test input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "network": {
+      "const": "solana-devnet"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 88,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+    },
+    "expected_signer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+    },
+    "expected_challenge": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "network",
+    "signature"
+  ]
+}

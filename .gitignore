@@ -1,0 +1,13 @@
+node_modules/
+packages/sdk/dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keypair*.json
+*.self-test.json
+local-state/
+__pycache__/
+*.zip
+*.zip.sha256

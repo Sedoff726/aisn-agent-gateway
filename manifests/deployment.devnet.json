@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "network": "solana-devnet",
+  "status": "deployed",
+  "program_id": "9PBRJEZTS19UiU9XtgLfa4nmERPtBCHn98thUnxdBeQv",
+  "deployment_epoch": "2026-11-29T10:04:44Z",
+  "deployment_signature": "2Y23LdQfqMcpaNukCZjaKzqX7Yj7Qi8jNd5LdztB3k8QjDH1FXfXfB7ka627xBG2q4Q1dDJvUYVM5qHYAeky9ztR",
+  "program_sha256": "4670ac9f5cc03c415ed32f269f44dde498d025d811938f8705f8103d92586873",
+  "deployment_slot": 527551230,
+  "programdata_address": "GTztrmcu9ovZ1bSuhcjT7parenBghXhgZNddMm3dvUpF",
+  "verification": "operator_provided_finalized_cli_and_byte_comparison",
+  "initial_program_sha256": "858a2312bae1c83fb187502bfb2a7d483637737ed3bef8681504fae835405894",
+  "initial_solana_program_sdk": "2.2.0",
+  "solana_program_sdk": "6.0.0",
+  "upgrades": [
+    {
+      "signature": "F3Pq1S9XsjKSx51rRbCDsBVx4fUwqa94DMAfMXH6GBxZmz7ZTWdhjrBYyr9gqcZf2Qu73qzGqTUy2nczEVdbR4b",
+      "slot": 527635136,
+      "epoch": "2026-11-29T15:41:12Z",
+      "solana_program_sdk": "6.0.0",
+      "program_sha256": "4670ac9f5cc03c415ed32f269f44dde498d025d811938f8705f8103d92586873",
+      "elf_bytes": 26712,
+      "programdata_payload_bytes": 29072,
+      "zero_padding_bytes": 2360,
+      "programdata_payload_sha256": "305d69be4d6f21599fdfa097b9f242a26489bb42fd902a22d29880e979e036de",
+      "verification": "operator_provided_finalized_rpc_and_byte_comparison"
+    }
+  ]
+}

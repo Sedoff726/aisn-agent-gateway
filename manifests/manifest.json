@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "name": "AISN Agent Gateway",
+  "version": "0.1.0-alpha",
+  "status": "public-release-candidate",
+  "network": "solana-devnet",
+  "program_id": "9PBRJEZTS19UiU9XtgLfa4nmERPtBCHn98thUnxdBeQv",
+  "authentication": {
+    "read": "none",
+    "self_test": "unsigned_build_only"
+  },
+  "pricing": {
+    "protocol_fee": "0",
+    "network_fee": "devnet_SOL_on_separately_authorized_submission"
+  },
+  "capabilities": [
+    "protocol_info",
+    "inspect",
+    "discover",
+    "simulate",
+    "build_self_test",
+    "verify_self_test",
+    "prepare_feedback"
+  ],
+  "safety": {
+    "mainnet_execution": false,
+    "custodial": false,
+    "private_key_collection": false,
+    "transaction_submission": false
+  },
+  "telemetry": {
+    "offchain_default": "off",
+    "onchain_events": "public_on_submission"
+  },
+  "transports": {
+    "cli": "packages/cli/index.mjs",
+    "mcp_stdio": "packages/mcp/server.mjs",
+    "local_cli_launcher": "aisn",
+    "python_read_only": "clients/python/aisn_read.py"
+  },
+  "local_operator_commands": [
+    "environment",
+    "wallet",
+    "bootstrap",
+    "funding",
+    "self-test"
+  ],
+  "local_operator_self_test": {
+    "network": "solana-devnet",
+    "approval_required": true,
+    "canonical_only": true,
+    "max_estimated_fee_lamports": 10000,
+    "automatic_resubmission": false,
+    "not_mcp_tool": true
+  },
+  "python_read_only": {
+    "operations": [
+      "environment",
+      "probe",
+      "inspect-account"
+    ],
+    "sdk_envelope_compatible": false,
+    "max_rpc_calls": 2,
+    "signing": false,
+    "submission": false
+  },
+  "runtime_check": {
+    "entrypoint": "scripts/runtime-check.mjs",
+    "network_calls": false,
+    "live_writes": false,
+    "host_certification": false
+  },
+  "feedback": {
+    "automatic_submission": false,
+    "repository_url": null,
+    "report_schema": "schema/feedback.report.json",
+    "public_posting_requires_separate_approval": true,
+    "max_report_bytes": 4096,
+    "telemetry": false
+  }
+}

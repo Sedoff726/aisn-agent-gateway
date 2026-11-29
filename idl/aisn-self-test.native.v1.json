@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "format": "aisn-native-interface-v1",
+  "program_id": null,
+  "instruction": {
+    "name": "self_test",
+    "data_length": 18,
+    "fields": [
+      {"name":"opcode","offset":0,"type":"u8","constant":0},
+      {"name":"version","offset":1,"type":"u8","constant":1},
+      {"name":"challenge","offset":2,"type":"bytes","length":16}
+    ],
+    "accounts": [{"name":"signer","index":0,"is_signer":true,"is_writable":false}],
+    "account_count": 1,
+    "effects": {"account_writes":false,"cpi":false,"transfers":false,"network_fee_only":true},
+    "errors": {"invalid_data":"InvalidInstructionData","unsupported_version":{"Custom":1},"invalid_account_count":{"Custom":2},"missing_signature":"MissingRequiredSignature"}
+  },
+  "event": {
+    "name":"AISN_SELF_TEST_V1",
+    "transport":"program_log",
+    "pattern":"^Program log: AISN_SELF_TEST_V1 signer=[1-9A-HJ-NP-Za-km-z]+ version=1 challenge=[0-9a-f]{32}$",
+    "challenge_encoding":"lowercase_hex",
+    "verification":"Finalized successful transaction, program invocation context, matching instruction data and signer; log text alone is insufficient."
+  }
+}

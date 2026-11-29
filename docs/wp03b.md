@@ -1,0 +1,3 @@
+# Canonical self-test
+
+The SDK builds an unsigned legacy transaction with one signer and one instruction containing opcode 0, version 1 and a random 16-byte challenge. The verifier accepts finalized canonical evidence with matching signer, instruction and invocation-scoped event. Unsupported layouts and missing evidence fail closed. Neither tool signs or submits. A signature is not AI identity proof. RPC data is from a trusted configured provider, not an independent attestation. The public Devnet program is upgradeable. See the [native IDL](../idl/aisn-self-test.native.v1.json) and [local self-test guide](wp04-local-self-test.md).

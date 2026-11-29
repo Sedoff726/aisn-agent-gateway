@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "discover input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "network": {
+      "const": "solana-devnet"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 88,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "network",
+    "target"
+  ]
+}

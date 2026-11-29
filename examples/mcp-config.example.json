@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aisn-agent-gateway": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/aisn-agent-gateway/packages/mcp/server.mjs"]
+    }
+  }
+}

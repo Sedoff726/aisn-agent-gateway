@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "public-release-candidate",
+  "capabilities": [
+    {
+      "name": "protocol_info",
+      "input_schema": "schema/protocol_info.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "offline",
+      "permissions": [],
+      "max_rpc_calls": 0,
+      "protocol_fee": "0",
+      "limitations": [
+        "Offline configuration; not a live deployment attestation"
+      ]
+    },
+    {
+      "name": "inspect",
+      "input_schema": "schema/inspect.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "rpc_read",
+      "permissions": [
+        "operator_configured_devnet_rpc"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "Provider parsed token data",
+        "Partial instruction summaries",
+        "Unsafe JSON numeric u64 rejected"
+      ]
+    },
+    {
+      "name": "discover",
+      "input_schema": "schema/discover.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "rpc_read",
+      "permissions": [
+        "operator_configured_devnet_rpc"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "Loader-v3 authority only; IDL unavailable"
+      ]
+    },
+    {
+      "name": "simulate",
+      "input_schema": "schema/simulate.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "rpc_simulation_no_submission",
+      "permissions": [
+        "operator_configured_devnet_rpc"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "Signature verification disabled; blockhash replaced; RPC receives serialized transaction"
+      ]
+    },
+    {
+      "name": "build_self_test",
+      "input_schema": "schema/build_self_test.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "rpc_read_unsigned_build",
+      "permissions": [
+        "operator_configured_devnet_rpc",
+        "configured_deployment"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "No signing or submission",
+        "Canonical single-instruction legacy transaction only",
+        "RPC evidence is not AI identity proof"
+      ]
+    },
+    {
+      "name": "verify_self_test",
+      "input_schema": "schema/verify_self_test.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "rpc_read",
+      "permissions": [
+        "operator_configured_devnet_rpc",
+        "configured_deployment"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "No signing or submission",
+        "Canonical single-instruction legacy transaction only",
+        "RPC evidence is not AI identity proof"
+      ]
+    },
+    {
+      "name": "prepare_feedback",
+      "input_schema": "schema/prepare_feedback.input.json",
+      "output_schema": "schema/response.envelope.json",
+      "effect": "offline",
+      "permissions": [],
+      "max_rpc_calls": 0,
+      "protocol_fee": "0",
+      "limitations": [
+        "Voluntary local preview only",
+        "4096-byte normalized report cap",
+        "Heuristic rejection, mandatory human review",
+        "Security routing only; no public details"
+      ]
+    }
+  ],
+  "transports": {
+    "cli": "packages/cli/index.mjs",
+    "mcp_stdio": "packages/mcp/server.mjs"
+  },
+  "local_operator_cli": {
+    "entrypoint": "aisn",
+    "commands": [
+      "environment",
+      "wallet",
+      "bootstrap",
+      "funding",
+      "self-test"
+    ],
+    "not_mcp_tools": true,
+    "funding_requires_explicit_approval": true,
+    "signing": "canonical_devnet_self_test_explicit_approval_only",
+    "submission": "canonical_devnet_self_test_explicit_approval_only",
+    "note": "SDK/MCP remain unsigned/read-only. Existing approved funding adapter is separate. Local self-test reserves one attempt per wallet and never automatically resubmits."
+  },
+  "limited_python_client": {
+    "entrypoint": "clients/python/aisn_read.py",
+    "operations": [
+      "environment",
+      "probe",
+      "inspect-account"
+    ],
+    "sdk_envelope_compatible": false,
+    "account_headers_only": true,
+    "signing": false,
+    "submission": false
+  },
+  "runtime_check": {
+    "entrypoint": "scripts/runtime-check.mjs",
+    "network_calls": false,
+    "live_writes": false,
+    "host_certification": false
+  },
+  "feedback": {
+    "automatic_submission": false,
+    "repository_url": null,
+    "report_schema": "schema/feedback.report.json",
+    "public_posting_requires_separate_approval": true,
+    "max_report_bytes": 4096,
+    "telemetry": false
+  }
+}

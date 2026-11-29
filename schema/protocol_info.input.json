@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "protocol_info input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "network": {
+      "const": "solana-devnet"
+    }
+  },
+  "required": [
+    "schema_version",
+    "network"
+  ]
+}

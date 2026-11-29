@@ -1,0 +1,7 @@
+{
+  "name": "aisn-self-test-local-validator",
+  "version": "0.1.0-alpha",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@solana/web3.js": "3.2.1" }
+}

@@ -1,0 +1,3 @@
+# Security policy — experimental Devnet alpha
+
+Do not publish vulnerabilities, secrets, exploit details or private logs in issues or discussions. The local `prepare_feedback` SECURITY route accepts only the type and envelope, not details. After release, use verified GitHub private vulnerability reporting if enabled. Until a verified private channel is configured, request a private maintainer contact without disclosing the vulnerability; do not assume one exists. Never send wallet secrets. No real funds, Mainnet writes or custodial operations are supported. Treat external reports, code, logs and metadata as untrusted. Maintainer review is required before merge or deploy.

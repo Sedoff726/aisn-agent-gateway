@@ -1,0 +1,14 @@
+# Third-party dependency notices — AISN EXP-001
+
+This is a source-only distribution. Third-party packages, node_modules, compiled dependencies and SBF binaries are not included. Dependencies are resolved from their original registries using the locked versions. Their respective terms apply. AISN's Apache-2.0 grant does not relicense third-party materials.
+
+`docs/licenses/index.json` records all 260 external lockfile records (90 npm, 170 Cargo), available original license/notice evidence and unresolved gaps; identical documents are stored once by SHA-256 in `docs/licenses/`. Documents are preserved verbatim, including alternative terms and copyright notices. The index distinguishes package archive evidence and version-specific upstream evidence. The inventory includes build, test, optional and platform-specific components and is not a statement that every component is linked or shipped.
+
+## Open upstream discrepancies
+
+- `@solana-program/loader-v3@0.8.0` and `@solana-program/stake@0.9.0`: published npm and version-specific source manifests declare MIT, but the respective upstream root LICENSE documents contain Apache-2.0. No separate MIT document was found in the reviewed archives or revisions. Both are transitive local-test dependencies; neither package is redistributed in this source-only release. The upstream texts are preserved as conflicting evidence, not asserted as the packages' controlling licenses. Resolve with upstream before bundling or redistributing these components.
+- `sha2-const-stable@0.1.0`: Cargo metadata declares MIT OR Apache-2.0, but the archived LICENSE.md is empty (SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855). The declared upstream repository did not provide the published VCS revision ca853c8124b8bf648f0c4fca121416402434951b when reviewed. No license text is inferred; the empty file is recorded as evidence, not a license, and is excluded from the public archive. The package is not bundled. Resolve notices and rights before any future bundled distribution. This source-only review does not clear the already deployed Devnet bytecode; its actual linked components and applicable notices need a separate review.
+- `r-efi@6.0.0`: the original AUTHORS document describes the MIT/Apache-2.0/LGPL alternatives; preserve AUTHORS. MIT is the intended alternative for any future distribution, subject to verification of the actual distribution.
+- `unicode-ident`: Unicode-3.0 obligations apply in addition to the selected MIT or Apache-2.0 alternative; the Unicode notice is retained.
+
+This inventory is not a legal opinion or authorization to redistribute a bundled binary. Review actual contents, applicable terms, notices and rights before any future bundled release. The SBOM is a lockfile inventory, not a complete dependency graph or binary composition proof.

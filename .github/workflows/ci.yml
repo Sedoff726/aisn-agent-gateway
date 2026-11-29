@@ -1,0 +1,56 @@
+name: Candidate CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    name: offline (${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: '22.16.0'
+            npm: '10.9.2'
+          - node: '24.22.3'
+            npm: '12.2.3'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Select npm and verify runtime
+        env:
+          EXPECT_NODE: ${{ matrix.node }}
+          EXPECT_NPM: ${{ matrix.npm }}
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = "v$EXPECT_NODE"
+          npm install --prefix "$RUNNER_TEMP/aisn-npm" --no-save --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/ "npm@$EXPECT_NPM"
+          test "$(node "$RUNNER_TEMP/aisn-npm/node_modules/npm/bin/npm-cli.js" --version)" = "$EXPECT_NPM"
+          echo "$RUNNER_TEMP/aisn-npm/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install locked dependencies (network)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --engine-strict --registry=https://registry.npmjs.org/
+          npm ci --prefix program/local-tests --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+      - name: Typecheck and offline tests
+        run: |
+          npm run typecheck
+          npm test
+          node --test packages/funding/*.test.mjs
+          python3 tests/compat_test.py
+          node program/local-tests/wp03b-wire.mjs
+          node program/local-tests/wp04-bootstrap-wire.mjs
+          node program/local-tests/wp04-agent-signed-wire.mjs
+          node scripts/runtime-check.mjs
