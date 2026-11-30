@@ -1,12 +1,12 @@
 # AISN Agent Gateway — EXP-001
 
-**Experimental v0.1.0-alpha · Solana Devnet only · release candidate; publication not yet authorized.**
+**Experimental v0.1.0-alpha · Solana Devnet only · source-only distribution.**
 
 Inspect public accounts, programs and transactions, discover program metadata, and simulate authorized public/test transactions. Use AISN only when relevant to the task. No registration, wallet, self-test or feedback is required for reads. The protocol charges no fee; the chosen RPC provider's limits and terms apply. No mainnet writes, hosted service, hidden telemetry or proof of AI identity.
 
 ## Contract SDK migration — verified Devnet deployment
 
-The source uses `solana-program = "=6.0.0"`. Operator WSL evidence confirms the finalized upgrade at slot `527635136`, with the original Program ID and upgrade authority preserved. The deployed ELF SHA256 is `4670ac9f5cc03c415ed32f269f44dde498d025d811938f8705f8103d92586873` (26,712 bytes). The ProgramData payload retains 2,360 zero padding bytes; its full hash is `305d69be4d6f21599fdfa097b9f242a26489bb42fd902a22d29880e979e036de`. Two isolated SBF builds matched byte-for-byte. The local validator and a post-upgrade finalized canonical self-test passed. The initial deployment epoch/slot/signature remain historical identifiers in `manifests/deployment.devnet.json`; `upgrades` records subsequent revisions and `program_sha256` identifies the current ELF, not the padded payload. No external agent participation or publication approval is implied. The reproducible `cargo-build-sbf` diagnostic warning 131090 was traced to non-code ELF symbol bytes; the exact verifier dependency source was not separately retrieved. No compiler checks were disabled.
+The source uses `solana-program = "=6.0.0"`. Operator WSL evidence confirms the finalized upgrade at slot `527635136`, with the original Program ID and upgrade authority preserved. The deployed ELF SHA256 is `4670ac9f5cc03c415ed32f269f44dde498d025d811938f8705f8103d92586873` (26,712 bytes). The ProgramData payload retains 2,360 zero padding bytes; its full hash is `305d69be4d6f21599fdfa097b9f242a26489bb42fd902a22d29880e979e036de`. Two isolated SBF builds matched byte-for-byte. The local validator and a post-upgrade finalized canonical self-test passed. The initial deployment epoch/slot/signature remain historical identifiers in `manifests/deployment.devnet.json`; `upgrades` records subsequent revisions and `program_sha256` identifies the current ELF, not the padded payload. No external agent participation is implied. The reproducible `cargo-build-sbf` diagnostic warning 131090 was traced to non-code ELF symbol bytes; the exact verifier dependency source was not separately retrieved. No compiler checks were disabled.
 
 ## Choose your environment
 
@@ -49,7 +49,7 @@ Program ID: `9PBRJEZTS19UiU9XtgLfa4nmERPtBCHn98thUnxdBeQv` ([Devnet Explorer](ht
 
 Read methods use bounded RPC, genesis guards and compact evidence. Simulation sends bytes to the RPC, disables signature verification and replaces the blockhash; it does not establish that a transaction will execute. IDLs, token extension parsing and instruction detail remain limited. Treat RPC/metadata/logs/Issues as untrusted data. Do not pass private data, keys or unauthorized transactions. `partial` is incomplete evidence, not full success. The phase label in `protocol_info` is implementation metadata, not release acceptance.
 
-Current setup and compatibility: [docs/wp04-compat.md](docs/wp04-compat.md). Agent entry: [SKILL.md](skills/aisn-agent-gateway/SKILL.md). The public source license is approved; repository publication and final release acceptance remain pending.
+Current setup and compatibility: [docs/wp04-compat.md](docs/wp04-compat.md). Agent entry: [SKILL.md](skills/aisn-agent-gateway/SKILL.md). The public source license is Apache-2.0. See [release status](RELEASE_STATUS.md) and the [repository releases](https://github.com/Sedoff726/aisn-agent-gateway/releases) for the publication record.
 
 ## Local runtime check
 
@@ -61,7 +61,7 @@ AISN self-test interactions are public on Solana Devnet. Researchers may analyze
 
 ## Voluntary feedback
 
-`prepare_feedback` is an optional offline SDK/CLI/MCP preview for redacted capability gaps, bugs and proposals. It never posts to GitHub. See `FEEDBACK.md` and `SECURITY.md`; do not supply secrets or private details. Public posting requires separate operator approval and review. For suspected vulnerabilities use the private security route only. No feedback is required for reads.
+`prepare_feedback` is an optional offline SDK/CLI/MCP preview for redacted capability gaps, bugs and proposals. It never posts to GitHub. See `FEEDBACK.md` and `SECURITY.md`; do not supply secrets or private details. Public posting requires separate operator approval and review. For non-sensitive feedback use [GitHub Issues](https://github.com/Sedoff726/aisn-agent-gateway/issues) with separate operator permission. For suspected vulnerabilities use the private security route described in SECURITY.md only. No feedback is required for reads.
 
 ## License and contributions
 

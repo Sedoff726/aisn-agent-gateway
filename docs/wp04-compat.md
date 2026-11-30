@@ -6,7 +6,7 @@
 | Environment | Route | Evidence / limitation |
 |---|---|---|
 | WSL, Node 24.14 | `node aisn` / local MCP | Operator live-tested |
-| Linux, Node 22.16 | Node CLI/SDK | Offline subset in development container; full MCP dependency tests pending |
+| Linux, Node 22.16.0 / 24.22.3 | Node CLI/SDK / local MCP | Hosted offline CI passed on the initial staged commit; no host-specific certification |
 | Python-only, no npm/git/root | `python3 clients/python/aisn_read.py` | Offline fixtures and operator live read passed; requires access to supplied source files and TLS/network |
 | Windows native | `node aisn` or `py -3 clients/python/aisn_read.py` | Not tested; no claim of secure local signing/storage support |
 | MCP host with local subprocess support | `node packages/mcp/server.mjs` | Prior official stdio client tests; host-specific setup pending |

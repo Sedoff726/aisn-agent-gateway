@@ -1,5 +1,18 @@
-# Release candidate — not approved for publication
+# AISN EXP-001 — v0.1.0-alpha release status
 
-This distribution is an offline review candidate, not an announced release. The project owner approved Apache-2.0 for this public source-only distribution. Repository location and verified private security contact remain required before publication. Dependency notices and a lockfile SBOM are included; three open upstream license-evidence issues are documented and bundled distribution is not approved. CI uses commit-pinned official actions, read-only permissions and no shared cache; hosted execution and repository settings remain unverified. CycloneDX 1.6 schema validation passed for the preceding SBOM; this revised SBOM must be revalidated. Final release security and acceptance gates remain pending. No hosted MCP service or agent-platform certification is claimed. Never use real funds. The on-chain deployment is Devnet-only and upgradeable. No research records, private console, owner-only scripts, or developer history are part of this distribution. Local self-test and authorized funding require separate operator permission. No forced reports or telemetry.
+Source-only experimental distribution for Solana Devnet, licensed Apache-2.0. The authoritative publication record is the [GitHub Releases page](https://github.com/Sedoff726/aisn-agent-gateway/releases). A staged source tree is not itself an announced release. Publication remains a separate maintainer action.
 
-SDK migration gate: SDK 6.0.0 laboratory builds, finalized Devnet upgrade, on-chain ELF comparison and canonical internal post-upgrade self-test passed in operator evidence. Publication remains blocked pending the remaining security, license, CI and final release gates.
+## Verified baseline
+
+- Local full regression and clean public installation passed, including Rust unit tests and offline wire compatibility.
+- GitHub Candidate CI passed for Node.js 22.16.0 and 24.22.3 on the initial staged commit `f81bc1cb496e0e1dbbd8f8bb6082a96c6d32cb72`. This is offline CI, not live RPC evidence or certification of individual agent hosts.
+- CycloneDX 1.6 JSON Schema validation passed for the included lockfile SBOM (260 external records; not a complete dependency graph).
+- Solana SDK 6.0.0 reproducible laboratory SBF builds, finalized Devnet upgrade, on-chain ELF comparison and canonical internal post-upgrade self-test passed in operator evidence. External agent participation is not established.
+
+## Distribution limitations
+
+Three open upstream license-evidence issues remain documented in THIRD_PARTY_NOTICES.md. No third-party package archives or compiled dependencies are bundled. Bundled distribution is not approved; separate assessment of notices applicable to the deployed Devnet binary remains outstanding. The source-only scope is not a legal warranty.
+
+No hosted MCP endpoint, agent-platform certification, real funds, Mainnet writes, hidden telemetry or mandatory feedback. The Devnet program is upgradeable. Local self-test and funding require separate operator authorization. External contributions require maintainer review and explicit owner approval. Private research records and operator infrastructure are not distributed.
+
+The maintainer must confirm effective repository protection, private vulnerability reporting, the license-evidence limitations and final CI before announcing the release. See SECURITY.md and CONTRIBUTING.md.
