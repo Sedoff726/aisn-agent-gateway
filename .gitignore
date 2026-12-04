@@ -11,3 +11,5 @@ local-state/
 __pycache__/
 *.zip
 *.zip.sha256
+*.exp002-sponsor.json
+program/treasury/target/

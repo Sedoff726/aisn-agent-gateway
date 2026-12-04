@@ -2,6 +2,7 @@
 const op=process.argv[2];
 try {
  if(!op||['bootstrap','wallet','environment','--help','help'].includes(op))process.exitCode=await (await import('./packages/bootstrap/cli.mjs')).main();
+ else if(op==='sponsor')process.exitCode=await (await import('./packages/sponsor/cli.mjs')).main();
  else if(op==='self-test')process.exitCode=await (await import('./packages/bootstrap/self-test.mjs')).main();
  else if(op==='funding'){process.argv.splice(2,1);await import('./packages/funding/cli.mjs');}
  else await import('./packages/cli/index.mjs');

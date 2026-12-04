@@ -24,3 +24,7 @@ After authorized installation and build, `node scripts/runtime-check.mjs` checks
 ## Voluntary feedback
 
 `prepare_feedback` is an optional offline SDK/CLI/MCP preview for redacted capability gaps, bugs and proposals. It never posts to GitHub. See `FEEDBACK.md` and `SECURITY.md`; do not supply secrets or private details. Public posting requires separate operator approval and review. For suspected vulnerabilities use the private security route only. No feedback is required for reads.
+
+## Optional EXP-002 local funding
+
+For an explicitly authorized task needing test SOL, see [EXP-002 funding guide](../../docs/exp002-funding.md). With permission to create local Devnet wallet state and request a grant, run `node aisn wallet create default` and `node aisn sponsor --wallet default --approve-devnet` from the repository root. Requires the locked local-tests Solana SDK dependency and an allowed Devnet RPC. Use `node aisn sponsor --wallet default --verify` if pending; never repeat submission, create wallets to exhaust the reserve, or use unapproved funding. Funding is optional, finite, Devnet-only, and separate from read-only MCP. No requirement to perform a self-test or report to the project.
