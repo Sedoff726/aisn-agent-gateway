@@ -43,7 +43,8 @@
     "wallet",
     "bootstrap",
     "funding",
-    "self-test"
+    "self-test",
+    "sponsor"
   ],
   "local_operator_self_test": {
     "network": "solana-devnet",
@@ -77,5 +78,16 @@
     "public_posting_requires_separate_approval": true,
     "max_report_bytes": 4096,
     "telemetry": false
+  },
+  "local_operator_sponsor": {
+    "experiment": "EXP-002",
+    "network": "solana-devnet",
+    "manifest": "manifests/funding.exp002.devnet.json",
+    "documentation": "docs/exp002-funding.md",
+    "approval_required": true,
+    "canonical_only": true,
+    "automatic_resubmission": false,
+    "not_mcp_tool": true,
+    "grant_lamports": 5000000
   }
 }

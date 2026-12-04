@@ -1,0 +1,15 @@
+[package]
+name = "aisn-treasury"
+version = "0.1.0-alpha"
+edition = "2021"
+publish = false
+
+[lib]
+name = "aisn_treasury"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "=6.0.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
