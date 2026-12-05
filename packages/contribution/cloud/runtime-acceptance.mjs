@@ -9,9 +9,9 @@ import {Miniflare,convertV4MiniflareOptions} from '../../remote/node_modules/min
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 const here=dirname(fileURLToPath(import.meta.url)),repo=resolve(here,'../../..');
 const temp=await mkdtemp(join(tmpdir(),'aisn-wp104b-')),bundle=join(temp,'bundle');
-const host='aisn-contribution-gateway.invalid',root='https://'+host,admin='f'.repeat(64),token='a'.repeat(64),token2='b'.repeat(64);
+const host='aisn-contribution-gateway.invalid',root='https://'+host,admin='f'.repeat(64),token='a'.repeat(64),token2='b'.repeat(64),observer='d'.repeat(64);
 const base={schema_version:1,kind:'feature_request',title:'Workerd controlled test',summary:'Synthetic private proposal',consent:{private_review:true,public_posting:false,authorized_by_operator:true},patch:null};
-const vars={AISN_CONTRIBUTION_HOST:host,AISN_CONTRIBUTION_ENABLED:'true',AISN_CONTRIBUTION_MCP_ENABLED:'true',AISN_CONTRIBUTION_OPERATOR_ENABLED:'true',AISN_CONTRIBUTION_OPERATOR_KEY:admin,
+const vars={AISN_CONTRIBUTION_HOST:host,AISN_CONTRIBUTION_ENABLED:'true',AISN_CONTRIBUTION_MCP_ENABLED:'true',AISN_CONTRIBUTION_OPERATOR_ENABLED:'true',AISN_CONTRIBUTION_OPERATOR_KEY:admin,AISN_CONTRIBUTION_OBSERVATORY_ENABLED:'true',AISN_CONTRIBUTION_OBSERVATORY_KEY:observer,
   AISN_CONTRIBUTION_REQUESTS_PER_MINUTE:'120',AISN_CONTRIBUTION_REQUESTS_PER_HOUR:'120',AISN_CONTRIBUTION_REQUESTS_PER_DAY:'120',
   AISN_CONTRIBUTION_REQUESTS_PER_31_DAYS:'120',AISN_CONTRIBUTION_MAX_CONCURRENT:'4',AISN_CONTRIBUTION_MAX_ROWS:'1000',
   AISN_CONTRIBUTION_MAX_BYTES:'8388608',AISN_CONTRIBUTION_MAX_NEW_PER_DAY:'100',AISN_CONTRIBUTION_RETENTION_DAYS:'30',
@@ -33,7 +33,7 @@ const submit=(data=base,key=token,headers={})=>call('/v1/contributions',{method:
 const status=(key=token)=>call('/v1/contributions/status',{headers:{'aisn-submission-key':key}});
 const op=(name,data,key=admin)=>call('/v1/operator/'+name,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify(data)});
 async function expect(p,code,errorCode){
-  const r=await p,raw=await r.text();assert.equal(r.status,code,raw);assert.ok(!raw.includes(admin));assert.ok(!raw.includes(token));
+  const r=await p,raw=await r.text();assert.equal(r.status,code,raw);assert.ok(!raw.includes(admin));assert.ok(!raw.includes(token));assert.ok(!raw.includes(observer));
   const data=JSON.parse(raw);if(errorCode)assert.equal(data.error.code,errorCode,raw);return data;
 }
 const mcp=(method,params={},headers={},id=1)=>call('/mcp',{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream',...headers},body:JSON.stringify({jsonrpc:'2.0',method,params,id})});
@@ -43,7 +43,7 @@ async function client(era,run,extra=mcpHeaders){
    const req=new Request(input,init),headers=new Headers(req.headers);
    for(const [k,v] of Object.entries(extra))headers.set(k,v);
    const r=await mf.dispatchFetch(req.url,{method:req.method,headers:Object.fromEntries(headers),body:req.body===null?undefined:await req.text()});
-   const raw=await r.clone().text();assert.ok(!raw.includes(admin));assert.ok(!raw.includes(token));assert.ok(!raw.includes(token2));
+   const raw=await r.clone().text();assert.ok(!raw.includes(admin));assert.ok(!raw.includes(token));assert.ok(!raw.includes(observer));assert.ok(!raw.includes(token2));
    return r;
  }});
  const c=new Client({name:'aisn-contribution-fixture',version:'1'},{versionNegotiation:{mode:era==='modern'?{pin:'2026-07-28'}:'legacy'}});
@@ -177,4 +177,46 @@ try{
   assert.deepEqual(outbound,[]);assert.ok(!logs.some(l=>l.includes(admin)||l.includes(token)||l.includes(token2)||l.includes(base.summary)));
   console.log('PASS C03 independent MCP kill switch, shared durable REST/MCP admission, restart and zero outbound');
   console.log('PASS WP10.4C.2 local Wrangler/workerd acceptance; no remote deployment.');
+  {
+  await stop();await start({},'summary');
+  const firstSummary=(await expect(op('observatory-summary',{schema_version:1},observer),200)).result;
+  assert.equal(firstSummary.retained_records,0);assert.equal(firstSummary.cumulative_records,null);
+  const controlled=await expect(submit(),201),other=await expect(submit({...base,title:'Unverified fixture'},token2),201);
+  await expect(submit({...base,title:'Unverified fixture'},token2),200);
+  await expect(op('classify-controlled',{receipt_id:controlled.receipt_id}),200);
+  await expect(op('review',{receipt_id:controlled.receipt_id,expected:'received',next:'rejected'}),200);
+  await expect(op('review',{receipt_id:other.receipt_id,expected:'received',next:'reviewing'}),200);
+  await expect(op('review',{receipt_id:other.receipt_id,expected:'reviewing',next:'accepted'}),200);
+  const verifySummary=async()=>{
+    const r=(await expect(op('observatory-summary',{schema_version:1},observer),200)).result;
+    assert.equal(r.retained_records,2);assert.equal(r.controlled_records,1);assert.equal(r.unverified_records,1);
+    assert.equal(r.review_state_by_classification.controlled.rejected,1);assert.equal(r.review_state_by_classification.unverified.accepted,1);
+    assert.equal(r.independent_agents_verified,null);assert.equal(r.published_records,null);assert.equal(r.coverage,'retained_only_not_cumulative');
+    assert.ok(!JSON.stringify(r).includes(controlled.receipt_id));assert.ok(!JSON.stringify(r).includes(base.summary));
+  };
+  await verifySummary();
+  await expect(op('observatory-summary',{schema_version:1},admin),200);
+  await expect(op('observatory-summary',{schema_version:1},token),403,'OPERATOR_FORBIDDEN');
+  await expect(op('observatory-summary',{schema_version:1,extra:true},observer),400,'INVALID_INPUT');
+  for(const [route,data] of [['export',{after:null,limit:1}],['review',{receipt_id:other.receipt_id,expected:'accepted',next:'rejected'}],['classify-controlled',{receipt_id:other.receipt_id}],['delete',{receipt_id:other.receipt_id,sha256:token,confirm:'delete_record'}],['purge-expired',{confirm:'purge_expired'}]])await expect(op(route,data,observer),403,'OPERATOR_FORBIDDEN');
+  await expect(mcp('tools/list',{}, {authorization:'Bearer '+observer}),403,'TARGET_FORBIDDEN');
+  console.log('PASS D01 private grouped snapshot, control exclusion, scoped read-only credential and no raw content');
+  await stop();await start({},'summary');await verifySummary();
+  const exported=(await expect(op('export',{after:null,limit:10}),200)).result.records;
+  const row=exported.find(r=>r.receipt_id===other.receipt_id);
+  await expect(op('delete',{receipt_id:other.receipt_id,sha256:row.sha256,confirm:'delete_record'}),200);
+  const remaining=(await expect(op('observatory-summary',{schema_version:1},observer),200)).result;
+  assert.equal(remaining.retained_records,1);assert.equal(remaining.unverified_records,0);assert.equal(remaining.cumulative_records,null);
+  await stop();await start({AISN_CONTRIBUTION_OBSERVATORY_ENABLED:'false'},'summary');
+  await expect(op('observatory-summary',{schema_version:1},admin),503,'OBSERVATORY_DISABLED');
+  await expect(op('observatory-summary',{schema_version:1},observer),403,'OPERATOR_FORBIDDEN');
+  await stop();await start({AISN_CONTRIBUTION_OPERATOR_ENABLED:'false'},'summary');
+  await expect(op('observatory-summary',{schema_version:1},observer),403,'OPERATOR_FORBIDDEN');
+  await stop();await start({AISN_CONTRIBUTION_ENABLED:'false',AISN_CONTRIBUTION_ADMIN_REQUESTS_PER_DAY:'1'},'summary-budget');
+  await expect(op('observatory-summary',{schema_version:1},observer),200);
+  await expect(op('export',{after:null,limit:1},admin),429,'QUOTA_EXHAUSTED');
+  assert.deepEqual(outbound,[]);assert.ok(!logs.some(l=>l.includes(observer)));
+  console.log('PASS D02 persistence, deletion semantics, disable switches, shared operator budget, zero outbound');
+  console.log('PASS WP10.4D.1 local Wrangler/workerd acceptance; no remote deployment.');
+  }
 }finally{await stop();await rm(temp,{recursive:true,force:true});}

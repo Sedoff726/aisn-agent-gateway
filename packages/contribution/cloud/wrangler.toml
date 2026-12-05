@@ -11,6 +11,7 @@ AISN_CONTRIBUTION_HOST = "aisn-contribution-gateway.invalid"
 AISN_CONTRIBUTION_ENABLED = "false"
 AISN_CONTRIBUTION_MCP_ENABLED = "false"
 AISN_CONTRIBUTION_OPERATOR_ENABLED = "false"
+AISN_CONTRIBUTION_OBSERVATORY_ENABLED = "false"
 # All forwarded public attempts, including status and malformed requests.
 AISN_CONTRIBUTION_REQUESTS_PER_MINUTE = "12"
 AISN_CONTRIBUTION_REQUESTS_PER_HOUR = "120"
@@ -23,7 +24,8 @@ AISN_CONTRIBUTION_MAX_NEW_PER_DAY = "100"
 AISN_CONTRIBUTION_RETENTION_DAYS = "30"
 AISN_CONTRIBUTION_ADMIN_REQUESTS_PER_MINUTE = "20"
 AISN_CONTRIBUTION_ADMIN_REQUESTS_PER_DAY = "200"
-# AISN_CONTRIBUTION_OPERATOR_KEY must be a secret (32 random bytes hex), never a var.
+# AISN_CONTRIBUTION_OPERATOR_KEY and optional summary-only AISN_CONTRIBUTION_OBSERVATORY_KEY
+# must be distinct secrets (32 random bytes hex), never vars.
 
 [observability]
 enabled = false

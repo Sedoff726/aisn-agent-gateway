@@ -25,10 +25,18 @@ export function limits(env){
     maxBytes:n('MAX_BYTES',32768,8388608),maxPerDay:n('MAX_NEW_PER_DAY',1,100),retentionDays:n('RETENTION_DAYS',7,90),
     adminMinute:n('ADMIN_REQUESTS_PER_MINUTE',1,60),adminDay:n('ADMIN_REQUESTS_PER_DAY',1,1000)};
 }
-export async function operatorAuthorized(req,env){
-  const secret=env.AISN_CONTRIBUTION_OPERATOR_KEY,auth=req.headers.get('authorization');
-  if(env.AISN_CONTRIBUTION_OPERATOR_ENABLED!=='true'||!tokenOK(secret)||!auth?.startsWith('Bearer ')||!tokenOK(auth.slice(7)))return false;
+async function authorized(req,secret){
+  const auth=req.headers.get('authorization');
+  if(!tokenOK(secret)||!auth?.startsWith('Bearer ')||!tokenOK(auth.slice(7)))return false;
   const [a,b]=await Promise.all([digest(secret),digest(auth.slice(7))]);let delta=0;
   for(let i=0;i<a.length;i++)delta|=a.charCodeAt(i)^b.charCodeAt(i);
   return delta===0;
+}
+export async function operatorAuthorized(req,env){
+  return env.AISN_CONTRIBUTION_OPERATOR_ENABLED==='true'&&authorized(req,env.AISN_CONTRIBUTION_OPERATOR_KEY);
+}
+export async function observatoryAuthorized(req,env){
+  const secret=env.AISN_CONTRIBUTION_OBSERVATORY_KEY;
+  return env.AISN_CONTRIBUTION_OPERATOR_ENABLED==='true'&&env.AISN_CONTRIBUTION_OBSERVATORY_ENABLED==='true'&&
+    secret!==env.AISN_CONTRIBUTION_OPERATOR_KEY&&authorized(req,secret);
 }

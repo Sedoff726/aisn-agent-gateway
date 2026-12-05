@@ -3,8 +3,9 @@ import {ContributionError} from '../contract.mjs';
 import {createContributionHandler,body} from '../handler.mjs';
 import {contributionMcp} from './mcp.mjs';
 import {CloudInbox} from './store.mjs';
-import {target,limits,operatorAuthorized,error,json,fail} from './policy.mjs';
+import {target,limits,operatorAuthorized,observatoryAuthorized,error,json,fail} from './policy.mjs';
 const adminPath=p=>p.startsWith('/v1/operator/');
+const summaryPath='/v1/operator/observatory-summary';
 const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const safeError=e=>e instanceof ContributionError?error(e.code,e.status):error('INTAKE_UNAVAILABLE',503);
 export class ContributionQueue extends DurableObject {
@@ -16,7 +17,7 @@ export class ContributionQueue extends DurableObject {
     try{
       const path=target(req,this.env),isAdmin=adminPath(path);
       if(!isAdmin&&this.env.AISN_CONTRIBUTION_ENABLED!=='true')return error('INTAKE_DISABLED',503);
-      const authorized=isAdmin&&await operatorAuthorized(req,this.env);
+      const authorized=isAdmin&&(await operatorAuthorized(req,this.env)||(path===summaryPath&&await observatoryAuthorized(req,this.env)));
       // Every forwarded attempt is charged, including malformed payloads, wrong
       // capability, duplicates, concurrency denials and unauthorized operator calls.
       this.inbox.admit(authorized);
@@ -41,6 +42,10 @@ export class ContributionQueue extends DurableObject {
     const data=await body(req);
     let result;
     switch(path){
+      case summaryPath:
+        if(this.env.AISN_CONTRIBUTION_OBSERVATORY_ENABLED!=='true')fail('OBSERVATORY_DISABLED',503);
+        if(!exact(data,['schema_version'])||data.schema_version!==1)fail('INVALID_INPUT');
+        result=this.inbox.summary();break;
       case '/v1/operator/export':
         if(!exact(data,['after','limit']))fail('INVALID_INPUT');
         result=this.inbox.export(data.after,data.limit);break;

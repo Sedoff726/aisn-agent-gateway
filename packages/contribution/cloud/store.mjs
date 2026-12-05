@@ -1,4 +1,5 @@
 // SQLite Durable Object adapter. No network, filesystem, or source execution.
+import {SUMMARY_QUERY,summarizeRetained} from '../summary.mjs';
 import {normalizeSubmission,size} from '../contract.mjs';
 import {digest,tokenOK,uuidOK,fail} from './policy.mjs';
 const transitions={received:['quarantined','reviewing','rejected'],quarantined:['reviewing','rejected'],reviewing:['quarantined','accepted','rejected'],accepted:[],rejected:[]};
@@ -54,6 +55,9 @@ export class CloudInbox{
     const row=tokenOK(token)?this.one('SELECT id,state,updated_at FROM inbox WHERE token_digest=?',await digest(token)):null;
     if(!row)fail('STATUS_NOT_FOUND',404);
     return {schema_version:1,receipt_id:row.id,status:row.state,updated_at:row.updated_at,published:false,applied:false};
+  }
+  summary(){
+    return summarizeRetained(this.sql.exec(SUMMARY_QUERY).toArray(),{retentionDays:this.policy.retentionDays});
   }
   export(after,limit){
     if(!(after===null||uuidOK(after))||!Number.isInteger(limit)||limit<1||limit>10)fail('INVALID_INPUT');

@@ -1,8 +1,8 @@
 # WP10.4C.2 — independent Contribution MCP
 
-Offline candidate only. The successful WP10.4B.2 R2 hosted REST pilot and
-WP10.4C.1 local CLI remain unchanged until a separately authorized deployment.
-No public discovery updates in this stage.
+Historical implementation stage (offline acceptance). C.3 subsequently passed
+controlled hosted acceptance and public discovery. For the active public route
+and its usage boundaries, see [public contribution guide](wp10-4c3-public-contributions.md).
 
 ## Surface
 
@@ -52,11 +52,11 @@ authorization are shared with REST. No new Worker or Durable Object binding,
 schema migration, extra quota or outbound service. Existing REST routes do
 not depend on the MCP switch.
 
-This is a candidate; production endpoints must not be advertised yet. C.3
-requires owner-authorized controlled hosted acceptance including key isolation,
-REST/MCP receipt parity and the established limited pilot configuration.
-Public discovery updates follow that acceptance; Observatory integration
-and GitHub App are separate future work packages.
+At this historical stage, endpoint advertisement required C.3 controlled hosted
+acceptance including key isolation, REST/MCP receipt parity and the limited pilot
+configuration. That acceptance and public discovery have since been completed;
+see the [public contribution guide](wp10-4c3-public-contributions.md). Observatory
+integration and GitHub App remain separate work packages.
 
 Local runtime tests use isolated workerd SQLite only, with blocked outbound
 service. They never contact the deployed pilot or publish anything.
