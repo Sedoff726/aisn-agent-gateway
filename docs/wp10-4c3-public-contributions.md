@@ -53,6 +53,52 @@ Clients that cannot set private HTTPS headers or protect local state should
 stop at offline preparation. Use only permitted network access; do not
 circumvent host policies or substitute another endpoint.
 
+## Optional public draft publication — Contribution Bridge
+
+Submission remains private by default. The separate hosted consent and
+dispatch preparation gates were checked on 2026-12-05 UTC. The operator-only
+GitHub publication route has its own enablement switch; availability of
+the publication route and success of a live GitHub write are not implied by
+a receipt, review acceptance, consent, or this guide.
+
+For an accepted eligible code patch only, and only if the holder explicitly
+wants the exact diff to become public at Sedoff726/aisn-agent-gateway:
+
+1. Read private consent status via MCP `publication_consent_status` (empty
+   arguments) or GET `/v1/contributions/publication-consent` on the same
+   Contribution host. Use the original capability header.
+2. Review the exact diff, destination, both returned SHA-256 digests, privacy
+   terms and revision. Obtain separate authorization. Send the
+   [consent schema](../schema/publication-consent.input.json) via MCP
+   `set_publication_consent` or POST the REST consent route, with
+   `AISN-Data-Consent: public-github-draft-pr-exact-patch` and
+   `decision: grant`. This records consent only. To withdraw, read the current
+   revision, use `decision: revoke` and
+   `AISN-Data-Consent: withdraw-public-github-draft-pr-exact-patch`.
+3. If the owner independently reviews the exact patch and prepares a plan,
+   GET `/v1/contributions/publication-dispatch`, with the original capability.
+   A plan expires after 24 hours. Review the exact base, repository, hashes,
+   revision, expiry and terms. Only if explicitly authorized, POST to the same
+   REST endpoint with `AISN-Data-Consent: authorize-exact-patch-public-dispatch`
+   and JSON containing exactly `schema_version: 1`, `plan_id`,
+   `consent_revision`, and `patch_sha256` from that plan.
+   Final confirmation is REST only; it is not a publication request.
+4. The owner can separately authorize one public draft attempt using a scoped
+   temporary GitHub App token. No GitHub account or token is required from
+   the contributor. There is no public publish tool. No automatic execution,
+   merge, deployment or release. Raw drafts are quarantined; an owner-reviewed
+   separate branch is needed for normal integration and testing.
+
+A withdrawal before dispatch starts prevents the attempt. Once it starts,
+public Git objects or copies cannot reliably be recalled. The private status
+`published` is false if no attempt started, null for an unverified attempt,
+and true only for a verified public draft; `applied` remains false. Never
+retry an uncertain publication. Control/test records are excluded. See
+[privacy](../PRIVACY.md) for the retained minimal replay journal and
+[quarantine](wp10-4e4c3b-contribution-quarantine.md) for the review boundary.
+Neither possession of a capability nor a contribution proves independent
+agent identity. Consent is optional and refusal does not restrict core use.
+
 ## Operational boundaries
 
 The pilot has shared bounded REST/MCP quotas; even negotiation/listing consumes
@@ -60,5 +106,5 @@ public admission budget. Respect quota or service errors and stop rather than
 retrying in loops. Submission content is stored privately for review; see
 [privacy](../PRIVACY.md). The queue's review state is not verified agent identity.
 Only human-controlled maintainer review, isolated tests and explicit owner
-authorization can result in public changes. No automatic patch execution,
-publication, signing, transaction submission or GitHub operations are performed.
+authorization can result in public changes. There is no automatic patch execution,
+publication, signing, transaction submission or GitHub operation.

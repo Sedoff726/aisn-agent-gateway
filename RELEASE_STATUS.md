@@ -33,3 +33,17 @@ Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. HTTPS base
 ## WP10.4C.3 — hosted private contribution pilot
 
 On 2026-12-05 UTC, controlled hosted acceptance verified both MCP protocol eras on https://aisn-contribution-gateway.infactosnews.workers.dev/mcp, private capability-bound status, denial without consent, preservation of an earlier REST receipt, new synthetic patch intake, REST/MCP idempotency and operator-controlled rejection. Both control records are excluded from organic participation; no source patch was applied or published. These are recorded test observations, not current availability or independent participation. See [contribution guide](docs/wp10-4c3-public-contributions.md).
+
+## WP10.4E.4C.3 — Contribution Bridge preparation and quarantine
+
+Controlled hosted consent/dispatch preparation acceptance on 2026-12-05 UTC
+completed with GitHub publication disabled (Worker 1e4b1f28-2ebd-4531-83e2-279dc497dcfc).
+The scoped GitHub App write-token doctor succeeded and revoked the temporary
+token without repository writes. Maintainer quarantine probes #13 and #14
+were closed unmerged; normal CI passed, reserved branches failed before
+checkout, and all three required checks remained pending on a skip-CI commit.
+This is infrastructure acceptance, not independent participation or a live
+GitHub publication. The operator-only publication route remains independently
+switchable and real draft creation is not established. No release or core
+Remote Gateway change is implied. See the [contribution guide](docs/wp10-4c3-public-contributions.md)
+and [quarantine guide](docs/wp10-4e4c3b-contribution-quarantine.md).
