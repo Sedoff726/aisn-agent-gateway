@@ -2,6 +2,7 @@
 import {SUMMARY_QUERY,summarizeRetained} from '../summary.mjs';
 import {normalizeSubmission,size} from '../contract.mjs';
 import {digest,tokenOK,uuidOK,fail} from './policy.mjs';
+import {consentView,nextConsent} from '../publication-consent.mjs';
 const transitions={received:['quarantined','reviewing','rejected'],quarantined:['reviewing','rejected'],reviewing:['quarantined','accepted','rejected'],accepted:[],rejected:[]};
 export class CloudInbox{
   constructor(storage,policy){
@@ -10,9 +11,19 @@ export class CloudInbox{
       CREATE INDEX IF NOT EXISTS inbox_day ON inbox(day);
       CREATE INDEX IF NOT EXISTS inbox_age ON inbox(received_at);
       CREATE TABLE IF NOT EXISTS quota(bucket TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL) STRICT;
-      CREATE TABLE IF NOT EXISTS accepted_daily(day TEXT PRIMARY KEY,count INTEGER NOT NULL) STRICT;`);
+      CREATE TABLE IF NOT EXISTS accepted_daily(day TEXT PRIMARY KEY,count INTEGER NOT NULL) STRICT;
+      CREATE TABLE IF NOT EXISTS publication_consent(receipt_id TEXT PRIMARY KEY REFERENCES inbox(id) ON DELETE CASCADE,
+        submission_sha256 TEXT NOT NULL,patch_sha256 TEXT NOT NULL,revision INTEGER NOT NULL CHECK(revision>0),
+        decision TEXT NOT NULL CHECK(decision IN ('granted','revoked')),updated_at TEXT NOT NULL) STRICT;`);
   }
   one(query,...params){return this.sql.exec(query,...params).toArray()[0];}
+  publication(id){return this.dispatchGate?this.dispatchGate.publicationForReceipt(id):false;}
+  consentStatus(row,patchSha,saved,operator){
+    const result=consentView(row,patchSha,saved,{operator});
+    result.published=this.publication(row.id);
+    if(operator&&result.published!==false)result.eligible_for_next_review_gate=false;
+    return result;
+  }
   admit(admin=false){
     const p=this.policy,now=Date.now(),day=86400000;
     const windows=admin?[['admin_min',60000,p.adminMinute],['admin_day',day,p.adminDay]]:
@@ -48,13 +59,36 @@ export class CloudInbox{
         this.sql.exec('INSERT INTO accepted_daily VALUES(?,1) ON CONFLICT(day) DO UPDATE SET count=count+1',day);
         this.sql.exec('DELETE FROM accepted_daily WHERE day<?',new Date(Date.now()-90*86400000).toISOString().slice(0,10));
       }
-      return {schema_version:1,status:'received_for_review',receipt_id:row.id,duplicate,review_required:true,published:false,applied:false};
+      return {schema_version:1,status:'received_for_review',receipt_id:row.id,duplicate,review_required:true,published:this.publication(row.id),applied:false};
     });
   }
   async status(token){
     const row=tokenOK(token)?this.one('SELECT id,state,updated_at FROM inbox WHERE token_digest=?',await digest(token)):null;
     if(!row)fail('STATUS_NOT_FOUND',404);
-    return {schema_version:1,receipt_id:row.id,status:row.state,updated_at:row.updated_at,published:false,applied:false};
+    return {schema_version:1,receipt_id:row.id,status:row.state,updated_at:row.updated_at,published:this.publication(row.id),applied:false};
+  }
+  // The payload is immutable. Recheck identity and digest inside the synchronous
+  // transaction after async hashing, so deletion/classification/review cannot race consent.
+  async consent(token,input=null,operatorId=null,operatorSha=null){
+    const operator=operatorId!==null;
+    if(operator&&(!uuidOK(operatorId)||!tokenOK(operatorSha)))fail('INVALID_INPUT');
+    const lookup=operator?['SELECT id,digest,payload,state,classification FROM inbox WHERE id=? AND digest=?',operatorId,operatorSha]:
+      ['SELECT id,digest,payload,state,classification FROM inbox WHERE token_digest=?',tokenOK(token)?await digest(token):''];
+    const before=this.one(...lookup);
+    if(!before)fail('STATUS_NOT_FOUND',404);
+    const submission=JSON.parse(before.payload);
+    const patchSha=submission.kind==='code_patch'?await digest(submission.patch.diff):null;
+    return this.storage.transactionSync(()=>{
+      const row=this.one(...lookup);
+      if(!row||row.id!==before.id||row.digest!==before.digest)fail('STATUS_NOT_FOUND',404);
+      const saved=this.one('SELECT * FROM publication_consent WHERE receipt_id=?',row.id);
+      if(input===null)return this.consentStatus(row,patchSha,saved,operator);
+      if(operator)fail('INVALID_INPUT');
+      const next=nextConsent(row,patchSha,saved,input),time=new Date().toISOString();
+      this.sql.exec('INSERT INTO publication_consent VALUES(?,?,?,?,?,?) ON CONFLICT(receipt_id) DO UPDATE SET submission_sha256=excluded.submission_sha256,patch_sha256=excluded.patch_sha256,revision=excluded.revision,decision=excluded.decision,updated_at=excluded.updated_at',
+        next.receipt_id,next.submission_sha256,next.patch_sha256,next.revision,next.decision,time);
+      return this.consentStatus(row,patchSha,{...next,updated_at:time},operator);
+    });
   }
   summary(){
     return summarizeRetained(this.sql.exec(SUMMARY_QUERY).toArray(),{retentionDays:this.policy.retentionDays});
@@ -79,6 +113,7 @@ export class CloudInbox{
     return this.storage.transactionSync(()=>{
       if(!this.one('SELECT id FROM inbox WHERE id=?',id))fail('REVIEW_CONFLICT',409);
       this.sql.exec("UPDATE inbox SET classification='controlled' WHERE id=?",id);
+      this.sql.exec("UPDATE publication_consent SET decision='revoked',revision=revision+1,updated_at=? WHERE receipt_id=? AND decision='granted'",new Date().toISOString(),id);
       return {classification:'controlled'};
     });
   }
@@ -86,6 +121,7 @@ export class CloudInbox{
     if(!uuidOK(id)||!tokenOK(sha))fail('INVALID_INPUT');
     return this.storage.transactionSync(()=>{
       if(!this.one('SELECT id FROM inbox WHERE id=? AND digest=?',id,sha))fail('REVIEW_CONFLICT',409);
+      this.sql.exec('DELETE FROM publication_consent WHERE receipt_id=?',id);
       this.sql.exec('DELETE FROM inbox WHERE id=?',id);
       return {deleted:1};
     });
@@ -95,6 +131,7 @@ export class CloudInbox{
     const cutoff=new Date(Date.now()-this.policy.retentionDays*86400000).toISOString();
     return this.storage.transactionSync(()=>{
       const {n}=this.one('SELECT count(*) AS n FROM inbox WHERE received_at<?',cutoff);
+      this.sql.exec('DELETE FROM publication_consent WHERE receipt_id IN (SELECT id FROM inbox WHERE received_at<?)',cutoff);
       this.sql.exec('DELETE FROM inbox WHERE received_at<?',cutoff);
       return {deleted:n,cutoff};
     });

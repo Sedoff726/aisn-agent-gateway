@@ -8,6 +8,9 @@ permissions:
   contents: read
 jobs:
   offline:
+    # Contribution Bridge draft branches contain externally supplied code.
+    # Run trusted CI only on a separate maintainer-reviewed branch.
+    if: ${{ !startsWith(github.head_ref, 'aisn-contribution/') && !startsWith(github.ref, 'refs/heads/aisn-contribution/') }}
     name: offline (${{ matrix.node }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -70,14 +70,15 @@ export function curlTransport({operation,key,submission},run=spawnSync){
   if(!m)stop('INVALID_RESPONSE');
   return {status:Number(m[1]),contentType:m[2],body:r.stdout.slice(0,m.index)};
 }
-function response(operation,r){
+function response(operation,r,kind){
   if(typeof r?.body!=='string'||Buffer.byteLength(r.body)>16384||!/^application\/json(?:;\s*charset=utf-8)?$/i.test(r.contentType??''))stop('HTTP_'+(Number.isInteger(r?.status)?r.status:'INVALID')+'_NON_JSON');
   let v;try{v=JSON.parse(r.body);}catch{stop('INVALID_RESPONSE');}
   if(![200,201].includes(r.status)){
     const code=v?.error?.code;
     stop('HTTP_'+r.status+(safeErrors.has(code)?'_'+code:''));
   }
-  if(v?.schema_version!==1||!uuid(v.receipt_id)||v.published!==false||v.applied!==false)stop('INVALID_RESPONSE');
+  if(v?.schema_version!==1||!uuid(v.receipt_id)||![false,true,null].includes(v.published)||v.applied!==false||
+    (v.published!==false&&(kind!=='code_patch'||r.status===201||operation==='status'&&v.status!=='accepted')))stop('INVALID_RESPONSE');
   if(operation==='submit'){
     if(!keys(v,['schema_version','status','receipt_id','duplicate','review_required','published','applied'])||v.status!=='received_for_review'||v.review_required!==true||v.duplicate!==(r.status===200))stop('INVALID_RESPONSE');
   }else if(r.status!==200||!keys(v,['schema_version','receipt_id','status','updated_at','published','applied'])||!['received','quarantined','reviewing','accepted','rejected'].includes(v.status)||typeof v.updated_at!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v.updated_at)||!Number.isFinite(Date.parse(v.updated_at)))stop('INVALID_RESPONSE');
@@ -86,7 +87,7 @@ function response(operation,r){
 export function requestPrepared(operation,id,{approved=false,root=defaultRoot,transport=curlTransport}={}){
   if(!['submit','status'].includes(operation)||approved!==true)stop('EXPLICIT_APPROVAL_REQUIRED');
   const {key,submission}=readPrepared(id,root);
-  const result=response(operation,transport({operation,key,...(operation==='submit'?{submission}:{})}));
+  const result=response(operation,transport({operation,key,...(operation==='submit'?{submission}:{})}),submission.kind);
   return {local_id:id,...result};
 }
 export function main(args,{root=defaultRoot,transport=curlTransport,stdin=0}={}){
