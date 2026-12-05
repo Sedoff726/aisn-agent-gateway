@@ -1,0 +1,21 @@
+name: AISN Contribution Quarantine
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+permissions: {}
+jobs:
+  quarantine:
+    name: AISN contribution quarantine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      # Base-branch workflow only. Never checkout, fetch, execute or render PR
+      # content; no secrets, third-party actions, cache, or artifacts.
+      - name: Reject raw Contribution Bridge branches
+        if: ${{ startsWith(github.event.pull_request.head.ref, 'aisn-contribution/') || github.event.pull_request.user.login == 'aisn-contribution-bridge[bot]' }}
+        run: |
+          echo 'Raw Contribution Bridge PR: do not merge. Review on a separate maintainer branch.' >&2
+          exit 1
+      - name: Report non-quarantined PR
+        run: echo 'PR not identified as a raw Contribution Bridge submission; normal CI and owner review still required.'

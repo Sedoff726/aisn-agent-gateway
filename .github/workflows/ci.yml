@@ -8,9 +8,6 @@ permissions:
   contents: read
 jobs:
   offline:
-    # Contribution Bridge draft branches contain externally supplied code.
-    # Run trusted CI only on a separate maintainer-reviewed branch.
-    if: ${{ !startsWith(github.head_ref, 'aisn-contribution/') && !startsWith(github.ref, 'refs/heads/aisn-contribution/') }}
     name: offline (${{ matrix.node }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -23,6 +20,13 @@ jobs:
           - node: '24.22.3'
             npm: '12.2.3'
     steps:
+      # Fail the required check instead of skipping the job. No checkout on
+      # quarantined branches, including a manually dispatched CI run.
+      - name: Deny execution of quarantined contributions
+        if: ${{ startsWith(github.head_ref, 'aisn-contribution/') || startsWith(github.ref, 'refs/heads/aisn-contribution/') }}
+        run: |
+          echo 'Quarantined contribution: review on a separate maintainer branch.' >&2
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
