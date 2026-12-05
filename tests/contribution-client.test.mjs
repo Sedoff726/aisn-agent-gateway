@@ -75,3 +75,15 @@ test('fail closed on invalid local IDs, permissive files, linked files or state 
  const backup=join(dir,'backup');writeFileSync(backup,readFileSync(file));rmSync(file);symlinkSync(backup,file);assert.throws(()=>run());
  const other=join(dir,'linked');symlinkSync(root,other);assert.throws(()=>run(local,{root:other}),/UNSAFE_LOCAL_STATE/);
 });
+
+test('code patch status truthfully distinguishes verified publication from uncertain dispatch',t=>{
+ const {root}=fixture(t);
+ const patch={...submission,kind:'code_patch',patch:{base_commit:'a'.repeat(40),diff:'diff --git a/docs/test.md b/docs/test.md\n--- a/docs/test.md\n+++ b/docs/test.md\n@@ -1 +1 @@\n-old\n+new\n',license:'Apache-2.0',rights_confirmed:true,provenance:'synthetic fixture'}};
+ const local=prepareSubmission(patch,{root}).local_id;
+ for(const published of [false,null,true]){
+  const response={schema_version:1,receipt_id:id,status:'accepted',updated_at:'2026-12-05T04:00:00.000Z',published,applied:false};
+  assert.equal(requestPrepared('status',local,{approved:true,root,transport:()=>json(response)}).published,published);
+  assert.equal(requestPrepared('submit',local,{approved:true,root,transport:()=>json({...receipt,duplicate:true,published})}).published,published);
+ }
+ assert.throws(()=>requestPrepared('submit',local,{approved:true,root,transport:()=>json({...receipt,published:true},201)}),/INVALID_RESPONSE/);
+});
