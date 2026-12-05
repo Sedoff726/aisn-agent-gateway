@@ -1,5 +1,6 @@
 import {prepareFeedback} from './feedback.js';
-export const VERSION = '0.1.0-alpha';
+import {PUBLIC_DISCOVERY} from './discovery.generated.js';
+export const VERSION = PUBLIC_DISCOVERY.source.version;
 export const DEVNET = 'solana-devnet';
 export const GENESIS = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG';
 const DEFAULT_RPC = 'https://api.devnet.solana.com';
@@ -10,7 +11,16 @@ const UPGRADABLE = 'BPFLoaderUpgradeab1e11111111111111111111111';
 const LOADERS: Record<string,string> = { [UPGRADABLE]: 'loader-v3', 'BPFLoader1111111111111111111111111111111111':'loader-v1', 'BPFLoader2111111111111111111111111111111111':'loader-v2', 'NativeLoader1111111111111111111111111111111':'native', 'LoaderV411111111111111111111111111111111111':'loader-v4' };
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 type Dict = Record<string,unknown>;
-type Operation = 'protocol_info'|'inspect'|'discover'|'simulate'|'build_self_test'|'verify_self_test'|'prepare_feedback';
+type Operation = (typeof PUBLIC_DISCOVERY.tools)[number]['name'];
+const DISCOVERY_REFERENCE = {
+ discovery_version: PUBLIC_DISCOVERY.discovery_version,
+ capabilities_manifest: PUBLIC_DISCOVERY.capabilities_manifest,
+ detail: 'reference',
+} as const;
+export type ProtocolDiscovery = typeof DISCOVERY_REFERENCE | (Omit<typeof PUBLIC_DISCOVERY, 'self_test_deployment'> & {
+ detail: 'full';
+ self_test_deployment: typeof PUBLIC_DISCOVERY.self_test_deployment & {configuration: 'configured'|'unconfigured'};
+});
 type Code = 'INVALID_INPUT'|'NETWORK_FORBIDDEN'|'NETWORK_MISMATCH'|'RPC_UNAVAILABLE'|'RPC_RATE_LIMIT'|'TIMEOUT'|'NOT_FOUND'|'UNSUPPORTED_ACCOUNT_TYPE'|'UNSUPPORTED_TX_VERSION'|'RESPONSE_LIMIT'|'UNSUPPORTED_PROGRAM'|'INTERNAL_ERROR'|'DEPLOYMENT_NOT_CONFIGURED'|'SELF_TEST_NOT_VERIFIED';
 class Fault extends Error { constructor(public readonly code: Code, message: string, public readonly retryable=false) { super(message); } }
 const invalid = (msg: string): never => {throw new Fault('INVALID_INPUT',msg);};
@@ -115,7 +125,20 @@ export class Gateway {
  private readonly programId:string|null;private readonly url:string;private readonly fetcher:typeof fetch;private readonly timeout:number;private readonly maxCalls:number;private readonly retries:number;private readonly output:number;
  constructor(options:Options={}){this.programId=options.programId??null;if(this.programId!==null&&(decode58(this.programId).length!==32||this.programId===SYSTEM))throw new Error('Invalid configured program ID');const u=new URL(options.rpcUrl??DEFAULT_RPC);if(u.protocol!=='https:'||u.username||u.password||u.hash)throw new Error('Trusted local RPC config must be HTTPS, without URL credentials or fragment.');this.url=u.href;this.fetcher=options.fetcher??fetch;this.timeout=limit(options.timeoutMs,15000,30000);this.maxCalls=limit(options.maxCalls,4,8);this.retries=options.retries===0?0:limit(options.retries,1,2);this.output=limit(options.maxResponseBytes,8192,32768);if(this.output<1024)throw new Error('Output budget too small.');}
  async run(operation:Operation,request:unknown):Promise<Envelope>{const s=new Session(this.url,this.fetcher,this.timeout,this.maxCalls,this.retries);let result:Dict|null=null;let error:Envelope['error']=null;let commitment:Envelope['evidence']['commitment']=null;try{
- if(operation==='protocol_info'){input(request,['schema_version','network']);result={version:VERSION,program_id:this.programId,capabilities:['protocol_info','inspect','discover','simulate','build_self_test','verify_self_test','prepare_feedback'],phase:'WP06',self_test_available:this.programId!==null,mainnet_execution:false,signing:false,submission:false,telemetry:'off'};}
+ if(operation==='protocol_info'){
+  input(request,['schema_version','network']);
+  const configured=this.programId!==null;
+  const metadata=structuredClone(PUBLIC_DISCOVERY);
+  const discovery:ProtocolDiscovery={
+   ...metadata,detail:'full',
+   self_test_deployment:{...metadata.self_test_deployment,configuration:configured?'configured':'unconfigured'},
+  };
+  result={
+   version:VERSION,program_id:this.programId,capabilities:PUBLIC_DISCOVERY.tools.map(tool=>tool.name),
+   phase:'WP06',phase_semantics:PUBLIC_DISCOVERY.phase_semantics,self_test_available:configured,
+   mainnet_execution:false,signing:false,submission:false,telemetry:'off',discovery,
+  };
+ }
  else if(operation==='prepare_feedback'){const d=input(request,['schema_version','network','sdk_version','type','operation','goal_summary','expected','actual','error_code','repro','suggested_capability','agent_model','public_posting_consent']);result=prepareFeedback(d,VERSION,invalid);}
  else if(operation==='inspect'||operation==='discover'){const d=input(request,operation==='inspect'?['schema_version','network','target','target_type','detail']:['schema_version','network','target']);if(d.detail!==undefined&&d.detail!=='compact')return invalid('Only compact detail is supported.');const t=target(d.target,operation==='discover'?'address':d.target_type);await s.check();commitment='confirmed';result=t.kind==='address'?await inspectAddress(t.value,s):await inspectTx(t.value,s);if(operation==='discover'&&result.type!=='program')throw new Fault('UNSUPPORTED_PROGRAM','Target is not an executable program.');}
  else if(operation==='simulate'){const d=input(request,['schema_version','network','transaction_base64']);const tx=validateTx(d.transaction_base64);await s.check();commitment='confirmed';const r=obj(await s.rpc('simulateTransaction',[tx,{encoding:'base64',commitment:'confirmed',sigVerify:false,replaceRecentBlockhash:true}]));s.slot(obj(r.context).slot);const v=obj(r.value);const logs=v.logs===null?null:arr(v.logs).slice(0,20).map(x=>text(x,200));if(Array.isArray(v.logs)&& (v.logs.length>20||v.logs.some(x=>typeof x==='string'&&x.length>200)))s.warn('LOGS_TRUNCATED');s.warn('SIMULATION_NOT_SIGNATURE_VERIFIED');result={type:'simulation',execution_status:v.err===null?'success':'failed',transaction_error:v.err===null?null:'SIMULATION_ERROR',compute_units:v.unitsConsumed===undefined||v.unitsConsumed===null?null:nat(v.unitsConsumed),logs,logs_trust:'untrusted_rpc_data',signature_verified:false,blockhash_replaced:true,submitted:false};}
@@ -130,6 +153,14 @@ export class Gateway {
  }
  else return invalid('Unsupported operation.');
  }catch(e){const f=e instanceof Fault?e:new Fault('INTERNAL_ERROR','Unexpected local failure.');result=null;error={code:f.code,retryable:f.retryable,message:f.message,remediation:f.retryable?'Retry later within operator budget.':'Check input, local configuration or supported capabilities.'};}
- const make=():Envelope=>({schema_version:1,sdk_version:VERSION,operation,status:error?'error':s.warnings.length?'partial':'ok',network:DEVNET,result,evidence:{rpc_methods:s.methods,slots:s.slots,commitment},warnings:s.warnings,usage:{rpc_calls:s.calls,elapsed_ms:Math.round(performance.now()-s.start)},error});let out=make();if(sizeOf(out)>this.output){s.warnings.length=0;result=null;error={code:'RESPONSE_LIMIT',retryable:false,message:'Normalized output exceeds configured byte limit.',remediation:'Use a smaller target or supported compact fixture.'};out=make();}return out;
+ const make=():Envelope=>({schema_version:1,sdk_version:VERSION,operation,status:error?'error':s.warnings.length?'partial':'ok',network:DEVNET,result,evidence:{rpc_methods:s.methods,slots:s.slots,commitment},warnings:s.warnings,usage:{rpc_calls:s.calls,elapsed_ms:Math.round(performance.now()-s.start)},error});
+ let out=make();
+ // Keep legacy protocol_info callers usable even at the minimum response budget.
+ if(sizeOf(out)>this.output&&operation==='protocol_info'&&result){
+  result={...result,discovery:{...DISCOVERY_REFERENCE}};
+  out=make();
+ }
+ if(sizeOf(out)>this.output){s.warnings.length=0;result=null;error={code:'RESPONSE_LIMIT',retryable:false,message:'Normalized output exceeds configured byte limit.',remediation:'Use a smaller target or supported compact fixture.'};out=make();}
+ return out;
  }
 }

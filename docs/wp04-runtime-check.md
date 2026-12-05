@@ -3,6 +3,8 @@
 
 ## Offline readiness check
 
+The [capability manifest](../manifests/capabilities.json) and `protocol_info` list the static entrypoints. This script reports runtime readiness for its own invocation. Local routing, proxy access, and external service conditions are checked through the explicit diagnostics below.
+
 After authorized installation of pinned dependencies and build, run `node scripts/runtime-check.mjs`. The command runs the original eight smoke checks with absolute entrypoint paths and a basic OS environment. It checks the CLI, Python and MCP stdio without network access, installations, wallets or signing. `checks` reports the individual outcomes. `offline` reports Node version support and build readiness, Python availability and version, MCP SDK availability, and redacted transport observations. Offline network observations always have `state: not_tested`. Output is one JSON object with fixed diagnostics. Child stdout, stderr, connection strings and environment values stay out of the envelope.
 
 Node version support remains 22.16+ in major 22 or 24.14+ in major 24. A missing Python or MCP SDK is reported, not installed automatically. From a Python-only environment, run `python3 -I /absolute/path/to/aisn_read.py environment` (a copy of this standalone file is sufficient). `probe` performs live read-only RPC, only when network access is authorized.
@@ -66,13 +68,14 @@ For local MCP use the native absolute Node executable and absolute path to `pack
 
 ## Acceptance matrix
 
-| Environment | Verified evidence as of this baseline |
+| Environment | Recorded acceptance evidence |
 |---|---|
 | WSL Node 24.14.0 | 55 Gateway tests, 20 Funding tests, 3 Web3.js wire checks; prior finalized local self-test |
 | WSL Python 3.12.3 | 12 offline tests, live probe and account header through public Devnet RPC |
 | Linux Node 22 | Offline core subset; full MCP requires pinned SDK |
 | Linux Python 3.13 | Offline tests; not a separate live RPC result |
 | Native Windows / macOS | Not yet tested |
-| ChatGPT Work / Codex / Claude Code / Gemini CLI / other hosts | Not yet tested; no claimed official integration |
+| ChatGPT Work | WP10.1D limited diagnostics passed on Node 24.22.3 and Python 3.12.16 with approved Devnet access. [Review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4) |
+| Other agent hosts | Check local execution and authorized access separately. |
 | Browser-only | Evidence/docs route, no claim of tool execution |
 
