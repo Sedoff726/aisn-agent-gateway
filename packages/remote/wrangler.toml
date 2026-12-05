@@ -1,0 +1,51 @@
+# Offline candidate only. No routes, previews, public address or secrets.
+name = "aisn-remote-gateway"
+main = "cloudflare.mjs"
+compatibility_date = "2026-12-04"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+preview_urls = false
+
+[vars]
+AISN_REMOTE_HOST = "aisn-remote-gateway.invalid"
+AISN_REMOTE_RPC_ENABLED = "false"
+AISN_REMOTE_PROVIDER_APPROVED = "false"
+# Explicit operator modes; both providers remain off until approved.
+AISN_REMOTE_RPC_MODE = "auto"
+AISN_REMOTE_PUBLIC_ENABLED = "false"
+AISN_REMOTE_PUBLIC_APPROVED = "false"
+AISN_REMOTE_PUBLIC_REQUESTS_PER_MINUTE = "12"
+AISN_REMOTE_PUBLIC_REQUESTS_PER_HOUR = "120"
+AISN_REMOTE_PUBLIC_REQUESTS_PER_DAY = "500"
+AISN_REMOTE_PUBLIC_REQUESTS_PER_31_DAYS = "10000"
+AISN_REMOTE_PUBLIC_RPC_UNITS_PER_MINUTE = "40"
+AISN_REMOTE_PUBLIC_RPC_UNITS_PER_HOUR = "160"
+AISN_REMOTE_PUBLIC_RPC_UNITS_PER_DAY = "1000"
+AISN_REMOTE_PUBLIC_RPC_UNITS_PER_31_DAYS = "20000"
+AISN_REMOTE_PUBLIC_RPC_UNIT_WEIGHT = "1"
+AISN_REMOTE_PUBLIC_RPC_DISPATCH_PER_3_SECONDS = "4"
+AISN_REMOTE_PUBLIC_MAX_CONCURRENT = "8"
+AISN_REMOTE_ADMISSION_ENABLED = "false"
+# Proposed Free-plan pilot ceiling; activate ONLY after provider authorization,
+# current remaining credit check, account-wide allocation and separate owner approval.
+AISN_REMOTE_REQUESTS_PER_MINUTE = "180"
+AISN_REMOTE_REQUESTS_PER_HOUR = "3000"
+AISN_REMOTE_REQUESTS_PER_DAY = "20000"
+AISN_REMOTE_REQUESTS_PER_31_DAYS = "600000"
+AISN_REMOTE_RPC_UNITS_PER_MINUTE = "80"
+AISN_REMOTE_RPC_UNITS_PER_HOUR = "1200"
+AISN_REMOTE_RPC_UNITS_PER_DAY = "29000"
+AISN_REMOTE_RPC_UNITS_PER_31_DAYS = "900000"
+AISN_REMOTE_RPC_UNIT_WEIGHT = "1"
+AISN_REMOTE_RPC_DISPATCH_PER_2_SECONDS = "8"
+AISN_REMOTE_MAX_CONCURRENT = "64"
+
+[observability]
+enabled = false
+
+[durable_objects]
+bindings = [{ name = "GATEWAY_QUOTA", class_name = "GatewayQuota" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GatewayQuota"]
