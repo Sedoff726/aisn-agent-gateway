@@ -40,9 +40,21 @@ export const PUBLIC_DISCOVERY = {
         "transport": "local_stdio"
       }
     },
-    "remote_mcp": false,
-    "remote_https_gateway": false,
+    "remote_mcp": true,
+    "remote_https_gateway": true,
     "unavailable_route": "report_blocker",
+    "remote_gateway": {
+      "mcp_url": "https://aisn-remote-gateway.infactosnews.workers.dev/mcp",
+      "https_base_url": "https://aisn-remote-gateway.infactosnews.workers.dev",
+      "transport": "streamable_http",
+      "authentication": "none_pilot",
+      "transport_last_verified_utc": "2026-12-05T01:05:50Z",
+      "availability_semantics": "recorded_public_pilot_not_live_attestation",
+      "rpc_last_observation": "provider_http_403",
+      "rpc_live_state": "unknown",
+      "rpc_live_attestation": false,
+      "documentation": "docs/wp10-3f-public-pilot.md"
+    },
     "python": {
       "entrypoint": "clients/python/aisn_read.py",
       "operations": [

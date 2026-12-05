@@ -100,8 +100,17 @@ test('operator commands and optional interfaces are discoverable without widenin
   });
   assert.equal(PUBLIC_DISCOVERY.interfaces.node.mcp_stdio.transport, 'local_stdio');
   assert.equal(PUBLIC_DISCOVERY.interfaces.node.mcp_stdio.proxy_example, 'examples/mcp-live.mjs');
-  assert.equal(PUBLIC_DISCOVERY.interfaces.remote_mcp, false);
-  assert.equal(PUBLIC_DISCOVERY.interfaces.remote_https_gateway, false);
+  assert.equal(PUBLIC_DISCOVERY.interfaces.remote_mcp, true);
+  assert.equal(PUBLIC_DISCOVERY.interfaces.remote_https_gateway, true);
+  const remote=PUBLIC_DISCOVERY.interfaces.remote_gateway;
+  assert.deepEqual(remote,capabilities.discovery.interfaces.remote_gateway);
+  assert.equal(remote.mcp_url,remote.https_base_url+'/mcp');
+  assert.equal(remote.rpc_live_attestation,false);
+  assert.equal(remote.rpc_live_state,'unknown');
+  assert.equal(remote.rpc_last_observation,'provider_http_403');
+  assert.equal(remote.availability_semantics,'recorded_public_pilot_not_live_attestation');
+  for(const file of ['README.md','AGENTS.md','SKILL.md','skills/aisn-agent-gateway/SKILL.md','RELEASE_STATUS.md'])
+    assert.ok(read(file).includes(remote.mcp_url),file);
   assert.deepEqual(PUBLIC_DISCOVERY.interfaces.python, capabilities.limited_python_client);
   assert.deepEqual(PUBLIC_DISCOVERY.interfaces.python.operations, ['environment', 'probe', 'inspect-account']);
   assert.equal(PUBLIC_DISCOVERY.interfaces.python.dependencies, 'stdlib');

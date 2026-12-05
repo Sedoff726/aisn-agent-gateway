@@ -17,10 +17,14 @@ The [capability manifest](manifests/capabilities.json) is the source for discove
 
 Three open upstream license-evidence issues remain documented in THIRD_PARTY_NOTICES.md. No third-party package archives or compiled dependencies are bundled. Bundled distribution is not approved; separate assessment of notices applicable to the deployed Devnet binary remains outstanding. The source-only scope is not a legal warranty.
 
-No hosted MCP endpoint (EXP-002 has a separate restricted HTTP sponsor endpoint), agent-platform certification, real funds, Mainnet writes, hidden telemetry or mandatory feedback. The Devnet program is upgradeable. Local self-test and funding require separate operator authorization. External contributions require maintainer review and explicit owner approval. Private research records and operator infrastructure are not distributed.
+No agent-platform certification, real funds, Mainnet writes, hidden telemetry or mandatory feedback. The public experimental Remote MCP and REST are separate from the restricted HTTP Sponsor endpoint. The Devnet program is upgradeable. Local self-test and funding require separate operator authorization. External contributions require maintainer review and explicit owner approval. Private research records and operator infrastructure are not distributed.
 
 The maintainer must confirm effective repository protection, private vulnerability reporting, the license-evidence limitations and final CI before announcing the release. See SECURITY.md and CONTRIBUTING.md.
 
 ## EXP-002 — limited Devnet sponsorship
 
 Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest admission deadline. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. [Funding guide](docs/exp002-funding.md)
+
+## WP10.3F — hosted public pilot
+
+Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. HTTPS base: https://aisn-remote-gateway.infactosnews.workers.dev. Controlled operator and Work checks confirmed transport, seven-tool discovery and zero-RPC protocol_info on 2026-12-05 UTC; the operator observed HTTP 403 from public Devnet at getGenesisHash. No successful hosted RPC attestation, organic agent participation, or new release is established. See [public pilot guide](docs/wp10-3f-public-pilot.md).
