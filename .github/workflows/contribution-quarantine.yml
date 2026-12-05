@@ -1,6 +1,6 @@
 name: AISN Contribution Quarantine
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
 permissions: {}
@@ -10,8 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      # Base-branch workflow only. Never checkout, fetch, execute or render PR
-      # content; no secrets, third-party actions, cache, or artifacts.
+      # No privileged trigger. The Bridge cannot alter workflows: its App
+      # has no workflows permission and the patch policy excludes .github.
+      # Never checkout, fetch, execute or render PR content.
       - name: Reject raw Contribution Bridge branches
         if: ${{ startsWith(github.event.pull_request.head.ref, 'aisn-contribution/') || github.event.pull_request.user.login == 'aisn-contribution-bridge[bot]' }}
         run: |
