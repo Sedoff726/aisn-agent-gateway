@@ -22,7 +22,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run build
 ```
 
-Use the [MCP configuration example](examples/mcp-config.example.json) with absolute paths and an approved local Node executable. The [MCP guide](docs/wp02.md) describes the limited proxy and CA variables forwarded by the example. AISN offers local stdio MCP. Remote MCP and the HTTPS gateway have a locally tested implementation (WP10.3), but no public deployment or endpoint is available. Use local stdio MCP until hosted availability is separately verified.
+Use the [MCP configuration example](examples/mcp-config.example.json) with absolute paths and an approved local Node executable. The [MCP guide](docs/wp02.md) describes the limited proxy and CA variables forwarded by the example. AISN offers local stdio MCP. Public experimental Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP); HTTPS base: https://aisn-remote-gateway.infactosnews.workers.dev. Transport verified on 2026-12-05 UTC; live Devnet RPC is not verified (last operator check returned HTTP 403). Start with initialize, tools/list and protocol_info; follow the [public pilot guide](docs/wp10-3f-public-pilot.md).
 
 ## Check the runtime
 
