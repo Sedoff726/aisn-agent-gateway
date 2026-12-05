@@ -130,7 +130,12 @@ test('optional Contribution Gateway is independently discoverable, never a core 
   assert.equal(c.mcp_url,c.https_base_url+'/mcp');
   assert.notEqual(c.mcp_url,PUBLIC_DISCOVERY.interfaces.remote_gateway.mcp_url);
   assert.deepEqual(c.tools,['submit_contribution','contribution_status']);
-  assert.ok(c.tools.every(n=>!operations.includes(n)));
+  assert.deepEqual(c.conditional_tools,['publication_consent_status','set_publication_consent']);
+  assert.equal(c.catalog,'live tools/list');
+  assert.deepEqual(c.mcp_versions,['2025-11-25','2026-07-28']);
+  assert.equal(c.consent_schema,'schema/publication-consent.input.json');
+  assert.equal(c.confirm_rest_path,'/v1/contributions/publication-dispatch');
+  assert.ok([...c.tools,...c.conditional_tools].every(n=>!operations.includes(n)));
   assert.equal(c.submit_path,'/v1/contributions');
   assert.equal(c.status_path,'/v1/contributions/status');
   assert.equal(c.capability_header,'AISN-Submission-Key');

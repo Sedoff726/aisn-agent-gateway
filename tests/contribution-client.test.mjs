@@ -49,6 +49,7 @@ test('only pinned HTTPS intake, credentials on stdin, no redirects or shell',()=
    assert.ok(config.includes('AISN-Submission-Key: '+key));assert.ok(!config.includes('/admin/'));
    assert.equal(config.includes('AISN-Data-Consent: private-review-only'),operation==='submit');
    assert.equal(config.includes('data-binary = '),operation==='submit');
+   assert.equal(config.includes('AISN-Status-Hints: next-action-v1'),operation==='status');
    return {status:0,stdout:'{}\n200\napplication/json'};
   });assert.deepEqual(result,{body:'{}',status:200,contentType:'application/json'});
  }
@@ -86,4 +87,14 @@ test('code patch status truthfully distinguishes verified publication from uncer
   assert.equal(requestPrepared('submit',local,{approved:true,root,transport:()=>json({...receipt,duplicate:true,published})}).published,published);
  }
  assert.throws(()=>requestPrepared('submit',local,{approved:true,root,transport:()=>json({...receipt,published:true},201)}),/INVALID_RESPONSE/);
+});
+
+test('E4C6 local client accepts only enumerated opt-in hints and legacy responses',t=>{
+ const {root}=fixture(t),local=prepareSubmission(submission,{root}).local_id;
+ const status={schema_version:1,receipt_id:id,status:'received',updated_at:'2026-12-05T04:00:00.000Z',published:false,applied:false};
+ const read=(v)=>requestPrepared('status',local,{approved:true,root,transport:()=>json(v)});
+ assert.equal(read(status).next_action,undefined);
+ assert.equal(read({...status,next_action:'await_owner_review'}).next_action,'await_owner_review');
+ assert.throws(()=>read({...status,next_action:'arbitrary private text'}),/INVALID_RESPONSE/);
+ assert.throws(()=>read({...status,next_action:'await_owner_review',extra:true}),/INVALID_RESPONSE/);
 });

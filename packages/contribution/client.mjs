@@ -5,6 +5,7 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {MAX_BODY,normalizeSubmission} from './contract.mjs';
+import {HINT_HEADER,HINT_VERSION,NEXT_ACTIONS} from './status-hints.mjs';
 
 export const INTAKE_URL='https://aisn-contribution-gateway.infactosnews.workers.dev/v1/contributions';
 const defaultRoot=fileURLToPath(new URL('../../local-state/contribution-client',import.meta.url));
@@ -62,6 +63,7 @@ export function curlTransport({operation,key,submission},run=spawnSync){
     'request = '+JSON.stringify(submit?'POST':'GET'),
     'header = '+JSON.stringify('AISN-Submission-Key: '+key),
     'header = "Accept: application/json"',
+    ...(!submit?['header = '+JSON.stringify(HINT_HEADER+': '+HINT_VERSION)]:[]),
     ...(submit?['header = "Content-Type: application/json"','header = "AISN-Data-Consent: private-review-only"','data-binary = '+JSON.stringify(JSON.stringify(normalizeSubmission(submission)))]:[])
   ].join('\n')+'\n';
   const r=run('curl',['-q','--config','-','--proto','=https','--silent','--show-error','--connect-timeout','10','--max-time','20','--max-filesize','16384','--write-out','\n%{http_code}\n%{content_type}'],{input:config,encoding:'utf8',timeout:25000,maxBuffer:32768,windowsHide:true});
@@ -81,7 +83,7 @@ function response(operation,r,kind){
     (v.published!==false&&(kind!=='code_patch'||r.status===201||operation==='status'&&v.status!=='accepted')))stop('INVALID_RESPONSE');
   if(operation==='submit'){
     if(!keys(v,['schema_version','status','receipt_id','duplicate','review_required','published','applied'])||v.status!=='received_for_review'||v.review_required!==true||v.duplicate!==(r.status===200))stop('INVALID_RESPONSE');
-  }else if(r.status!==200||!keys(v,['schema_version','receipt_id','status','updated_at','published','applied'])||!['received','quarantined','reviewing','accepted','rejected'].includes(v.status)||typeof v.updated_at!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v.updated_at)||!Number.isFinite(Date.parse(v.updated_at)))stop('INVALID_RESPONSE');
+  }else if(r.status!==200||!keys(v,['schema_version','receipt_id','status','updated_at','published','applied',...(Object.hasOwn(v,'next_action')?['next_action']:[])])||(Object.hasOwn(v,'next_action')&&!NEXT_ACTIONS.includes(v.next_action))||!['received','quarantined','reviewing','accepted','rejected'].includes(v.status)||typeof v.updated_at!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(v.updated_at)||!Number.isFinite(Date.parse(v.updated_at)))stop('INVALID_RESPONSE');
   return v;
 }
 export function requestPrepared(operation,id,{approved=false,root=defaultRoot,transport=curlTransport}={}){

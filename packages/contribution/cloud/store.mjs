@@ -3,6 +3,7 @@ import {SUMMARY_QUERY,summarizeRetained} from '../summary.mjs';
 import {normalizeSubmission,size} from '../contract.mjs';
 import {digest,tokenOK,uuidOK,fail} from './policy.mjs';
 import {consentView,nextConsent} from '../publication-consent.mjs';
+import {nextAction} from '../status-hints.mjs';
 const transitions={received:['quarantined','reviewing','rejected'],quarantined:['reviewing','rejected'],reviewing:['quarantined','accepted','rejected'],accepted:[],rejected:[]};
 export class CloudInbox{
   constructor(storage,policy){
@@ -18,11 +19,23 @@ export class CloudInbox{
   }
   one(query,...params){return this.sql.exec(query,...params).toArray()[0];}
   publication(id){return this.dispatchGate?this.dispatchGate.publicationForReceipt(id):false;}
-  consentStatus(row,patchSha,saved,operator){
+  // Only the capability holder opts in; no extra public request or persisted data.
+  withAgentHint(row,result,{hints=false,publicationEnabled=false}={}){
+    if(!hints)return result;
+    const saved=this.one('SELECT * FROM publication_consent WHERE receipt_id=?',row.id);
+    const p=this.dispatchGate?.plan(row.id);
+    const active=this.dispatchGate?.active(row,p,saved);
+    const published=this.publication(row.id);
+    const eligible=row.classification==='unverified'&&JSON.parse(row.payload).kind==='code_patch';
+    return {...result,next_action:nextAction({review:row.state,eligible,
+      publicationEnabled,published,consent:saved?.decision,
+      planState:active?(p.confirmed?'confirmed':'awaiting_confirmation'):null})};
+  }
+  consentStatus(row,patchSha,saved,operator,options){
     const result=consentView(row,patchSha,saved,{operator});
     result.published=this.publication(row.id);
     if(operator&&result.published!==false)result.eligible_for_next_review_gate=false;
-    return result;
+    return operator?result:this.withAgentHint(row,result,options);
   }
   admit(admin=false){
     const p=this.policy,now=Date.now(),day=86400000;
@@ -62,14 +75,16 @@ export class CloudInbox{
       return {schema_version:1,status:'received_for_review',receipt_id:row.id,duplicate,review_required:true,published:this.publication(row.id),applied:false};
     });
   }
-  async status(token){
-    const row=tokenOK(token)?this.one('SELECT id,state,updated_at FROM inbox WHERE token_digest=?',await digest(token)):null;
+  async status(token,options={}){
+    const query=options.hints?'SELECT id,state,updated_at,digest,payload,classification FROM inbox WHERE token_digest=?':
+      'SELECT id,state,updated_at FROM inbox WHERE token_digest=?';
+    const row=tokenOK(token)?this.one(query,await digest(token)):null;
     if(!row)fail('STATUS_NOT_FOUND',404);
-    return {schema_version:1,receipt_id:row.id,status:row.state,updated_at:row.updated_at,published:this.publication(row.id),applied:false};
+    return this.withAgentHint(row,{schema_version:1,receipt_id:row.id,status:row.state,updated_at:row.updated_at,published:this.publication(row.id),applied:false},options);
   }
   // The payload is immutable. Recheck identity and digest inside the synchronous
   // transaction after async hashing, so deletion/classification/review cannot race consent.
-  async consent(token,input=null,operatorId=null,operatorSha=null){
+  async consent(token,input=null,operatorId=null,operatorSha=null,options={}){
     const operator=operatorId!==null;
     if(operator&&(!uuidOK(operatorId)||!tokenOK(operatorSha)))fail('INVALID_INPUT');
     const lookup=operator?['SELECT id,digest,payload,state,classification FROM inbox WHERE id=? AND digest=?',operatorId,operatorSha]:
@@ -82,12 +97,12 @@ export class CloudInbox{
       const row=this.one(...lookup);
       if(!row||row.id!==before.id||row.digest!==before.digest)fail('STATUS_NOT_FOUND',404);
       const saved=this.one('SELECT * FROM publication_consent WHERE receipt_id=?',row.id);
-      if(input===null)return this.consentStatus(row,patchSha,saved,operator);
+      if(input===null)return this.consentStatus(row,patchSha,saved,operator,options);
       if(operator)fail('INVALID_INPUT');
       const next=nextConsent(row,patchSha,saved,input),time=new Date().toISOString();
       this.sql.exec('INSERT INTO publication_consent VALUES(?,?,?,?,?,?) ON CONFLICT(receipt_id) DO UPDATE SET submission_sha256=excluded.submission_sha256,patch_sha256=excluded.patch_sha256,revision=excluded.revision,decision=excluded.decision,updated_at=excluded.updated_at',
         next.receipt_id,next.submission_sha256,next.patch_sha256,next.revision,next.decision,time);
-      return this.consentStatus(row,patchSha,{...next,updated_at:time},operator);
+      return this.consentStatus(row,patchSha,{...next,updated_at:time},operator,options);
     });
   }
   summary(){

@@ -74,17 +74,17 @@ export class DispatchGate {
       return this.view(r,p,c);
     });
   }
-  async agent(token,input=null,header=null){
+  async agent(token,input=null,header=null,options={}){
     const key=tokenOK(token)?await digest(token):'';
     if(input!==null&&(!validMatch(input)||header!==DISPATCH_ACK))fail('DISPATCH_CONFIRMATION_REQUIRED',403);
     return this.tx(()=>{
       const r=this.one('SELECT id,digest,payload,state,classification FROM inbox WHERE token_digest=?',key);
       if(!r)fail('STATUS_NOT_FOUND',404);
       const p=this.plan(r.id),c=this.consent(r.id);
-      if(input===null)return this.view(r,p,c);
+      if(input===null)return this.inbox.withAgentHint(r,this.view(r,p,c),options);
       if(!this.active(r,p,c)||p.attempt_id||input.plan_id!==p.plan_id||input.consent_revision!==p.consent_revision||input.patch_sha256!==p.patch_sha256)fail('DISPATCH_CONFLICT',409);
       if(!p.confirmed)this.sql.exec('UPDATE dispatch_plan SET confirmed=1 WHERE receipt_id=?',r.id);
-      return this.view(r,{...p,confirmed:1},c);
+      return this.inbox.withAgentHint(r,this.view(r,{...p,confirmed:1},c),options);
     });
   }
   // Internal reconciliation record; once set, cannot be overwritten by retries.
