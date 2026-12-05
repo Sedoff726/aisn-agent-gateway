@@ -61,6 +61,7 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
   assert.match(b.find(t=>t.name==='prepare_feedback').description,/HTTPS/);
   assert.match(b.find(t=>t.name==='simulate').description,/HTTPS/);
   assert.match(b.find(t=>t.name==='protocol_info').description,/No RPC/);
+  for(const name of ['inspect','discover','build_self_test','verify_self_test'])assert.match(b.find(t=>t.name===name).description,/Gateway-configured Devnet RPC/);
   a[0].inputSchema.properties.network.const='mainnet';
   a[0].annotations.readOnlyHint=false;
   a.pop();

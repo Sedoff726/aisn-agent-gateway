@@ -1,0 +1,36 @@
+# Local-only candidate. Never deploy until explicit owner approval.
+name = "aisn-contribution-gateway"
+main = "worker.mjs"
+compatibility_date = "2026-12-04"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+preview_urls = false
+
+[vars]
+AISN_CONTRIBUTION_HOST = "aisn-contribution-gateway.invalid"
+AISN_CONTRIBUTION_ENABLED = "false"
+AISN_CONTRIBUTION_MCP_ENABLED = "false"
+AISN_CONTRIBUTION_OPERATOR_ENABLED = "false"
+# All forwarded public attempts, including status and malformed requests.
+AISN_CONTRIBUTION_REQUESTS_PER_MINUTE = "12"
+AISN_CONTRIBUTION_REQUESTS_PER_HOUR = "120"
+AISN_CONTRIBUTION_REQUESTS_PER_DAY = "600"
+AISN_CONTRIBUTION_REQUESTS_PER_31_DAYS = "6000"
+AISN_CONTRIBUTION_MAX_CONCURRENT = "4"
+AISN_CONTRIBUTION_MAX_ROWS = "1000"
+AISN_CONTRIBUTION_MAX_BYTES = "8388608"
+AISN_CONTRIBUTION_MAX_NEW_PER_DAY = "100"
+AISN_CONTRIBUTION_RETENTION_DAYS = "30"
+AISN_CONTRIBUTION_ADMIN_REQUESTS_PER_MINUTE = "20"
+AISN_CONTRIBUTION_ADMIN_REQUESTS_PER_DAY = "200"
+# AISN_CONTRIBUTION_OPERATOR_KEY must be a secret (32 random bytes hex), never a var.
+
+[observability]
+enabled = false
+
+[durable_objects]
+bindings = [{ name = "CONTRIBUTION_QUEUE", class_name = "ContributionQueue" }]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ContributionQueue"]

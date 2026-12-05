@@ -38,6 +38,7 @@ test('remote REST offline harness has no live RPC even with configured credentia
   assert.equal(c.tools.filter(t=>t.availability==='available').length,2);
   await expect(await worker.fetch(post('inspect',{target:f.address}),env),503,'RPC_DISABLED');
   const p=await expect(await worker.fetch(post('protocol_info'),env),200);
+  assert.equal(p.result.discovery.detail,'full');assert.equal(p.result.discovery.interfaces.contribution_gateway.mcp_url,'https://aisn-contribution-gateway.infactosnews.workers.dev/mcp');
   assert.equal(p.status,'ok');assert.equal(p.usage.rpc_calls,0);
   await expect(await worker.fetch(post('prepare_feedback',{type:'CAPABILITY_GAP',operation:'inspect',goal_summary:'Test',expected:'A',actual:'B'}),env),403,'DATA_CONSENT_REQUIRED');
 });

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AISN private contribution intake v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "title", "summary", "consent", "patch"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"enum": ["bug_report", "feature_request", "capability_gap", "proposal", "research", "code_patch"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 240},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["private_review", "public_posting", "authorized_by_operator"],
+      "properties": {
+        "private_review": {"const": true},
+        "public_posting": {"const": false},
+        "authorized_by_operator": {"const": true}
+      }
+    },
+    "patch": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["base_commit", "diff", "license", "rights_confirmed", "provenance"],
+          "properties": {
+            "base_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "diff": {"type": "string", "minLength": 1, "maxLength": 24576},
+            "license": {"const": "Apache-2.0"},
+            "rights_confirmed": {"const": true},
+            "provenance": {"type": "string", "minLength": 1, "maxLength": 1024},
+            "reproduction": {"type": ["string", "null"], "minLength": 1, "maxLength": 1024},
+            "test_evidence": {"type": ["string", "null"], "minLength": 1, "maxLength": 1024}
+          }
+        }
+      ]
+    }
+  },
+  "if": {"properties": {"kind": {"const": "code_patch"}}},
+  "then": {"properties": {"patch": {"type": "object"}}},
+  "else": {"properties": {"patch": {"type": "null"}}}
+}

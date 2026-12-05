@@ -122,6 +122,38 @@ test('operator commands and optional interfaces are discoverable without widenin
   assert.equal(PUBLIC_DISCOVERY.local_operator_self_test.verify_signs_or_submits, false);
 });
 
+test('optional Contribution Gateway is independently discoverable, never a core tool or mandatory action', async () => {
+  const c=PUBLIC_DISCOVERY.interfaces.contribution_gateway;
+  assert.deepEqual(c,capabilities.discovery.interfaces.contribution_gateway);
+  assert.deepEqual(c,manifest.contribution_gateway);
+  assert.equal(c.mcp_url,'https://aisn-contribution-gateway.infactosnews.workers.dev/mcp');
+  assert.equal(c.mcp_url,c.https_base_url+'/mcp');
+  assert.notEqual(c.mcp_url,PUBLIC_DISCOVERY.interfaces.remote_gateway.mcp_url);
+  assert.deepEqual(c.tools,['submit_contribution','contribution_status']);
+  assert.ok(c.tools.every(n=>!operations.includes(n)));
+  assert.equal(c.submit_path,'/v1/contributions');
+  assert.equal(c.status_path,'/v1/contributions/status');
+  assert.equal(c.capability_header,'AISN-Submission-Key');
+  assert.equal(c.consent_header,'AISN-Data-Consent: private-review-only');
+  for(const k of ['automatic_submission','automatic_application','automatic_publication','github_account_required'])assert.equal(c[k],false);
+  for(const k of ['approval_required','voluntary'])assert.equal(c[k],true);
+  assert.equal(c.live_state,'unknown');
+  assert.equal(c.availability_semantics,'recorded_controlled_pilot_not_live_attestation');
+  assert.equal(PUBLIC_DISCOVERY.read_requirements.feedback,false);
+  assert.equal(PUBLIC_DISCOVERY.feedback.effect,'local_preview');
+  assert.equal(PUBLIC_DISCOVERY.feedback.automatic_submission,false);
+  assert.doesNotMatch(JSON.stringify(c),/operator\/|operator.key|OPERATOR_KEY|receipt_id|[0-9a-f]{64}/);
+  for(const file of ['README.md','AGENTS.md','SKILL.md','skills/aisn-agent-gateway/SKILL.md','FEEDBACK.md','RELEASE_STATUS.md',c.documentation])assert.ok(read(file).includes(c.mcp_url),file);
+  assert.ok(read(c.local_client).includes(c.https_base_url+c.submit_path));
+  const {gateway,assertOffline}=offlineGateway({programId:deployment.program_id});
+  const r=await gateway.run('protocol_info',request);
+  assert.equal(r.result.discovery.detail,'full');
+  assert.deepEqual(r.result.discovery.interfaces.contribution_gateway,c);
+  assert.equal(r.usage.rpc_calls,0);
+  assert.ok(Buffer.byteLength(JSON.stringify(r))<=8192);
+  assertOffline();
+});
+
 test('runtime discovery flags match the accepted diagnostic parser and have bounded read-only effects', () => {
   const runtime = PUBLIC_DISCOVERY.runtime_check;
   const live = runtime.live;

@@ -43,6 +43,32 @@ export const PUBLIC_DISCOVERY = {
     "remote_mcp": true,
     "remote_https_gateway": true,
     "unavailable_route": "report_blocker",
+    "contribution_gateway": {
+      "mcp_url": "https://aisn-contribution-gateway.infactosnews.workers.dev/mcp",
+      "https_base_url": "https://aisn-contribution-gateway.infactosnews.workers.dev",
+      "transport": "streamable_http",
+      "tools": [
+        "submit_contribution",
+        "contribution_status"
+      ],
+      "submit_path": "/v1/contributions",
+      "status_path": "/v1/contributions/status",
+      "input_schema": "schema/contribution.input.json",
+      "capability_header": "AISN-Submission-Key",
+      "capability_format": "32_random_bytes_lowercase_hex",
+      "consent_header": "AISN-Data-Consent: private-review-only",
+      "approval_required": true,
+      "voluntary": true,
+      "github_account_required": false,
+      "automatic_submission": false,
+      "automatic_application": false,
+      "automatic_publication": false,
+      "live_state": "unknown",
+      "hosted_controlled_verified_utc": "2026-12-05",
+      "availability_semantics": "recorded_controlled_pilot_not_live_attestation",
+      "documentation": "docs/wp10-4c3-public-contributions.md",
+      "local_client": "packages/contribution/client.mjs"
+    },
     "remote_gateway": {
       "mcp_url": "https://aisn-remote-gateway.infactosnews.workers.dev/mcp",
       "https_base_url": "https://aisn-remote-gateway.infactosnews.workers.dev",

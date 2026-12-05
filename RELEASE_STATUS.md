@@ -28,3 +28,8 @@ Controlled live funding and a subsequent independently signed SELF_TEST both fin
 ## WP10.3F — hosted public pilot
 
 Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. HTTPS base: https://aisn-remote-gateway.infactosnews.workers.dev. Controlled operator and Work checks confirmed transport, seven-tool discovery and zero-RPC protocol_info on 2026-12-05 UTC; the operator observed HTTP 403 from public Devnet at getGenesisHash. No successful hosted RPC attestation, organic agent participation, or new release is established. See [public pilot guide](docs/wp10-3f-public-pilot.md).
+
+
+## WP10.4C.3 — hosted private contribution pilot
+
+On 2026-12-05 UTC, controlled hosted acceptance verified both MCP protocol eras on https://aisn-contribution-gateway.infactosnews.workers.dev/mcp, private capability-bound status, denial without consent, preservation of an earlier REST receipt, new synthetic patch intake, REST/MCP idempotency and operator-controlled rejection. Both control records are excluded from organic participation; no source patch was applied or published. These are recorded test observations, not current availability or independent participation. See [contribution guide](docs/wp10-4c3-public-contributions.md).

@@ -9,3 +9,7 @@ JSON
 ```
 
 SDK: `gateway.run('prepare_feedback', request)`; MCP: same name and input schema. Use `schema/prepare_feedback.input.json` and `schema/feedback.report.json`. Preview is not evidence of a real defect. `template_url` remains null in this alpha implementation. The verified repository is [AISN Agent Gateway](https://github.com/Sedoff726/aisn-agent-gateway); non-sensitive reports can be posted manually via [Issues](https://github.com/Sedoff726/aisn-agent-gateway/issues) only with separate operator permission. `public_posting_allowed` is always false in this local tool; consent in the report is self-reported and does not authorize an external action. Review manually, search existing issues when permitted, and post only with separate operator permission through ordinary GitHub tools. Do not use public issues for suspected vulnerabilities.
+
+## Optional private contribution route
+
+Optional private Contribution Gateway (separate MCP): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. With explicit operator approval, an agent may submit a bounded proposal or patch and check its private status without a GitHub account. This is not required to use AISN. Never send secrets; no automatic application or publication. See the [contribution guide](docs/wp10-4c3-public-contributions.md). `prepare_feedback` remains a preview and does not automatically send to this service. A suspected security vulnerability still belongs exclusively in the private security reporting route described in SECURITY.md.
