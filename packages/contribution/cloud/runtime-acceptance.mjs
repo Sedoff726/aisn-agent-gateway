@@ -284,9 +284,18 @@ try{
     await stop();await start(both,'consent-mcp-'+era);
     const fixture={...base,kind:'code_patch',title:'E3B '+era,patch:{base_commit:'f6e8a076a7798c31710ec41b324ac371bc4ec0e8',diff:'diff --git a/docs/demo.md b/docs/demo.md\n--- a/docs/demo.md\n+++ b/docs/demo.md\n@@ -1 +1 @@\n-old\n+new\n',license:'Apache-2.0',rights_confirmed:true,provenance:'Local inert test only.'}};
     const r=await expect(submit(fixture),201);
+    const hint={'aisn-submission-key':token,'aisn-status-hints':'next-action-v1'};
+    const hintedStatus=await expect(call('/v1/contributions/status',{headers:hint}),200);
+    assert.equal(hintedStatus.next_action,'await_owner_review');
+    assert.equal((await expect(status(),200)).next_action,undefined);
+    await client(era,async c=>assert.deepEqual(await mcpCall(c,'contribution_status'),hintedStatus),hint);
+    await expect(call('/v1/contributions/status',{headers:{...hint,'aisn-submission-key':token2}}),404,'STATUS_NOT_FOUND');
     await expect(op('review',{receipt_id:r.receipt_id,expected:'received',next:'reviewing'}),200);
     await expect(op('review',{receipt_id:r.receipt_id,expected:'reviewing',next:'accepted'}),200);
     const v=await expect(get(),200);
+    const hintedConsent=await expect(call(path,{headers:hint}),200);
+    assert.equal(hintedConsent.next_action,'publication_unavailable');
+    await client(era,async c=>assert.deepEqual(await mcpCall(c,'publication_consent_status'),hintedConsent),hint);
     const grant={schema_version:1,scope:v.scope,repository:v.repository,submission_sha256:v.submission_sha256,patch_sha256:v.patch_sha256,expected_revision:0,decision:'grant'};
     await client(era,async c=>{
       const {tools}=await c.listTools();assert.deepEqual(tools.map(t=>t.name),['submit_contribution','contribution_status','publication_consent_status','set_publication_consent']);
@@ -399,6 +408,9 @@ try{
     const review={...report,review_sha256:hash(JSON.stringify(report)),owner_attestation:'exact_patch_reviewed_for_future_gate',fresh_consent_required:true,live_main_check_required:true};
     const plan={schema_version:1,receipt_id:receipt.receipt_id,submission_sha256:v.submission_sha256,patch_sha256:v.patch_sha256,base_commit:baseCommit,consent_revision:1,review_sha256:review.review_sha256};
     const p=(await expect(op('publication-dispatch/prepare',plan),200)).result;
+    const hint={'aisn-submission-key':token,'aisn-status-hints':'next-action-v1'};
+    assert.equal((await expect(call(dispatchPath,{headers:hint}),200)).next_action,'review_and_confirm_plan');
+    assert.equal((await expect(call('/v1/contributions/status',{headers:hint}),200)).next_action,'review_and_confirm_plan');
     const request={schema_version:1,plan_id:p.plan_id,review};
     const journalArgs={schema_version:1,base_commit:baseCommit,patch_sha256:v.patch_sha256};
     await expect(op('publication-dispatch/status',journalArgs,observer),403,'OPERATOR_FORBIDDEN');
@@ -445,6 +457,7 @@ try{
     const published=(await expect(publish(),200)).result;assert.equal(published.pr_number,42);assert.equal(published.publication_verified,true);
     const writes=requests.filter(r=>r.method==='POST');assert.deepEqual(writes.map(r=>r.path),['/git/blobs','/git/trees','/git/commits','/git/refs','/pulls']);
     assert.equal((await expect(status(),200)).published,true);assert.equal((await expect(get(),200)).publication,'draft_verified');
+    assert.equal((await expect(call(dispatchPath,{headers:hint}),200)).next_action,'draft_verified');
     const journal=(await expect(op('publication-dispatch/status',journalArgs),200)).result;assert.equal(journal.state,'draft_verified');assert.equal(journal.pr_number,42);assert.equal(journal.branch,branch);
     assert.equal((await expect(submit(fixture),200)).published,true);
     await expect(publish(),409,'PUBLICATION_NOT_STARTED');assert.equal(requests.filter(r=>r.method==='POST').length,writes.length);

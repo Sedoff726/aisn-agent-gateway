@@ -67,7 +67,18 @@ export const PUBLIC_DISCOVERY = {
       "hosted_controlled_verified_utc": "2026-12-05",
       "availability_semantics": "recorded_controlled_pilot_not_live_attestation",
       "documentation": "docs/wp10-4c3-public-contributions.md",
-      "local_client": "packages/contribution/client.mjs"
+      "local_client": "packages/contribution/client.mjs",
+      "conditional_tools": [
+        "publication_consent_status",
+        "set_publication_consent"
+      ],
+      "catalog": "live tools/list",
+      "mcp_versions": [
+        "2025-11-25",
+        "2026-07-28"
+      ],
+      "consent_schema": "schema/publication-consent.input.json",
+      "confirm_rest_path": "/v1/contributions/publication-dispatch"
     },
     "remote_gateway": {
       "mcp_url": "https://aisn-remote-gateway.infactosnews.workers.dev/mcp",

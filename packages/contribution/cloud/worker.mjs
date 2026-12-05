@@ -1,5 +1,6 @@
 import {DurableObject} from 'cloudflare:workers';
 import {ContributionError} from '../contract.mjs';
+import {HINT_HEADER,HINT_VERSION} from '../status-hints.mjs';
 import {createContributionHandler,body} from '../handler.mjs';
 import {contributionMcp} from './mcp.mjs';
 import {CloudInbox} from './store.mjs';
@@ -19,6 +20,12 @@ export class ContributionQueue extends DurableObject {
     super(ctx,env);this.env=env;this.p=limits(env);this.inbox=new CloudInbox(ctx.storage,this.p);
     this.dispatch=new DispatchGate(this.inbox);
     this.publicActive=0;this.operatorActive=0;
+  }
+  hintOptions(req){
+    return {hints:req.headers.get(HINT_HEADER)===HINT_VERSION,publicationEnabled:[
+      'AISN_CONTRIBUTION_PUBLICATION_DISPATCH_ENABLED','AISN_CONTRIBUTION_PUBLICATION_CONSENT_ENABLED',
+      'AISN_CONTRIBUTION_OPERATOR_ENABLED','AISN_CONTRIBUTION_GITHUB_PUBLICATION_ENABLED'
+    ].every(k=>this.env[k]==='true')};
   }
   async fetch(req){
     try{
@@ -41,9 +48,9 @@ export class ContributionQueue extends DurableObject {
           if(this.env.AISN_CONTRIBUTION_MCP_ENABLED!=='true')return error('MCP_DISABLED',503);
           return await contributionMcp(req,this.inbox,{publicationEnabled:
             this.env.AISN_CONTRIBUTION_PUBLICATION_CONSENT_ENABLED==='true'&&
-            this.env.AISN_CONTRIBUTION_MCP_PUBLICATION_CONSENT_ENABLED==='true'});
+            this.env.AISN_CONTRIBUTION_MCP_PUBLICATION_CONSENT_ENABLED==='true',hintOptions:this.hintOptions(req)});
         }
-        return await createContributionHandler({enabled:true,host:this.env.AISN_CONTRIBUTION_HOST,inbox:this.inbox})(req);
+        return await createContributionHandler({enabled:true,host:this.env.AISN_CONTRIBUTION_HOST,inbox:this.inbox,statusOptions:this.hintOptions(req)})(req);
       }finally{this[counter]--;}
     }catch(e){return safeError(e);}
   }
@@ -55,24 +62,24 @@ export class ContributionQueue extends DurableObject {
     this.dispatchEnabled();
     if(req.headers.has('authorization')||req.headers.has('cookie'))fail('TARGET_FORBIDDEN',403);
     const token=req.headers.get('aisn-submission-key');
-    if(req.method==='GET')return json(await this.dispatch.agent(token));
+    if(req.method==='GET')return json(await this.dispatch.agent(token,null,null,this.hintOptions(req)));
     if(req.method!=='POST')fail('METHOD_NOT_ALLOWED',405);
     if(!/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers.get('content-type')??'')||
       !/^(?:identity)?$/i.test(req.headers.get('content-encoding')??''))fail('CONTENT_TYPE',415);
     const input=await body(req,2048);
     if(input===null)fail('INVALID_INPUT');
-    return json(await this.dispatch.agent(token,input,req.headers.get('aisn-data-consent')));
+    return json(await this.dispatch.agent(token,input,req.headers.get('aisn-data-consent'),this.hintOptions(req)));
   }
   async publicationConsent(req){
     if(this.env.AISN_CONTRIBUTION_PUBLICATION_CONSENT_ENABLED!=='true')fail('PUBLICATION_CONSENT_DISABLED',503);
     if(req.headers.has('authorization')||req.headers.has('cookie'))fail('TARGET_FORBIDDEN',403);
     const token=req.headers.get('aisn-submission-key');
-    if(req.method==='GET')return json(await this.inbox.consent(token));
+    if(req.method==='GET')return json(await this.inbox.consent(token,null,null,null,this.hintOptions(req)));
     if(req.method!=='POST')fail('METHOD_NOT_ALLOWED',405);
     if(!/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers.get('content-type')??'')||
        !/^(?:identity)?$/i.test(req.headers.get('content-encoding')??''))fail('CONTENT_TYPE',415);
     const input=validateConsentDecision(await body(req,2048),req.headers.get('aisn-data-consent'));
-    return json(await this.inbox.consent(token,input));
+    return json(await this.inbox.consent(token,input,null,null,this.hintOptions(req)));
   }
   async publish(req,data){
     this.dispatchEnabled();

@@ -1,9 +1,9 @@
-# WP10.4C.1 — agent-side contribution client (offline candidate)
+# WP10.4C.1 — agent-side contribution client (local private-review client)
 
 WP10.4B.2 R2 verified the hosted private-review inbox using eleven bounded HTTPS
 requests; a controlled synthetic patch was rejected and never applied or published.
-This candidate adds a local client only. It neither deploys a Worker nor announces
-a new endpoint in public discovery.
+The local private-review client remains supported; the current hosted MCP and REST
+workflow, including optional status hints, is in the [current quick start](wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route).
 
 ## Requirements and boundaries
 
@@ -72,7 +72,7 @@ it cannot guarantee the absence of confidential content.
    ```
 
    Status uses the same key. It reports only the state and receipt belonging to that
-   capability. If a submission outcome was uncertain, check status before manually
+   capability, optionally with a fixed advisory next_action from a supporting server. If a submission outcome was uncertain, check status before manually
    retrying the identical prepared record. A 404 does not prove permanent absence
    (record may be absent, expired or inaccessible). Never generate another key to
    retry the same record. A changed contribution is a new submission requiring
@@ -83,8 +83,7 @@ or availability failures and stop; do not loop or evade limits. The client uses
 normal curl networking, no proxy or security-filter circumvention. An environment
 without approved HTTPS access should stop at offline preparation. The code does
 not apply patches even when status is accepted. Server records and local files
-have independent lifetimes. Review and GitHub App publication are separate future
-operator-controlled operations.
+have independent lifetimes. Review and GitHub App publication are separate operator-controlled operations.
 
 ## Acceptance
 

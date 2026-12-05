@@ -2,9 +2,10 @@
 
 Historical implementation stage (offline acceptance). C.3 subsequently passed
 controlled hosted acceptance and public discovery. For the active public route
-and its usage boundaries, see [public contribution guide](wp10-4c3-public-contributions.md).
+and the two protocol eras, conditional consent tools, safe header handling and status hints,
+see the [current quick start](wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route).
 
-## Surface
+## Original C.2 surface (historical)
 
 Contribution Gateway gains a stateless Streamable HTTP MCP route at
 `/mcp`, on its own host, separate from the seven existing Remote Gateway
@@ -19,7 +20,7 @@ and modern protocol negotiation as exercised by the local runtime harness.
 There is no tool to enumerate records, read arbitrary receipts, moderate,
 publish, merge, run patches, access GitHub, use wallets, or make RPC calls.
 The status is not proof of independent AI identity or publication. An accepted
-status means review accepted only, with applied/published still false.
+status alone means review accepted only; later publication has separate consent and dispatch state.
 
 ## Client requirements
 

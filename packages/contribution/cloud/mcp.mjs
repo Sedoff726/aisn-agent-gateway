@@ -20,7 +20,7 @@ const consentTools=[
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const result=v=>({content:[{type:'text',text:JSON.stringify(v)}],structuredContent:v,isError:v.status==='error'});
 const denied=code=>result({schema_version:1,status:'error',error:{code}});
-function toolServer(inbox,key,consent,publicationEnabled){
+function toolServer(inbox,key,consent,publicationEnabled,hintOptions){
   const server=new Server({name:'aisn-contribution-gateway',version:'0.1.0-alpha'},{capabilities:{tools:{}}});
   server.setRequestHandler('tools/list',async()=>({tools:structuredClone(publicationEnabled?[...tools,...consentTools]:tools)}));
   server.setRequestHandler('tools/call',async({params})=>{
@@ -33,15 +33,15 @@ function toolServer(inbox,key,consent,publicationEnabled){
       }
       if(params.name==='contribution_status'){
         if(!object(args)||Object.keys(args).length!==0)fail('INVALID_INPUT');
-        return result(await inbox.status(key));
+        return result(await inbox.status(key,hintOptions));
       }
       if(publicationEnabled&&params.name==='publication_consent_status'){
         if(!object(args)||Object.keys(args).length!==0)fail('INVALID_INPUT');
-        return result(await inbox.consent(key));
+        return result(await inbox.consent(key,null,null,null,hintOptions));
       }
       if(publicationEnabled&&params.name==='set_publication_consent'){
         if(new TextEncoder().encode(JSON.stringify(args)).length>2048)fail('BODY_LIMIT',413);
-        return result(await inbox.consent(key,validateConsentDecision(args,consent)));
+        return result(await inbox.consent(key,validateConsentDecision(args,consent),null,null,hintOptions));
       }
       return denied('NOT_FOUND');
     }catch(e){return denied(e instanceof ContributionError?e.code:'INTAKE_UNAVAILABLE');}
@@ -49,7 +49,7 @@ function toolServer(inbox,key,consent,publicationEnabled){
   return server;
 }
 
-export async function contributionMcp(req,inbox,{publicationEnabled=false}={}){
+export async function contributionMcp(req,inbox,{publicationEnabled=false,hintOptions}={}){
   if(req.method!=='POST')return error('METHOD_NOT_ALLOWED',405);
   if(req.headers.has('authorization')||req.headers.has('cookie'))return error('TARGET_FORBIDDEN',403);
   if(!/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers.get('content-type')??'')||
@@ -77,7 +77,7 @@ export async function contributionMcp(req,inbox,{publicationEnabled=false}={}){
     }
   }
   const clean=new Request(req.url,{method:'POST',headers,body:JSON.stringify(parsed)});
-  const handler=createMcpHandler(()=>toolServer(inbox,key,consent,publicationEnabled===true),{legacy:'stateless',maxRequestBodySize:MAX_MCP_BODY});
+  const handler=createMcpHandler(()=>toolServer(inbox,key,consent,publicationEnabled===true,hintOptions),{legacy:'stateless',maxRequestBodySize:MAX_MCP_BODY});
   const r=await handler.fetch(clean,{parsedBody:parsed});
   const safe=new Headers(r.headers);
   safe.set('cache-control','no-store');safe.set('x-content-type-options','nosniff');safe.set('referrer-policy','no-referrer');

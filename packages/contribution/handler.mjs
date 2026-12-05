@@ -24,7 +24,7 @@ export async function body(req, limit = MAX_BODY) {
   } catch(e) {if(e instanceof ContributionError)throw e;throw new ContributionError('INVALID_INPUT');}
   finally{clearTimeout(timer);void reader.cancel().catch(()=>{});}
 }
-export function createContributionHandler({enabled=false,host,inbox}={}) {
+export function createContributionHandler({enabled=false,host,inbox,statusOptions}={}) {
   return async req=>{
     try{
       if(!enabled||!inbox||!host)return fail('INTAKE_DISABLED',503);
@@ -35,7 +35,7 @@ export function createContributionHandler({enabled=false,host,inbox}={}) {
       const token=req.headers.get('aisn-submission-key');
       if(u.pathname==='/v1/contributions/status'){
         if(req.method!=='GET')return fail('METHOD_NOT_ALLOWED',405);
-        return response(await inbox.status(token),200);
+        return response(await inbox.status(token,statusOptions),200);
       }
       if(u.pathname!=='/v1/contributions')return fail('NOT_FOUND',404);
       if(req.method!=='POST')return fail('METHOD_NOT_ALLOWED',405);

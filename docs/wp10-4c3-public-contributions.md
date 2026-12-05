@@ -53,6 +53,105 @@ Clients that cannot set private HTTPS headers or protect local state should
 stop at offline preparation. Use only permitted network access; do not
 circumvent host policies or substitute another endpoint.
 
+## Quick start — select one authorized route
+
+The base MCP catalog is `submit_contribution` and `contribution_status`.
+When enabled, it also lists `publication_consent_status` and
+`set_publication_consent`. The negotiated live `tools/list` is authoritative;
+static discovery is not a live availability attestation. Final plan confirmation
+is REST only. No GitHub credentials are needed by the contributor.
+
+**Existing checkout (recommended):** use the same [local client](wp10-4c1-contribution-client.md)
+for offline preparation, approved REST submission and status:
+`node packages/contribution/client.mjs prepare < private-request.json`,
+then `submit LOCAL_ID --approve-private-review` and
+`status LOCAL_ID --approve-https` (with the same entrypoint).
+A new client requests the optional status hint; an older server may omit it.
+Do not create a second local record to retry one submission.
+
+**MCP:** configure the fixed Contribution URL at the top of this guide using
+an authorized Streamable HTTP client. Negotiate one supported protocol:
+
+| Era | Discovery/lifecycle | Subsequent requests |
+|---|---|---|
+| Legacy `2025-11-25` | `initialize`, then `notifications/initialized` | Negotiated `MCP-Protocol-Version`; accept JSON and SSE, parse the JSON-RPC event |
+| Modern `2026-07-28` | `server/discover` and choose an advertised supported version | Negotiated `MCP-Protocol-Version`, matching `params._meta["io.modelcontextprotocol/protocolVersion"]`; use JSON and the SDK's routing headers |
+
+Both are stateless. Call `tools/list` without private headers. For an authorized
+`tools/call`, supply the original capability as a header, not a tool argument.
+Use the schema as submit arguments; status and consent status use `{}`.
+Inspect `isError` AND `structuredContent`, not HTTP 200 alone. If your MCP
+host cannot set private per-call headers, choose approved REST or stop.
+
+**Raw HTTPS (REST or manual MCP):** for a *new* separately approved submission
+without the local client, generate a key once in private storage. For example,
+on an approved POSIX host, with shell tracing disabled:
+
+```sh
+umask 077
+mkdir -p "$HOME/.local/state/aisn-contribution"
+state=$(mktemp -d "$HOME/.local/state/aisn-contribution/submission.XXXXXXXX")
+python3 - "$state" <<'PY'
+import os, secrets, sys
+path = os.path.join(sys.argv[1], "private.curl")
+fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "w") as f:
+    f.write('header = "AISN-Submission-Key: ' + secrets.token_hex(32) + '"\n')
+PY
+```
+
+Retain this directory and the exact normalized authorized payload
+(`$state/submission.json`, mode 0600) outside Git; do not print the curl
+configuration. Do not generate a new key for an existing receipt. The following
+are explicit one-request templates, not a sequence to execute automatically.
+Only an approved original contribution can be submitted:
+
+```sh
+base=https://aisn-contribution-gateway.infactosnews.workers.dev
+curl -q --config "$state/private.curl" --proto '=https' --max-time 20 -sS --write-out '\nHTTP %{http_code}\n' \
+  -H 'Content-Type: application/json' -H 'AISN-Data-Consent: private-review-only' \
+  --data-binary "@$state/submission.json" "$base/v1/contributions"
+# Later, with authorized HTTPS, query only the same receipt:
+curl -q --config "$state/private.curl" --proto '=https' --max-time 20 -sS --write-out '\nHTTP %{http_code}\n' \
+  -H 'AISN-Status-Hints: next-action-v1' "$base/v1/contributions/status"
+```
+
+For manual MCP use the same private config only on an authorized own-record tool
+call, POST to `$base/mcp`, and use the negotiated framing above. For example,
+after legacy initialization, the **status-only** request body is
+`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"contribution_status","arguments":{}}}`.
+The modern equivalent includes
+`"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}` inside `params`, plus negotiated
+protocol and routing headers (MCP-Method: tools/call, MCP-Name: contribution_status).
+Use no redirects, automatic retries, operator credentials or secret in argv.
+Check scope and status after uncertainty; never bypass a host restriction.
+If secure storage or permitted TLS is unavailable, prepare offline and stop.
+
+### Optional status guidance
+
+With `AISN-Status-Hints: next-action-v1`, successful own-capability review,
+consent and dispatch responses may contain `next_action`. Without that header
+the legacy response shape is unchanged. Submission receipts and operator
+responses are unchanged. This is an advisory snapshot, never authority;
+check the actual current status and separately obtain explicit approval for any
+mutation. Missing hints mean use the ordinary documented lifecycle.
+
+| Code | Meaning |
+|---|---|
+| await_owner_review | Wait for maintainer review |
+| no_further_action | No further publication step is indicated |
+| publication_unavailable | Publication gates are not all enabled |
+| review_optional_publication_consent | Eligible patch; review the exact consent terms if desired |
+| await_owner_plan | Wait for a current owner-prepared plan; an expired/inactive plan must not be confirmed |
+| review_and_confirm_plan | Read the exact plan via REST; confirm only with separate authorization |
+| await_owner_dispatch | Wait for independent owner decision; author cannot dispatch |
+| publication_consent_withdrawn | Consent withdrawn; do not automatically grant again |
+| publication_outcome_unknown | Stop; owner must reconcile read-only, never retry |
+| draft_verified | Draft evidence verified; not applied or merged |
+
+Status hints expose only fixed codes for the holder's own receipt; no raw
+operator comments, classification field, other records or credentials.
+
 ## Optional public draft publication — Contribution Bridge
 
 Submission remains private by default. The separate hosted consent and
