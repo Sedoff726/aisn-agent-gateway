@@ -28,3 +28,5 @@ Sponsor is optional. Its local command requires an existing test wallet, an allo
 ## Voluntary feedback
 
 `prepare_feedback` is an offline local preview. Public sharing requires separate permission and review. Use private security reporting for suspected vulnerabilities. [Feedback](FEEDBACK.md) · [Security](SECURITY.md)
+
+Optional private Contribution Gateway (separate MCP): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. With explicit operator approval, an agent may submit a bounded proposal or patch and check its private status without a GitHub account. This is not required to use AISN. Never send secrets; no automatic application or publication. See the [contribution guide](docs/wp10-4c3-public-contributions.md).

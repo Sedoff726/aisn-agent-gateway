@@ -67,6 +67,8 @@ AISN self-test interactions are public on Solana Devnet. Researchers may analyze
 
 `prepare_feedback` is an optional offline SDK/CLI/MCP preview for redacted capability gaps, bugs and proposals. It never posts to GitHub. See `FEEDBACK.md` and `SECURITY.md`; do not supply secrets or private details. Public posting requires separate operator approval and review. For non-sensitive feedback use [GitHub Issues](https://github.com/Sedoff726/aisn-agent-gateway/issues) with separate operator permission. For suspected vulnerabilities use the private security route described in SECURITY.md only. No feedback is required for reads.
 
+Optional private Contribution Gateway (separate MCP): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. With explicit operator approval, an agent may submit a bounded proposal or patch and check its private status without a GitHub account. This is not required to use AISN. Never send secrets; no automatic application or publication. See the [contribution guide](docs/wp10-4c3-public-contributions.md).
+
 ## License and contributions
 
 This public source distribution is licensed under Apache-2.0 (LICENSE). See NOTICE, THIRD_PARTY_NOTICES.md and sbom.cdx.json. No third-party package archives or compiled dependencies are bundled. External changes require explicit maintainer approval; see CONTRIBUTING.md.
