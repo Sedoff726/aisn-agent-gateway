@@ -52,7 +52,20 @@
     "canonical_only": true,
     "max_estimated_fee_lamports": 10000,
     "automatic_resubmission": false,
-    "not_mcp_tool": true
+    "not_mcp_tool": true,
+    "command": "self-test",
+    "approve_args": [
+      "--wallet",
+      "NAME",
+      "--approve-devnet"
+    ],
+    "verify_args": [
+      "--wallet",
+      "NAME",
+      "--verify"
+    ],
+    "verify_signs_or_submits": false,
+    "documentation": "docs/wp04-local-self-test.md"
   },
   "python_read_only": {
     "operations": [
@@ -63,13 +76,32 @@
     "sdk_envelope_compatible": false,
     "max_rpc_calls": 2,
     "signing": false,
-    "submission": false
+    "submission": false,
+    "minimum_version": "3.9",
+    "dependencies": "stdlib",
+    "client_envelope": "aisn-python-read",
+    "documentation": "docs/wp04-compat.md"
   },
   "runtime_check": {
     "entrypoint": "scripts/runtime-check.mjs",
     "network_calls": false,
     "live_writes": false,
-    "host_certification": false
+    "host_certification": false,
+    "network_calls_scope": "default_offline",
+    "live": {
+      "flag": "--live-read-only",
+      "route_flag": "--route",
+      "routes": [
+        "node",
+        "python",
+        "both"
+      ],
+      "sponsor_health_flag": "--sponsor-health",
+      "effect": "authorized_read_only",
+      "max_rpc_calls_per_route": 2,
+      "sponsor_health_max_requests": 1
+    },
+    "documentation": "docs/wp04-runtime-check.md"
   },
   "feedback": {
     "automatic_submission": false,
@@ -77,7 +109,10 @@
     "report_schema": "schema/feedback.report.json",
     "public_posting_requires_separate_approval": true,
     "max_report_bytes": 4096,
-    "telemetry": false
+    "telemetry": false,
+    "effect": "local_preview",
+    "voluntary": true,
+    "documentation": "FEEDBACK.md"
   },
   "local_operator_sponsor": {
     "experiment": "EXP-002",
@@ -88,6 +123,28 @@
     "canonical_only": true,
     "automatic_resubmission": false,
     "not_mcp_tool": true,
-    "grant_lamports": 5000000
+    "grant_lamports": 5000000,
+    "command": "sponsor",
+    "capabilities_manifest": "manifests/capabilities.json",
+    "health_url": "https://aisn-sponsor.infactosnews.workers.dev/health",
+    "live_state": "unknown",
+    "optional": true,
+    "policy_fields": {
+      "grant_lamports": "grantLamports",
+      "admission_stop_unix_seconds": "stopAt"
+    },
+    "verify_mode_after_stop": true
+  },
+  "discovery": {
+    "discovery_version": 1,
+    "capabilities_manifest": "manifests/capabilities.json",
+    "source": {
+      "version": "0.1.0-alpha",
+      "version_role": "source",
+      "tree_status_role": "source_tree_label",
+      "distribution": "source_only",
+      "publication_status": "not_checked",
+      "publication_record": "RELEASE_STATUS.md"
+    }
   }
 }

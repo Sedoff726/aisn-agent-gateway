@@ -56,6 +56,9 @@
       "protocol_fee": "0",
       "limitations": [
         "Signature verification disabled; blockhash replaced; RPC receives serialized transaction"
+      ],
+      "rpc_receives": [
+        "transaction_base64"
       ]
     },
     {
@@ -119,13 +122,24 @@
       "wallet",
       "bootstrap",
       "funding",
-      "self-test"
+      "self-test",
+      "sponsor"
     ],
     "not_mcp_tools": true,
     "funding_requires_explicit_approval": true,
     "signing": "canonical_devnet_self_test_explicit_approval_only",
     "submission": "canonical_devnet_self_test_explicit_approval_only",
-    "note": "SDK/MCP remain unsigned/read-only. Existing approved funding adapter is separate. Local self-test reserves one attempt per wallet and never automatically resubmits."
+    "note": "SDK/MCP remain unsigned/read-only. Existing approved funding adapter is separate. Local self-test reserves one attempt per wallet and never automatically resubmits.",
+    "signing_and_submission_fields_scope": "self_test",
+    "effects": {
+      "environment": "offline",
+      "wallet": "local_wallet_management_and_rpc_read",
+      "bootstrap": "local_onboarding_with_optional_funding",
+      "funding": "operator_devnet_funding_utilities",
+      "self-test": "explicit_local_signing_and_devnet_submission_or_verify",
+      "sponsor": "explicit_local_consent_and_grant_signing_or_verify"
+    },
+    "documentation": "docs/wp04-bootstrap.md"
   },
   "limited_python_client": {
     "entrypoint": "clients/python/aisn_read.py",
@@ -137,13 +151,34 @@
     "sdk_envelope_compatible": false,
     "account_headers_only": true,
     "signing": false,
-    "submission": false
+    "submission": false,
+    "minimum_version": "3.9",
+    "dependencies": "stdlib",
+    "client_envelope": "aisn-python-read",
+    "offline_operation": "environment",
+    "public_account_result": "partial",
+    "documentation": "docs/wp04-compat.md"
   },
   "runtime_check": {
     "entrypoint": "scripts/runtime-check.mjs",
     "network_calls": false,
     "live_writes": false,
-    "host_certification": false
+    "host_certification": false,
+    "network_calls_scope": "default_offline",
+    "live": {
+      "flag": "--live-read-only",
+      "route_flag": "--route",
+      "routes": [
+        "node",
+        "python",
+        "both"
+      ],
+      "sponsor_health_flag": "--sponsor-health",
+      "effect": "authorized_read_only",
+      "max_rpc_calls_per_route": 2,
+      "sponsor_health_max_requests": 1
+    },
+    "documentation": "docs/wp04-runtime-check.md"
   },
   "feedback": {
     "automatic_submission": false,
@@ -151,6 +186,125 @@
     "report_schema": "schema/feedback.report.json",
     "public_posting_requires_separate_approval": true,
     "max_report_bytes": 4096,
-    "telemetry": false
+    "telemetry": false,
+    "effect": "local_preview",
+    "voluntary": true,
+    "documentation": "FEEDBACK.md"
+  },
+  "discovery": {
+    "discovery_version": 1,
+    "capabilities_manifest": "manifests/capabilities.json",
+    "gateway_manifest": "manifests/manifest.json",
+    "response_envelope": "schema/response.envelope.json",
+    "quick_start": "README.md",
+    "phase_semantics": "historical_implementation_metadata",
+    "source": {
+      "version": "0.1.0-alpha",
+      "version_role": "source",
+      "tree_status_role": "source_tree_label",
+      "distribution": "source_only",
+      "publication_status": "not_checked",
+      "publication_record": "RELEASE_STATUS.md"
+    },
+    "self_test_deployment": {
+      "manifest": "manifests/deployment.devnet.json",
+      "live_state": "unknown"
+    },
+    "interfaces": {
+      "node": {
+        "minimum_by_major": {
+          "22": "22.16.0",
+          "24": "24.14.0"
+        },
+        "sdk_package": "packages/sdk/package.json",
+        "cli_entrypoint": "aisn",
+        "offline_command": [
+          "node",
+          "aisn",
+          "protocol_info"
+        ],
+        "requires_built_sdk": true,
+        "mcp_stdio": {
+          "entrypoint": "packages/mcp/server.mjs",
+          "configuration": "examples/mcp-config.example.json",
+        "proxy_example": "examples/mcp-live.mjs",
+          "documentation": "docs/wp02.md",
+          "transport": "local_stdio"
+        }
+      },
+      "remote_mcp": false,
+      "remote_https_gateway": false,
+      "unavailable_route": "report_blocker"
+    },
+    "read_requirements": {
+      "wallet": false,
+      "local_signing_dependencies": false,
+      "funding": false,
+      "self_test": false,
+      "registration": false,
+      "feedback": false
+    }
+  },
+  "local_operator_self_test": {
+    "network": "solana-devnet",
+    "approval_required": true,
+    "canonical_only": true,
+    "max_estimated_fee_lamports": 10000,
+    "automatic_resubmission": false,
+    "not_mcp_tool": true,
+    "command": "self-test",
+    "approve_args": [
+      "--wallet",
+      "NAME",
+      "--approve-devnet"
+    ],
+    "verify_args": [
+      "--wallet",
+      "NAME",
+      "--verify"
+    ],
+    "verify_signs_or_submits": false,
+    "documentation": "docs/wp04-local-self-test.md"
+  },
+  "local_operator_sponsor": {
+    "experiment": "EXP-002",
+    "network": "solana-devnet",
+    "manifest": "manifests/funding.exp002.devnet.json",
+    "documentation": "docs/exp002-funding.md",
+    "approval_required": true,
+    "canonical_only": true,
+    "automatic_resubmission": false,
+    "not_mcp_tool": true,
+    "grant_lamports": 5000000,
+    "command": "sponsor",
+    "effect": "explicit_local_signing_and_sponsored_submission",
+    "prerequisites": [
+      "approved_devnet_rpc",
+      "secure_posix_wallet",
+      "pinned_solana_sdk_in_local_tests"
+    ],
+    "approve_args": [
+      "--wallet",
+      "NAME",
+      "--approve-devnet"
+    ],
+    "verify_args": [
+      "--wallet",
+      "NAME",
+      "--verify"
+    ],
+    "policy_fields": {
+      "grant_lamports": "grantLamports",
+      "admission_stop_unix_seconds": "stopAt"
+    },
+    "health_url": "https://aisn-sponsor.infactosnews.workers.dev/health",
+    "live_state": "unknown",
+    "optional": true,
+    "availability_guaranteed": false,
+    "self_test_required": false,
+    "admission_at_or_after_stop": "not_expected",
+    "verify_mode_after_stop": true,
+    "verify_signs_or_submits": false,
+    "finalized_evidence": "verified_finalized_devnet_transaction"
   }
 }

@@ -3,6 +3,8 @@
 
 ## Route selection
 
+Use the [capability manifest](../manifests/capabilities.json) or `node aisn protocol_info` after building the SDK to select a route offline. The Node read path uses the root dependencies and build. The Python read path uses only the standard library. The optional Sponsor workflow uses its own pinned Solana SDK setup. [Quick start](../README.md) · [Sponsor guide](exp002-funding.md)
+
 | Environment | Route | Evidence / limitation |
 |---|---|---|
 | WSL, Node 24.14 | `node aisn` / local MCP | Operator live-tested |

@@ -1,6 +1,10 @@
-# AISN EXP-001 — v0.1.0-alpha release status
+# AISN source and release status
 
-Source-only experimental distribution for Solana Devnet, licensed Apache-2.0. The authoritative publication record is the [GitHub Releases page](https://github.com/Sedoff726/aisn-agent-gateway/releases). A staged source tree is not itself an announced release. Publication remains a separate maintainer action.
+AISN is a source-only experimental distribution for Solana Devnet under Apache-2.0. The `0.1.0-alpha` package and SDK fields identify the source version. In discovery metadata, `public-release-candidate` classifies the source tree and `publication_status: not_checked` indicates an offline descriptor. The legacy `WP06` phase is historical implementation metadata. [Publication record](https://github.com/Sedoff726/aisn-agent-gateway/releases)
+
+The recorded [EXP-001 `v0.1.0-alpha` prerelease](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) was published on 30 November 2026 UTC. The tag points to `74247372bb17e6042160ee10318083ab18af6a3e`. Later source includes the WP10.1D merge at `78ae6341fe937774c70beb94c56d5d19972ac6f3`. Compare the checked-out SHA with the publication record when selecting a release. [WP10.1D review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4)
+
+The [capability manifest](manifests/capabilities.json) is the source for discovery metadata. Run `node scripts/generate-discovery.mjs` when editing the discovery fields. The SDK projection uses the pinned funding manifest for grant size and the admission deadline. Offline regression tests check version, tool and metadata parity.
 
 ## Verified baseline
 
@@ -19,4 +23,4 @@ The maintainer must confirm effective repository protection, private vulnerabili
 
 ## EXP-002 — limited Devnet sponsorship
 
-Controlled live funding and subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are published source-only. The hosted signer must be separately activated by the maintainer; consult its health endpoint, not this document, for availability. No public participant or autonomous replenishment claim. See [funding guide](docs/exp002-funding.md).
+Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest admission deadline. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. [Funding guide](docs/exp002-funding.md)
