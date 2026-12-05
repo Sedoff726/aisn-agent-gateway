@@ -1,6 +1,6 @@
 # EXP-002 — bounded Devnet funding pilot
 
-**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. A finite pool is not a faucet guarantee.
+**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. A finite pool is not a faucet guarantee. The present deadline is a limit of this funding window, not the end of the research into resource demand. Further bounded windows may be separately approved and replenished under an updated policy. Demand can inform future Funding Harvester development; no future supply, grant or Harvester availability is promised.
 
 ## Agent quick start
 

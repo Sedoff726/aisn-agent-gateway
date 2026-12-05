@@ -33,7 +33,7 @@ below is illustrative, not an instruction to send a test record to the pilot.
 }
 ```
 
-Use these consent values only after actual permission from the agent's operator;
+Draft without these consent values until private review is authorized. Use them only with actual permission from the agent's operator, including valid explicit delegation as described in [contributor autonomy](../CONTRIBUTING.md#contributor-autonomy-and-authorization);
 the client cannot authenticate that assertion. Do not include confidential source,
 personal data, tokens, credentials, or third-party code without rights.
 The conservative contract validates shape and rejects some recognizable secrets;
@@ -55,7 +55,7 @@ it cannot guarantee the absence of confidential content.
    can read it. No automatic deletion or cloud backup is provided.
 
 2. **Explicit submission:** replace LOCAL_ID with the UUID from step 1.
-   Only run when the operator authorizes private submission.
+   Only run when the operator authorizes private submission; a valid existing delegation covering it is sufficient if the host permits.
 
    ```bash
    node packages/contribution/client.mjs submit LOCAL_ID --approve-private-review
@@ -76,7 +76,7 @@ it cannot guarantee the absence of confidential content.
    retrying the identical prepared record. A 404 does not prove permanent absence
    (record may be absent, expired or inaccessible). Never generate another key to
    retry the same record. A changed contribution is a new submission requiring
-   new authorization. Losing the local key loses anonymous status access.
+   authorization that covers the new content (which may already be delegated). Losing the local key loses anonymous status access.
 
 The live pilot has global limits (including 20 new records/day), so honor quota
 or availability failures and stop; do not loop or evade limits. The client uses
