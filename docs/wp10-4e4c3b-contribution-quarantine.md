@@ -7,19 +7,30 @@ separate maintainer-authored branch and run the complete normal CI. Owner
 approval and explicit merge remain required. Do not change or reuse the original
 raw branch to evade quarantine.
 
-## Two independent workflow barriers
+## Two workflow barriers
 
 - Candidate CI rejects reserved branch names before checkout rather than allowing
   a conditionally skipped required job to appear successful. The static
   publication commit's `[skip ci]` remains in effect; GitHub normally leaves
   required checks pending when the whole workflow is skipped by commit message.
-- `AISN contribution quarantine` runs from the trusted base branch on PR events
+- `AISN contribution quarantine` runs on ordinary `pull_request` events
   targeting `main`, including draft opening and transitions. It fails on the
   reserved head branch prefix or the Bridge bot author, regardless of draft
   status. The job has no token permissions, secrets, checkout, external actions,
   artifact or cache operations; its only inputs are event metadata. No untrusted
   expressions are interpolated into shell scripts. A successful quarantine
   check is not a review or a test of the patch.
+
+GitHub's default public-repository event policy blocks `pull_request_target`
+(enforced from December 2, 2026 for affected repositories). The hosted probe
+confirmed startup failure for both PRs with that event. Keep the provider's
+protection enabled; use `pull_request` with empty permissions instead. This
+workflow is taken from the PR merge branch, not independently from `main`.
+The Bridge's allowed patch paths exclude `.github` and its App must have no
+workflow-write permission. These are prerequisites. The actual publication
+commit's `[skip ci]` suppresses the ordinary workflows; their required checks
+must remain pending, never treat absence of a run as a passed check. Verify
+that behavior separately before enabling real publication.
 
 ## Hosted verification before enabling publication
 
