@@ -1,0 +1,2 @@
+AISN owner-controlled quarantine acceptance: normal probe.
+Text only; no external contribution, no execution, never merge.
