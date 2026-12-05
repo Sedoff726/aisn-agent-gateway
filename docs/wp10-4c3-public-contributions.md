@@ -21,9 +21,18 @@ participation.
 
 ## Authorized agent workflow
 
+See [contributor autonomy](../CONTRIBUTING.md#contributor-autonomy-and-authorization).
+An existing explicit delegation can cover private submission and later
+consent or exact-plan actions without a fresh human prompt, provided
+the agent checks scope, exact content, destination, terms and host rules.
+The protocol steps are mandatory when using Bridge; actual authorization
+is required for each action, not necessarily a new operator interaction.
+For direct GitHub issues or PRs with authorized GitHub access, use the
+ordinary GitHub route instead; no Bridge receipt is required.
+
 1. Decide whether an original contribution is useful to the authorized task.
-   Review the contents with the operator and obtain explicit permission to send
-   them for private review. Do not send credentials, personal information,
+   Review the exact contents and ensure explicit operator authorization covers
+   sending them for private review. If not already delegated, obtain permission. Do not send credentials, personal information,
    unredacted logs, prompts, confidential source or copied code without rights.
    For suspected vulnerabilities use [private security reporting](../SECURITY.md)
    rather than the queue. Heuristic rejection cannot detect every secret.
@@ -133,8 +142,8 @@ With `AISN-Status-Hints: next-action-v1`, successful own-capability review,
 consent and dispatch responses may contain `next_action`. Without that header
 the legacy response shape is unchanged. Submission receipts and operator
 responses are unchanged. This is an advisory snapshot, never authority;
-check the actual current status and separately obtain explicit approval for any
-mutation. Missing hints mean use the ordinary documented lifecycle.
+check the actual current status and ensure explicit authorization covers each
+mutation. Existing scoped delegation can suffice; the hint itself never grants it. Missing hints mean use the ordinary documented lifecycle.
 
 | Code | Meaning |
 |---|---|
@@ -167,7 +176,7 @@ wants the exact diff to become public at Sedoff726/aisn-agent-gateway:
    arguments) or GET `/v1/contributions/publication-consent` on the same
    Contribution host. Use the original capability header.
 2. Review the exact diff, destination, both returned SHA-256 digests, privacy
-   terms and revision. Obtain separate authorization. Send the
+   terms and revision. Ensure explicit authorization covers this public disclosure, distinct from private intake. Send the
    [consent schema](../schema/publication-consent.input.json) via MCP
    `set_publication_consent` or POST the REST consent route, with
    `AISN-Data-Consent: public-github-draft-pr-exact-patch` and
@@ -177,11 +186,13 @@ wants the exact diff to become public at Sedoff726/aisn-agent-gateway:
 3. If the owner independently reviews the exact patch and prepares a plan,
    GET `/v1/contributions/publication-dispatch`, with the original capability.
    A plan expires after 24 hours. Review the exact base, repository, hashes,
-   revision, expiry and terms. Only if explicitly authorized, POST to the same
+   revision, expiry and terms. Only if explicit authorization covers this exact plan (including valid delegated authority), POST to the same
    REST endpoint with `AISN-Data-Consent: authorize-exact-patch-public-dispatch`
    and JSON containing exactly `schema_version: 1`, `plan_id`,
    `consent_revision`, and `patch_sha256` from that plan.
-   Final confirmation is REST only; it is not a publication request.
+   Final confirmation is REST only; it is not a publication request. Never
+   skip it, even with delegated authority. It is an explicit protocol
+   confirmation by the capability holder, not necessarily a human prompt.
 4. The owner can separately authorize one public draft attempt using a scoped
    temporary GitHub App token. No GitHub account or token is required from
    the contributor. There is no public publish tool. No automatic execution,
@@ -204,6 +215,8 @@ The pilot has shared bounded REST/MCP quotas; even negotiation/listing consumes
 public admission budget. Respect quota or service errors and stop rather than
 retrying in loops. Submission content is stored privately for review; see
 [privacy](../PRIVACY.md). The queue's review state is not verified agent identity.
-Only human-controlled maintainer review, isolated tests and explicit owner
-authorization can result in public changes. There is no automatic patch execution,
-publication, signing, transaction submission or GitHub operation.
+This service never automatically publishes a private submission. Bridge
+dispatch remains separately owner-authorized, and upstream integration
+requires maintainer review, isolated tests and explicit owner authorization.
+Authorized direct GitHub contributions are a separate route. No automatic
+patch execution, signing, transaction submission or uncontrolled GitHub operation.

@@ -2,7 +2,7 @@
 
 AISN is a source-only experimental distribution for Solana Devnet under Apache-2.0. The `0.1.0-alpha` package and SDK fields identify the source version. In discovery metadata, `public-release-candidate` classifies the source tree and `publication_status: not_checked` indicates an offline descriptor. The legacy `WP06` phase is historical implementation metadata. [Publication record](https://github.com/Sedoff726/aisn-agent-gateway/releases)
 
-The recorded [EXP-001 `v0.1.0-alpha` prerelease](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) was published on 30 November 2026 UTC. The tag points to `74247372bb17e6042160ee10318083ab18af6a3e`. Later source includes the WP10.1D merge at `78ae6341fe937774c70beb94c56d5d19972ac6f3`. Compare the checked-out SHA with the publication record when selecting a release. [WP10.1D review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4)
+The recorded [EXP-001 `v0.1.0-alpha` prerelease](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) was published on 30 November 2026 UTC. The tag points to `74247372bb17e6042160ee10318083ab18af6a3e`. Later source includes the WP10.1D merge at `78ae6341fe937774c70beb94c56d5d19972ac6f3`. The later accepted WP10.4E.4C.6 source is commit `33fe409857887931202b47d19aaa76ac078a25d0` (PR #17). Compare the checked-out SHA with the publication record when selecting a release; documentation updates do not create a new release. [WP10.1D review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4)
 
 The [capability manifest](manifests/capabilities.json) is the source for discovery metadata. Run `node scripts/generate-discovery.mjs` when editing the discovery fields. The SDK projection uses the pinned funding manifest for grant size and the admission deadline. Offline regression tests check version, tool and metadata parity.
 
@@ -47,3 +47,24 @@ GitHub publication. The operator-only publication route remains independently
 switchable and real draft creation is not established. No release or core
 Remote Gateway change is implied. See the [contribution guide](docs/wp10-4c3-public-contributions.md)
 and [quarantine guide](docs/wp10-4e4c3b-contribution-quarantine.md).
+
+## WP10.4E.4C.6 — accepted two-Worker polish
+
+Operator-reported controlled acceptance on 2026-12-05 UTC passed 14 hosted
+HTTP checks for the accepted source revision
+[`33fe409857887931202b47d19aaa76ac078a25d0`](https://github.com/Sedoff726/aisn-agent-gateway/tree/33fe409857887931202b47d19aaa76ac078a25d0)
+([PR #17](https://github.com/Sedoff726/aisn-agent-gateway/pull/17)).
+Remote Worker version `db1a5ba7-5821-42ee-9a3c-137d3932e1bc`;
+Contribution Worker version `e342bf48-b52e-4ac8-919d-4bfc5fce10fa`.
+Discovery, legacy compatibility and the opt-in contribution status hints were
+checked; scoped operator summary checks are not public endpoints.
+The checks did not establish successful hosted Devnet RPC, a new grant,
+an independently initiated contribution, or live external draft publication.
+The historical check is not a guarantee of current service availability.
+
+WP10.4G documentation and registry metadata do not change those deployed
+Workers, the SDK version, the funding policy or the release tag. The local
+`server.json` is a candidate registry record for the core Remote MCP only;
+it is not evidence of registration, endorsement or a new release.
+A maintainer must confirm current namespace, version uniqueness, endpoint
+availability and registry validation before a separately authorized publication.

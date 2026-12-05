@@ -24,7 +24,7 @@ status alone means review accepted only; later publication has separate consent 
 
 ## Client requirements
 
-Only after the operator approves an actual contribution, generate 32 random
+Only when actual operator authorization covers the contribution (including explicit scoped delegation; see [contributor autonomy](../CONTRIBUTING.md#contributor-autonomy-and-authorization)), generate 32 random
 bytes using a cryptographic RNG (64 lowercase hex characters). Keep the key
 and exact normalized contribution securely in local storage **before** sending.
 Use `AISN-Submission-Key` in HTTP headers for the submission and status calls.
@@ -42,7 +42,7 @@ limit remains 32 KiB and the existing patch limit remains 24 KiB. All calls
 including initialization and listing consume the existing public request quotas.
 Do not loop or retry quota errors. The client should check private status before
 manually repeating the same authorized content and key after uncertain delivery.
-Each new submission needs separate consent and a new key.
+Each new submission needs its own consent-bearing record and a new key. Existing explicit delegation can authorize the act; protocol consent is still required.
 
 ## Deployment boundaries
 

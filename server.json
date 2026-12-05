@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Sedoff726/aisn-agent-gateway",
+  "title": "AISN Agent Gateway",
+  "description": "Solana Devnet pilot. Zero-RPC protocol info. Hosted Devnet RPC is unverified.",
+  "repository": {
+    "url": "https://github.com/Sedoff726/aisn-agent-gateway",
+    "source": "github"
+  },
+  "version": "0.1.0-alpha",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aisn-remote-gateway.infactosnews.workers.dev/mcp"
+    }
+  ]
+}
