@@ -1,5 +1,6 @@
 // WP10.3D: REST + MCP with fail-closed durable admission.
 import {makeAdmission,quotaConfig} from './quota.mjs';
+import {createGatewayTelemetry} from '../telemetry/operation.mjs';
 import manifest from '../../manifests/deployment.devnet.json' with {type:'json'};
 import {VERSION,DEVNET} from '../sdk/dist/index.js';
 import {createMcpHandler} from '@modelcontextprotocol/server';
@@ -66,7 +67,7 @@ async function readBody(request){
   finally{clearTimeout(timer);void reader.cancel().catch(()=>{});reader.releaseLock();}
 }
 // Per-invocation fetch guard. No incoming headers, no user URL, no redirect, no writes.
-function guardedFetcher(endpoint,fetcher,expiresAt=Infinity,dispatch=null,onUnavailable=null){
+function guardedFetcher(endpoint,fetcher,expiresAt=Infinity,dispatch=null,onUnavailable=null,onDispatch=null){
   let calls=0,genesis=false;
   return async(url,init)=>{
     if(expiresAt-Date.now()<15000||url!==endpoint||init?.method!=='POST'||init.redirect!=='error'||typeof init.body!=='string'||++calls>MAX_RPC)throw Error('RPC policy');
@@ -77,6 +78,7 @@ function guardedFetcher(endpoint,fetcher,expiresAt=Infinity,dispatch=null,onUnav
       const allowed=await dispatch();
       if(allowed!==true||expiresAt-Date.now()<15000||init.signal?.aborted)throw Error('RPC policy');
     }
+    onDispatch?.(req.method); // observe actual dispatch only, after all policy checks
     const r=await fetcher(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:init.body,redirect:'error',signal:init.signal});
     if(r.redirected||(r.status>=300&&r.status<400)){void r.body?.cancel().catch(()=>{});throw Error('RPC policy');}
     if(calls===1&&[502,503,504].includes(r.status))onUnavailable?.();
@@ -96,11 +98,26 @@ function metadata(rpcReady){
 }
 
 // Dependency injection is for offline tests; platform entry always supplies durable admission.
-export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null}={}){
+export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,telemetryControlled=false}={}){
   if(typeof rpcFetch!=='function'||(reserve!==null&&typeof reserve!=='function')||(admit!==null&&typeof admit!=='function'))throw Error('Invalid internal dependencies');
   return async(request,env)=>{
+    const observed=env?.AISN_OBS_TELEMETRY_ENABLED==='true';
+    const telemetry=createGatewayTelemetry({enabled:observed,binding:observed?env.AISN_OBSERVATIONS:null,controlled:telemetryControlled===true});
+    let operation=null,transport='rest',control='unknown_route',controlFinished=false;
+    const begin=name=>{if(operation===null&&operations.includes(name))operation=telemetry.begin(name,transport);};
+    const finishControl=(outcome,reason='NONE')=>{
+      if(!operation&&!controlFinished){controlFinished=true;telemetry.control(control,transport,outcome,reason);}
+    };
+    const finish=(outcome,reason='NONE')=>operation?operation.finish(outcome,reason):finishControl(outcome,reason);
+    const failureOutcome=e=>e instanceof Denial&&e.status>=400&&e.status<500?'denied':'failed';
+    const finishError=e=>finish(failureOutcome(e),e instanceof Denial?e.message:'INTERNAL_ERROR');
     try{
       const path=validateTarget(request,env);
+      const match=/^\/v1\/tools\/([a-z_]+)$/.exec(path);
+      if(path==='/mcp'){transport='mcp';control='mcp_other';}
+      else if(path==='/health')control='health';
+      else if(path==='/v1/capabilities')control='capabilities';
+      else if(match)begin(match[1]);
       let effectiveReserve=reserve,expiresAt=Infinity,dispatch=null,publicLease=null;
       const withinQuota=async(fn)=>{
         let timer;
@@ -124,7 +141,7 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null}={})
         if(SENSITIVE.has(name)&&request.headers.get('aisn-data-consent')!=='public-test-only')deny(403,'DATA_CONSENT_REQUIRED');
       };
       // Both transports share this provider routing and reservation seam.
-      const execute=async(name,args)=>{
+      const executeCore=async(name,args)=>{
         if(!operations.includes(name))deny(404,'NOT_FOUND');
         requireConsent(name);
         if(OFFLINE.has(name))return invoke(createGatewayFromManifest(manifest,{rpcUrl:'https://disabled.invalid/',fetcher:unavailableFetch,maxCalls:MAX_RPC,retries:0,timeoutMs:15000,maxResponseBytes:MAX_RESULT}),name,args);
@@ -148,7 +165,7 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null}={})
             catch{dispatchFailure='QUOTA_UNAVAILABLE';throw Error('Quota unavailable');}
           };
           const url=pub?PUBLIC_ENDPOINT:endpoint;
-          const gateway=createGatewayFromManifest(manifest,{rpcUrl:url,fetcher:guardedFetcher(url,rpcFetch,routeExpiry,checkedDispatch,()=>{initialUnavailable=true;}),maxCalls:MAX_RPC,retries:0,timeoutMs:15000,maxResponseBytes:MAX_RESULT});
+          const gateway=createGatewayFromManifest(manifest,{rpcUrl:url,fetcher:guardedFetcher(url,rpcFetch,routeExpiry,checkedDispatch,()=>{initialUnavailable=true;},method=>operation?.dispatch(provider,method)),maxCalls:MAX_RPC,retries:0,timeoutMs:15000,maxResponseBytes:MAX_RESULT});
           const result=await invoke(gateway,name,args);
           if(dispatchFailure)deny(dispatchFailure==='QUOTA_EXHAUSTED'?429:503,dispatchFailure);
           const key=endpoint?new URL(endpoint).searchParams.get('api-key'):null;
@@ -169,9 +186,27 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null}={})
         if(new TextEncoder().encode(JSON.stringify(second)).length>MAX_RESULT)deny(503,'RESPONSE_LIMIT');
         return second;
       };
+      const execute=async(name,args)=>{
+        begin(name);
+        try{
+          const result=await executeCore(name,args);
+          const code=result?.error?.code;
+          if(result?.status==='ok')finish('completed');
+          else if(result?.status==='partial')finish('partial',name==='simulate'&&result.result?.execution_status==='failed'?'SIMULATION_ERROR':'NONE');
+          else if(result?.status==='error')finish(['INVALID_INPUT','NETWORK_FORBIDDEN'].includes(code)?'denied':'failed',code);
+          else finish('unknown','UNCLASSIFIED_REASON');
+          return result;
+        }catch(e){finishError(e);throw e;}
+      };
       if(path==='/mcp'){
-        if(request.method!=='POST')return failure(405,'METHOD_FORBIDDEN',{allow:'POST'});
+        if(request.method!=='POST'){finish('denied','METHOD_FORBIDDEN');return failure(405,'METHOD_FORBIDDEN',{allow:'POST'});}
         const body=await readBody(request);
+        if(body.method==='initialize')control='mcp_initialize';
+        else if(body.method==='tools/list')control='mcp_tools_list';
+        else if(body.method==='tools/call'){
+          if(object(body.params)&&operations.includes(body.params.name))begin(body.params.name);
+          else control='mcp_unrecognized_tool';
+        }
         // No long-lived subscription streams or batch requests in this stateless candidate.
         if(body.method==='subscriptions/listen')deny(405,'SUBSCRIPTIONS_DISABLED');
         const handler=createMcpHandler(()=>createToolServer({
@@ -179,28 +214,37 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null}={})
             try{return await execute(name,args);}
             catch(e){return errorBody(e instanceof Denial?e.message:'INTERNAL_ERROR');}
           }
-        },{surface:'remote',describeTool:(name,description)=>describeTool(name,description,rpcReady)}),
+        },{surface:'remote',describeTool:(name,description)=>describeTool(name,description,rpcReady),onList:()=>finishControl('completed')}),
         {legacy:'stateless',maxRequestBodySize:MAX_BODY});
         const response=await handler.fetch(request,{parsedBody:body});
+        // An SDK rejection may never reach execute(). Do not parse/consume
+        // the response stream or treat HTTP 200 as proof of tool execution.
+        // Legacy SSE may return the Response before execute() has finished.
+        // Never close an observed tool on a successful HTTP response.
+        // An unmatched start stays open for the collector to report coverage.
+        if(response.status>=400)finish(response.status<500?'denied':'failed','MCP_NOT_EXECUTED');
+        else if(!operation&&control!=='mcp_tools_list')finishControl('unknown','MCP_NOT_EXECUTED');
         // Preserve SDK-generated JSON-RPC/SSE framing and protocol headers.
         const safe=new Headers(response.headers);
         safe.set('cache-control','no-store');safe.set('x-content-type-options','nosniff');safe.set('referrer-policy','no-referrer');
         return new Response(response.body,{status:response.status,headers:safe});
       }
       if(path==='/health'||path==='/v1/capabilities'){
-        if(request.method!=='GET')return failure(405,'METHOD_FORBIDDEN',{allow:'GET'});
+        if(request.method!=='GET'){finish('denied','METHOD_FORBIDDEN');return failure(405,'METHOD_FORBIDDEN',{allow:'GET'});}
         if(request.body!==null)deny(400,'BODY_FORBIDDEN');
         const common={schema_version:1,version:VERSION,network:DEVNET,stage:'WP10.3E.2',rpc_ready:rpcReady,rpc_route:selected,public_backup_ready:mode==='auto'&&publicReady,live_attestation:false,signing:false,submission:false};
-        return path==='/health'?json({...common,status:'ok'}):json({...common,mcp_available:true,tools:metadata(rpcReady),data_notice:'HTTPS input reaches the Gateway; send only authorized public/test data. Simulation also sends bytes to RPC.'});
+        const response=path==='/health'?json({...common,status:'ok'}):json({...common,mcp_available:true,tools:metadata(rpcReady),data_notice:'HTTPS input reaches the Gateway; send only authorized public/test data. Simulation also sends bytes to RPC.'});
+        finish('completed');
+        return response;
       }
-      const match=/^\/v1\/tools\/([a-z_]+)$/.exec(path);
       if(!match||!operations.includes(match[1]))deny(404,'NOT_FOUND');
-      if(request.method!=='POST')return failure(405,'METHOD_FORBIDDEN',{allow:'POST'});
+      if(request.method!=='POST'){finish('denied','METHOD_FORBIDDEN');return failure(405,'METHOD_FORBIDDEN',{allow:'POST'});}
       const name=match[1];
       requireConsent(name);
       const args=await readBody(request);
       return json(await execute(name,args));
     }catch(e){
+      finishError(e);
       return e instanceof Denial?failure(e.status,e.message):failure(500,'INTERNAL_ERROR');
     }
   };
