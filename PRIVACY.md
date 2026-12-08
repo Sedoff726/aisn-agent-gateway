@@ -59,3 +59,24 @@ of the submission, to prevent repeating an irreversible write. It contains
 no raw submission, receipt, capability or identity. It is not an
 agent-count metric and is not public discovery data. GitHub processes any
 explicitly authorized publication under its terms.
+
+## Hosted Gateway operational telemetry (operator-enabled)
+
+When the maintainer enables hosted operational telemetry, the Gateway attempts to record minimized server-side operational telemetry for
+service reliability, quota monitoring and research on actual tool usage. The
+data includes fixed operation and transport labels, operation lifecycle stage,
+normalized outcome/reason, RPC method and provider route (if attempted),
+bounded elapsed time, counts, network/release labels, ingestion time and
+a random per-invocation correlation identifier. This is not client telemetry,
+does not identify unique agents and is not a proof of task completion.
+No prompts, wallet addresses, account identifiers, keys, RPC input/output,
+transaction bytes, IP addresses, user-agent strings, arbitrary URLs or raw
+errors are intentionally included in these application telemetry records.
+Cloudflare processes these records under its service policies; its Analytics
+Engine documentation describes a three-month retention period for ingested
+data. Separate infrastructure logs may have different retention. Private
+local aggregates are available only to authorized maintainers and retained
+until operator-managed removal; a local retention policy must be reviewed.
+Public reporting, if any, uses reviewed aggregates, not invocation IDs, raw
+records or private payloads. Counts may be sampled or incomplete.
+Source: https://developers.cloudflare.com/analytics/analytics-engine/limits/
