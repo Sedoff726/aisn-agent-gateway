@@ -1,7 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,randomBytes} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {readFileSync, mkdtempSync, cpSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 import {encode,decode,grantMessage,verifySig} from '../packages/sponsor/wire.mjs';
 import {publicManifest,consent,checkMessage} from '../packages/sponsor/manifest.mjs';
 import {fund,status,ENDPOINT} from '../packages/sponsor/client.mjs';
@@ -9,7 +13,7 @@ import {verifyGrant,verifyDeployment} from '../packages/sponsor/verify.mjs';
 const live=JSON.parse(readFileSync(new URL('../manifests/funding.exp002.devnet.json',import.meta.url)));
 const pair=()=>{const k=generateKeyPairSync('ed25519');return {...k,address:encode(k.publicKey.export({format:'der',type:'spki'}).subarray(-32))};};
 const a=pair(),fee=pair(),rent=pair(),auth=pair(),receipt=pair().address;
-const m=publicManifest({...live,fee:fee.address,rent:rent.address,authorizer:auth.address,stopAt:Math.floor(Date.now()/1000)+3600});
+const m=publicManifest({...live,fee:fee.address,rent:rent.address,authorizer:auth.address,stopAt:0});
 const msg=grantMessage({...m,wallet:a.address,receipt,blockhash:encode(randomBytes(32)),version:1n});
 const sigs=[fee,a,rent,auth].map(k=>sign(null,msg,k.privateKey)),signature=encode(sigs[0]);
 const raw=Buffer.concat([Buffer.from([4]),...sigs,msg]);
@@ -54,4 +58,25 @@ test('canonical upgradeable loader reaches ProgramData verification',async()=>{
   return {value:{owner:loader,executable:false,data:['','base64']}};
  },live),/DEPLOYMENT_MISMATCH/);
  assert.deepEqual(calls,[live.program,pd]);
+});
+
+test('permanent manifest explicitly has zero cutoff',()=>assert.equal(publicManifest(live).stopAt,0));
+
+test('exact production pins; isolated synthetic verifier tests authority, slot, ELF and padding',async()=>{
+ const production=await import('../packages/sponsor/deployment-pin.generated.mjs');
+ assert.equal(production.ELF,live.elfSha256);assert.equal(production.ELF_LENGTH,73736);
+ assert.equal(production.DEPLOYED_SLOT,531236872n);assert.equal(production.UPGRADE_AUTHORITY,'J7nAXkspufK5mFvSraVZgMNkHeC38sfvytnKVq12cEcY');
+ const tmp=mkdtempSync(join(tmpdir(),'aisn-r5-verify-'));
+ try{
+  cpSync(new URL('../packages/sponsor/',import.meta.url),tmp,{recursive:true});
+  const elf=Buffer.concat([Buffer.from([127,69,76,70]),Buffer.alloc(64,42)]),hash=createHash('sha256').update(elf).digest('hex');
+  const UPGRADE_AUTHORITY=production.UPGRADE_AUTHORITY,DEPLOYED_SLOT=100n;
+  writeFileSync(join(tmp,'deployment-pin.generated.mjs'),`export const ELF=${JSON.stringify(hash)};export const ELF_LENGTH=${elf.length};export const DEPLOYED_SLOT=100n;export const UPGRADE_AUTHORITY=${JSON.stringify(UPGRADE_AUTHORITY)};`);
+  const {verifyDeployment:verifyFixture}=await import(pathToFileURL(join(tmp,'verify.mjs')).href);
+  const fixtureManifest={...live,elfSha256:hash},loader='BPFLoaderUpgradeab1e11111111111111111111111',pd=pair().address,ptr=Buffer.alloc(36),d=Buffer.alloc(45+elf.length+16);
+  ptr.writeUInt32LE(2);decode(pd).copy(ptr,4);d.writeUInt32LE(3);d.writeBigUInt64LE(DEPLOYED_SLOT,4);d[12]=1;decode(UPGRADE_AUTHORITY).copy(d,13);elf.copy(d,45);
+  const rpc=bytes=>async(method,params)=>method==='getGenesisHash'?live.genesis:{value:{owner:loader,executable:params[0]===live.program,data:[(params[0]===live.program?ptr:bytes).toString('base64'),'base64']}};
+  await verifyFixture(rpc(d),fixtureManifest);
+  for(const index of [4,13,45,d.length-1]){const bad=Buffer.from(d);bad[index]^=1;await assert.rejects(verifyFixture(rpc(bad),fixtureManifest),/DEPLOYMENT_MISMATCH/);}
+ }finally{rmSync(tmp,{recursive:true,force:true});}
 });

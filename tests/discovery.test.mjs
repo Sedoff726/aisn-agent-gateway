@@ -182,7 +182,7 @@ test('runtime discovery flags match the accepted diagnostic parser and have boun
   assert.equal(parseArgs([live.sponsor_health_flag]), null);
 });
 
-test('Sponsor metadata derives grant and deadline and keeps verify-only discovery at the deadline', async t => {
+test('Sponsor metadata derives grant and permanent resource-bounded policy', async t => {
   const sponsor = PUBLIC_DISCOVERY.sponsor;
   assert.equal(sponsor.command, 'sponsor');
   assert.equal(sponsor.network, DEVNET);
@@ -197,7 +197,8 @@ test('Sponsor metadata derives grant and deadline and keeps verify-only discover
   assert.equal(sponsor.grant_lamports, manifest.local_operator_sponsor.grant_lamports);
   assert.equal(sponsor.grant_lamports, 5_000_000);
   assert.equal(sponsor.admission_stop_unix_seconds, funding.stopAt);
-  assert.equal(new Date(funding.stopAt*1000).toISOString(), '2026-12-07T10:25:43.000Z');
+  assert.equal(funding.stopAt, 0);
+  assert.equal(manifest.local_operator_sponsor.admission_at_or_after_stop, 'no_deadline');
   assert.deepEqual(sponsor.approve_args, ['--wallet', 'NAME', '--approve-devnet']);
   assert.deepEqual(sponsor.verify_args, ['--wallet', 'NAME', '--verify']);
   for (const flag of ['availability_guaranteed','self_test_required','automatic_resubmission','verify_signs_or_submits']) {
@@ -206,13 +207,13 @@ test('Sponsor metadata derives grant and deadline and keeps verify-only discover
   assert.equal(sponsor.approval_required, true);
   assert.equal(sponsor.optional, true);
   assert.equal(sponsor.verify_mode_after_stop, true);
-  assert.equal(sponsor.admission_at_or_after_stop, 'not_expected');
+  assert.equal(sponsor.admission_at_or_after_stop, 'no_deadline');
   assert.equal(sponsor.finalized_evidence, 'verified_finalized_devnet_transaction');
   const {gateway, assertOffline} = offlineGateway();
-  let clock = funding.stopAt * 1000 - 1;
+  let clock = Date.UTC(2026, 11, 7, 10, 25, 43) - 1;
   t.mock.method(Date, 'now', () => clock);
-  for (const offset of [-1, 0, 1]) {
-    clock = funding.stopAt*1000 + offset;
+  for (const instant of [Date.UTC(2026, 11, 7, 10, 25, 43)-1, Date.UTC(2026, 11, 7, 10, 25, 43), Date.UTC(2030,0,1)]) {
+    clock = instant;
     const result = await gateway.run('protocol_info', request);
     assert.equal(result.status, 'ok');
     assert.equal(result.result.discovery.sponsor.live_state, 'unknown');

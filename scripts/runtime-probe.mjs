@@ -189,8 +189,8 @@ export function sponsorWindow(now = Date.now(), read = readFileSync) {
   try {
     const spec = JSON.parse(read(PILOT, 'utf8'));
     if (spec?.schema === 'aisn-exp002-devnet-v1' && spec.genesis === GENESIS && safeInteger(spec.stopAt)
-        && spec.stopAt > 0 && safeInteger(spec.stopAt * 1000) && safeInteger(now)) {
-      return {manifest_present: true, admission_window: now < spec.stopAt * 1000 ? 'before_stop' : 'expired'};
+        && safeInteger(spec.stopAt * 1000) && safeInteger(now)) {
+      return {manifest_present: true, admission_window: spec.stopAt === 0 ? 'no_deadline' : now < spec.stopAt * 1000 ? 'before_stop' : 'expired'};
     }
   } catch (error) {
     present = error?.code !== 'ENOENT';

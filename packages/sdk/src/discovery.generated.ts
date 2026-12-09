@@ -289,11 +289,11 @@ export const PUBLIC_DISCOVERY = {
     "optional": true,
     "availability_guaranteed": false,
     "self_test_required": false,
-    "admission_at_or_after_stop": "not_expected",
+    "admission_at_or_after_stop": "no_deadline",
     "verify_mode_after_stop": true,
     "verify_signs_or_submits": false,
     "finalized_evidence": "verified_finalized_devnet_transaction",
-    "admission_stop_unix_seconds": 1796639143
+    "admission_stop_unix_seconds": 0
   },
   "feedback": {
     "automatic_submission": false,

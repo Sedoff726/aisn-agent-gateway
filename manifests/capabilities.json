@@ -351,7 +351,7 @@
     "optional": true,
     "availability_guaranteed": false,
     "self_test_required": false,
-    "admission_at_or_after_stop": "not_expected",
+    "admission_at_or_after_stop": "no_deadline",
     "verify_mode_after_stop": true,
     "verify_signs_or_submits": false,
     "finalized_evidence": "verified_finalized_devnet_transaction"

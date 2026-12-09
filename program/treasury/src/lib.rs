@@ -16,6 +16,8 @@ const INIT:u8=4;
 const UPDATE:u8=5;
 const GRANT:u8=6;
 const INIT_BUDGET:u8=7;
+const MAKE_PERMANENT:u8=8;
+const NO_EXPIRY:u64=0;
 const BUDGET_LEN:usize=56;
 const RECEIPT_LEN:usize=64;
 const BUDGET_MAGIC:&[u8;8]=b"AISNBUD2";
@@ -50,7 +52,7 @@ fn vault(data:&[u8],bump:u8)->ProgramResult {
     if data.len()!=VAULT_LEN||&data[..8]!=VAULT_MAGIC||data[8]!=VERSION||data[9]!=bump{return Err(ProgramError::InvalidAccountData);}
     Ok(())
 }
-#[derive(Debug,PartialEq,Eq)]enum Command{Deposit(u64),SetPause(bool),Init(Policy),Update(u64,Policy),Grant(u64,u64),InitBudget(u64)}
+#[derive(Debug,PartialEq,Eq)]enum Command{Deposit(u64),SetPause(bool),Init(Policy),Update(u64,Policy),Grant(u64,u64),InitBudget(u64),MakePermanent(u64)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 struct Policy{max_grant:u64,epoch_budget:u64,reserve:u64}
 fn policy(data:&[u8],off:usize)->Result<Policy,ProgramError>{
@@ -62,6 +64,7 @@ fn parse(data:&[u8])->Result<Command,ProgramError>{
     match (data[8],data.len()){
         (DEPOSIT,17)=>{let amount=number(data,9);if amount==0{return Err(ProgramError::InvalidArgument);}Ok(Command::Deposit(amount))},
         (GRANT,25)=>{let v=number(data,9);let n=number(data,17);if v==0||n==0{return Err(ProgramError::InvalidArgument);}Ok(Command::Grant(v,n))},
+        (MAKE_PERMANENT,17)=>{let expected=number(data,9);if expected<EXPERIMENT_SECONDS{return Err(ProgramError::InvalidArgument);}Ok(Command::MakePermanent(expected))},
         (INIT_BUDGET,17)=>{let cap=number(data,9);if cap==0||cap>MAX_EXPERIMENT_LAMPORTS{return Err(ProgramError::InvalidArgument);}Ok(Command::InitBudget(cap))},
         (INIT,33)=>Ok(Command::Init(policy(data,9)?)),
         (UPDATE,41)=>Ok(Command::Update(number(data,9),policy(data,17)?)),
@@ -165,7 +168,7 @@ fn receipt_bytes(r:Receipt)->[u8;RECEIPT_LEN]{
 fn parse_budget(d:&[u8],bump:u8)->Result<Budget,ProgramError>{
     if d.len()!=BUDGET_LEN||&d[..8]!=BUDGET_MAGIC||d[8]!=VERSION||d[9]!=bump||d[10..16].iter().any(|x|*x!=0){return Err(ProgramError::InvalidAccountData);}
     let b=Budget{bump,day:number(d,16),spent:number(d,24),total:number(d,32),cap:number(d,40),expires:number(d,48)};
-    if b.cap==0||b.cap>MAX_EXPERIMENT_LAMPORTS||b.spent>b.total||b.total>b.cap||b.expires<EXPERIMENT_SECONDS{return Err(ProgramError::InvalidAccountData);}Ok(b)
+    if b.cap==0||b.cap>MAX_EXPERIMENT_LAMPORTS||b.spent>b.total||b.total>b.cap||(b.expires!=NO_EXPIRY&&b.expires<EXPERIMENT_SECONDS){return Err(ProgramError::InvalidAccountData);}Ok(b)
 }
 fn parse_receipt(d:&[u8],bump:u8,key:&Pubkey)->Result<Receipt,ProgramError>{
     if d.len()!=RECEIPT_LEN||&d[..8]!=RECEIPT_MAGIC||d[8]!=VERSION||d[9]!=bump||d[10..16].iter().any(|x|*x!=0)||d[16..48]!=key.to_bytes()||number(d,56)==0{return Err(ProgramError::InvalidAccountData);}
@@ -181,8 +184,8 @@ fn read_budget(program_id:&Pubkey,a:&AccountInfo)->Result<Budget,ProgramError>{
 }
 // Trusted clock, strictly monotone per-wallet receipt; policy versions never reset spend.
 fn plan_grant(c:Config,b:Budget,r:Option<Receipt>,time:u64,version:u64,sequence:u64,vault:u64,recipient:u64,rent_vault:u64,rent_recipient:u64)->Result<(Budget,u64,u64),ProgramError>{
-    if c.paused||version!=c.policy_version||time/DAY<b.day||time>=b.expires||
-       time<b.expires.checked_sub(EXPERIMENT_SECONDS).ok_or(ProgramError::InvalidArgument)?||
+    if c.paused||version!=c.policy_version||time/DAY<b.day||(b.expires!=NO_EXPIRY&&(time>=b.expires||
+       time<b.expires.checked_sub(EXPERIMENT_SECONDS).ok_or(ProgramError::InvalidArgument)?))||
        r.is_some()||sequence!=1{return Err(ProgramError::InvalidArgument);}
     // No repeat entitlement without verified external work (none in EXP-002).
     let total=b.total.checked_add(c.max_grant).ok_or(ProgramError::InvalidArgument)?;
@@ -197,6 +200,23 @@ fn plan_grant(c:Config,b:Budget,r:Option<Receipt>,time:u64,version:u64,sequence:
     let dest=recipient.checked_add(c.max_grant).ok_or(ProgramError::InvalidArgument)?;
     if dest<rent_recipient{return Err(ProgramError::AccountNotRentExempt);}
     Ok((Budget{day,spent,total,..b},out,dest))
+}
+// One-way migration of the existing budget. No new account, no new funds, no policy or receipt reset.
+fn permanent_budget(c:Config,b:Budget,who:&Pubkey,expected:u64)->Result<Budget,ProgramError>{
+    if c.authority!=*who{return Err(ProgramError::MissingRequiredSignature);}
+    if !c.paused||expected<EXPERIMENT_SECONDS||b.expires!=expected{return Err(ProgramError::InvalidArgument);}
+    Ok(Budget{expires:NO_EXPIRY,..b})
+}
+#[inline(never)]
+fn make_permanent_ix(program_id:&Pubkey,accounts:&[AccountInfo],expected:u64)->ProgramResult{
+    require_accounts(accounts,&[(true,false),(false,false),(false,true)])?;
+    let [authority,cfg,budget]=accounts else{return Err(ProgramError::NotEnoughAccountKeys);};
+    system_wallet(authority)?;
+    let c=read_config(program_id,cfg)?;let b=read_budget(program_id,budget)?;
+    let next=permanent_budget(c,b,authority.key,expected)?;
+    budget.try_borrow_mut_data()?.copy_from_slice(&budget_bytes(next));
+    msg!("AISN_EXP002 permanent previous_expiry={} total={} cap={}",expected,next.total,next.cap);
+    Ok(())
 }
 #[inline(never)]
 fn init_budget_ix(program_id:&Pubkey,accounts:&[AccountInfo],cap:u64)->ProgramResult{
@@ -265,6 +285,7 @@ fn grant_ix(program_id:&Pubkey,accounts:&[AccountInfo],version:u64,sequence:u64)
 pub fn process_instruction(program_id:&Pubkey,accounts:&[AccountInfo],data:&[u8])->ProgramResult{
     match parse(data)?{
         Command::InitBudget(cap)=>init_budget_ix(program_id,accounts,cap)?,
+        Command::MakePermanent(expected)=>make_permanent_ix(program_id,accounts,expected)?,
         Command::Grant(version,sequence)=>grant_ix(program_id,accounts,version,sequence)?,
         Command::Init(p)=>{
             require_accounts(accounts,&[(true,false),(true,true),(true,false),(false,false),(false,true),(false,true),(false,false),(false,false),(false,false)])?;
@@ -316,6 +337,28 @@ pub fn process_instruction(program_id:&Pubkey,accounts:&[AccountInfo],data:&[u8]
 #[cfg(test)]mod tests{
     use super::*;
     fn fixture()->Vec<u8>{let mut d=vec![0;CONFIG_LEN];d[..8].copy_from_slice(CONFIG_MAGIC);d[8]=1;d[9]=254;d[10]=253;d[11]=1;d[12..44].fill(1);d[44..76].fill(2);for (i,n) in [(76,1u64),(84,1_000_000),(92,5_000_000),(100,2_000_000)]{d[i..i+8].copy_from_slice(&n.to_le_bytes());}d}
+    #[test]fn permanent_migration_exact_and_authorized(){
+      let c=config(&fixture()).unwrap();let b=Budget{bump:7,day:20,spent:3,total:11,cap:100,expires:21*DAY};
+      let n=permanent_budget(c,b,&c.authority,b.expires).unwrap();
+      assert_eq!(n,Budget{expires:0,..b});assert_eq!(parse_budget(&budget_bytes(n),7).unwrap(),n);
+      assert!(permanent_budget(c,n,&c.authority,b.expires).is_err());
+      assert!(permanent_budget(c,b,&c.grant_authority,b.expires).is_err());
+      assert!(permanent_budget(Config{paused:false,..c},b,&c.authority,b.expires).is_err());
+      assert!(permanent_budget(c,b,&c.authority,b.expires+1).is_err());
+      let mut ix=ABI_MAGIC.to_vec();ix.push(MAKE_PERMANENT);ix.extend_from_slice(&b.expires.to_le_bytes());
+      assert_eq!(parse(&ix).unwrap(),Command::MakePermanent(b.expires));ix.push(0);assert!(parse(&ix).is_err());
+    }
+    #[test]fn permanent_grants_still_enforce_all_limits(){
+      let c=Config{paused:false,max_grant:10,epoch_budget:20,reserve:5,..config(&fixture()).unwrap()};
+      let b=Budget{bump:1,day:3,spent:10,total:10,cap:30,expires:0};let time=1000*DAY;
+      let (n,_,_)=plan_grant(c,b,None,time,1,1,100,0,2,1).unwrap();assert_eq!(n.total,20);assert_eq!(n.expires,0);assert_eq!(n.spent,10);
+      assert!(plan_grant(c,Budget{total:30,..b},None,time,1,1,100,0,2,1).is_err());
+      assert!(plan_grant(c,Budget{day:1000,spent:20,total:20,..b},None,time,1,1,100,0,2,1).is_err());
+      assert!(plan_grant(c,b,None,time,1,1,10,0,2,1).is_err());
+      assert!(plan_grant(Config{paused:true,..c},b,None,time,1,1,100,0,2,1).is_err());
+      assert!(plan_grant(c,b,Some(Receipt{bump:2,recipient:c.authority,last:time,sequence:1}),time,1,1,100,0,2,1).is_err());
+      assert!(plan_grant(c,b,None,time,2,1,100,0,2,1).is_err());
+    }
     #[test]fn config_valid(){let c=config(&fixture()).unwrap();assert!(c.paused);assert_eq!(c.max_grant,1_000_000);assert_eq!(c.reserve,2_000_000);}
     #[test]fn config_bad_version_and_reserved(){for i in [0,8,108]{let mut d=fixture();d[i]=9;assert!(config(&d).is_err());}assert!(config(&fixture()[..111]).is_err());}
     #[test]fn config_roles_distinct(){let mut d=fixture();d[44..76].fill(1);assert!(config(&d).is_err());d[44..76].fill(0);assert!(config(&d).is_err());}

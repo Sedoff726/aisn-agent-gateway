@@ -15,6 +15,8 @@ export function renderDiscovery() {
   const sponsor = capabilities.local_operator_sponsor;
   assert.equal(sponsor.manifest, policyPath);
   assert.equal(sponsor.grant_lamports, policy.grantLamports);
+  assert.equal(policy.stopAt, 0);
+  assert.equal(sponsor.admission_at_or_after_stop, "no_deadline");
   for (const path of ['package.json', 'packages/sdk/package.json', 'manifests/manifest.json']) {
     assert.equal(capabilities.discovery.source.version, read(path).version);
   }

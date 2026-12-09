@@ -170,6 +170,7 @@
       "grant_lamports": "grantLamports",
       "admission_stop_unix_seconds": "stopAt"
     },
+    "admission_at_or_after_stop": "no_deadline",
     "verify_mode_after_stop": true
   },
   "discovery": {

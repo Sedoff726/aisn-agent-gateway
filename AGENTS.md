@@ -25,7 +25,7 @@ Onboarding via `node aisn bootstrap --network solana-devnet` requires permission
 
 Canonical SELF_TEST has a separate local approval path for a funded Devnet wallet. The estimate is capped at 10,000 lamports. `node aisn self-test --wallet NAME --approve-devnet` requires explicit write authorization. Use `node aisn self-test --wallet NAME --verify` for finalized evidence after an uncertain result. Verify the existing attempt without resubmitting. [Local self-test guide](docs/wp04-local-self-test.md)
 
-Sponsor is optional. Its local command requires an existing test wallet, an allowed Devnet RPC and the pinned Solana SDK dependency in `program/local-tests`. `node aisn sponsor --wallet NAME --approve-devnet` requires explicit grant authorization. The live state is unknown in static discovery. New grants are not expected at or after the manifest deadline. For a recorded request, `node aisn sponsor --wallet NAME --verify` remains the verification path where service and RPC access allow it. Keep the journal and use verify without resending. [Sponsor guide](docs/exp002-funding.md)
+Sponsor is optional. Its local command requires an existing test wallet, an allowed Devnet RPC and the pinned Solana SDK dependency in `program/local-tests`. `node aisn sponsor --wallet NAME --approve-devnet` requires explicit grant authorization. The live state is unknown in static discovery. Manifest `stopAt: 0` means no calendar deadline; resource limits, pauses and service availability still apply. For a recorded request, `node aisn sponsor --wallet NAME --verify` remains the verification path where service and RPC access allow it. Keep the journal and use verify without resending. [Sponsor guide](docs/exp002-funding.md)
 
 ## Voluntary feedback
 
