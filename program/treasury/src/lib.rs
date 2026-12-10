@@ -17,6 +17,7 @@ const UPDATE:u8=5;
 const GRANT:u8=6;
 const INIT_BUDGET:u8=7;
 const MAKE_PERMANENT:u8=8;
+const TOP_UP_BUDGET:u8=9;
 const NO_EXPIRY:u64=0;
 const BUDGET_LEN:usize=56;
 const RECEIPT_LEN:usize=64;
@@ -25,6 +26,8 @@ const RECEIPT_MAGIC:&[u8;8]=b"AISNRCP1";
 const DAY:u64=86400;
 const EXPERIMENT_SECONDS:u64=7*DAY;
 const MAX_EXPERIMENT_LAMPORTS:u64=5_000_000_000;
+// Exact integer range shared with JSON/JavaScript clients. Every increase must be funded.
+const MAX_LIFETIME_LAMPORTS:u64=9_007_199_254_740_991;
 const LOADER:Pubkey=Pubkey::new_from_array([2, 168, 246, 145, 78, 136, 161, 176, 226, 16, 21, 62, 247, 99, 174, 43, 0, 194, 185, 61, 22, 193, 36, 210, 192, 83, 122, 16, 4, 128, 0, 0]);
 const SYS:Pubkey=Pubkey::new_from_array([0;32]);
 
@@ -52,7 +55,7 @@ fn vault(data:&[u8],bump:u8)->ProgramResult {
     if data.len()!=VAULT_LEN||&data[..8]!=VAULT_MAGIC||data[8]!=VERSION||data[9]!=bump{return Err(ProgramError::InvalidAccountData);}
     Ok(())
 }
-#[derive(Debug,PartialEq,Eq)]enum Command{Deposit(u64),SetPause(bool),Init(Policy),Update(u64,Policy),Grant(u64,u64),InitBudget(u64),MakePermanent(u64)}
+#[derive(Debug,PartialEq,Eq)]enum Command{Deposit(u64),SetPause(bool),Init(Policy),Update(u64,Policy),Grant(u64,u64),InitBudget(u64),MakePermanent(u64),TopUpBudget(u64,u64,u64)}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 struct Policy{max_grant:u64,epoch_budget:u64,reserve:u64}
 fn policy(data:&[u8],off:usize)->Result<Policy,ProgramError>{
@@ -65,6 +68,9 @@ fn parse(data:&[u8])->Result<Command,ProgramError>{
         (DEPOSIT,17)=>{let amount=number(data,9);if amount==0{return Err(ProgramError::InvalidArgument);}Ok(Command::Deposit(amount))},
         (GRANT,25)=>{let v=number(data,9);let n=number(data,17);if v==0||n==0{return Err(ProgramError::InvalidArgument);}Ok(Command::Grant(v,n))},
         (MAKE_PERMANENT,17)=>{let expected=number(data,9);if expected<EXPERIMENT_SECONDS{return Err(ProgramError::InvalidArgument);}Ok(Command::MakePermanent(expected))},
+        (TOP_UP_BUDGET,33)=>{let expected=number(data,9);let amount=number(data,17);let cap=number(data,25);
+            if expected==0||amount==0||cap<=expected||cap>MAX_LIFETIME_LAMPORTS||cap-expected>amount{return Err(ProgramError::InvalidArgument);}
+            Ok(Command::TopUpBudget(expected,amount,cap))},
         (INIT_BUDGET,17)=>{let cap=number(data,9);if cap==0||cap>MAX_EXPERIMENT_LAMPORTS{return Err(ProgramError::InvalidArgument);}Ok(Command::InitBudget(cap))},
         (INIT,33)=>Ok(Command::Init(policy(data,9)?)),
         (UPDATE,41)=>Ok(Command::Update(number(data,9),policy(data,17)?)),
@@ -168,7 +174,7 @@ fn receipt_bytes(r:Receipt)->[u8;RECEIPT_LEN]{
 fn parse_budget(d:&[u8],bump:u8)->Result<Budget,ProgramError>{
     if d.len()!=BUDGET_LEN||&d[..8]!=BUDGET_MAGIC||d[8]!=VERSION||d[9]!=bump||d[10..16].iter().any(|x|*x!=0){return Err(ProgramError::InvalidAccountData);}
     let b=Budget{bump,day:number(d,16),spent:number(d,24),total:number(d,32),cap:number(d,40),expires:number(d,48)};
-    if b.cap==0||b.cap>MAX_EXPERIMENT_LAMPORTS||b.spent>b.total||b.total>b.cap||(b.expires!=NO_EXPIRY&&b.expires<EXPERIMENT_SECONDS){return Err(ProgramError::InvalidAccountData);}Ok(b)
+    if b.cap==0||b.cap>MAX_LIFETIME_LAMPORTS||(b.expires!=NO_EXPIRY&&b.cap>MAX_EXPERIMENT_LAMPORTS)||b.spent>b.total||b.total>b.cap||(b.expires!=NO_EXPIRY&&b.expires<EXPERIMENT_SECONDS){return Err(ProgramError::InvalidAccountData);}Ok(b)
 }
 fn parse_receipt(d:&[u8],bump:u8,key:&Pubkey)->Result<Receipt,ProgramError>{
     if d.len()!=RECEIPT_LEN||&d[..8]!=RECEIPT_MAGIC||d[8]!=VERSION||d[9]!=bump||d[10..16].iter().any(|x|*x!=0)||d[16..48]!=key.to_bytes()||number(d,56)==0{return Err(ProgramError::InvalidAccountData);}
@@ -181,6 +187,33 @@ fn read_budget(program_id:&Pubkey,a:&AccountInfo)->Result<Budget,ProgramError>{
     if *a.key!=key{return Err(ProgramError::InvalidSeeds);}
     if !Rent::get()?.is_exempt(a.lamports(),BUDGET_LEN){return Err(ProgramError::AccountNotRentExempt);}
     parse_budget(&a.try_borrow_data()?,bump)
+}
+// Funded monotone extension; no reset, withdrawal, new account or policy mutation.
+fn top_up_budget(c:Config,b:Budget,who:&Pubkey,expected:u64,amount:u64,cap:u64,from:u64,to:u64,rent:u64)->Result<(Budget,u64,u64),ProgramError>{
+    if c.authority!=*who{return Err(ProgramError::MissingRequiredSignature);}
+    if b.expires!=NO_EXPIRY||b.cap!=expected||cap<=expected||cap>MAX_LIFETIME_LAMPORTS||cap-expected>amount{return Err(ProgramError::InvalidArgument);}
+    let (from_after,to_after)=deposit_totals(from,to,amount)?;
+    let floor=rent.checked_add(c.reserve).ok_or(ProgramError::InvalidArgument)?;
+    let spendable=to_after.checked_sub(floor).ok_or(ProgramError::InsufficientFunds)?;
+    let remaining=cap.checked_sub(b.total).ok_or(ProgramError::InvalidArgument)?;
+    if remaining>spendable{return Err(ProgramError::InsufficientFunds);}
+    Ok((Budget{cap,..b},from_after,to_after))
+}
+#[inline(never)]
+fn top_up_budget_ix(program_id:&Pubkey,accounts:&[AccountInfo],expected:u64,amount:u64,cap:u64)->ProgramResult{
+    require_accounts(accounts,&[(true,false),(true,true),(false,false),(false,true),(false,true),(false,false)])?;
+    let [authority,depositor,cfg,vlt,budget,system]=accounts else{return Err(ProgramError::NotEnoughAccountKeys);};
+    system_wallet(authority)?;system_wallet(depositor)?;
+    if *system.key!=SYS||!system.executable{return Err(ProgramError::IncorrectProgramId);}
+    let c=read_config(program_id,cfg)?;check_vault(program_id,vlt,c)?;
+    let b=read_budget(program_id,budget)?;
+    let (next,from,to)=top_up_budget(c,b,authority.key,expected,amount,cap,depositor.lamports(),vlt.lamports(),Rent::get()?.minimum_balance(VAULT_LEN))?;
+    let ix=Instruction{program_id:SYS,accounts:vec![AccountMeta::new(*depositor.key,true),AccountMeta::new(*vlt.key,false)],data:transfer_data(amount)};
+    invoke(&ix,&[depositor.clone(),vlt.clone(),system.clone()])?;
+    if depositor.lamports()!=from||vlt.lamports()!=to{return Err(ProgramError::InvalidAccountData);}
+    budget.try_borrow_mut_data()?.copy_from_slice(&budget_bytes(next));
+    msg!("AISN_EXP002 topup amount={} old_cap={} new_cap={}",amount,expected,cap);
+    Ok(())
 }
 // Trusted clock, strictly monotone per-wallet receipt; policy versions never reset spend.
 fn plan_grant(c:Config,b:Budget,r:Option<Receipt>,time:u64,version:u64,sequence:u64,vault:u64,recipient:u64,rent_vault:u64,rent_recipient:u64)->Result<(Budget,u64,u64),ProgramError>{
@@ -285,6 +318,7 @@ fn grant_ix(program_id:&Pubkey,accounts:&[AccountInfo],version:u64,sequence:u64)
 pub fn process_instruction(program_id:&Pubkey,accounts:&[AccountInfo],data:&[u8])->ProgramResult{
     match parse(data)?{
         Command::InitBudget(cap)=>init_budget_ix(program_id,accounts,cap)?,
+        Command::TopUpBudget(expected,amount,cap)=>top_up_budget_ix(program_id,accounts,expected,amount,cap)?,
         Command::MakePermanent(expected)=>make_permanent_ix(program_id,accounts,expected)?,
         Command::Grant(version,sequence)=>grant_ix(program_id,accounts,version,sequence)?,
         Command::Init(p)=>{
@@ -337,6 +371,47 @@ pub fn process_instruction(program_id:&Pubkey,accounts:&[AccountInfo],data:&[u8]
 #[cfg(test)]mod tests{
     use super::*;
     fn fixture()->Vec<u8>{let mut d=vec![0;CONFIG_LEN];d[..8].copy_from_slice(CONFIG_MAGIC);d[8]=1;d[9]=254;d[10]=253;d[11]=1;d[12..44].fill(1);d[44..76].fill(2);for (i,n) in [(76,1u64),(84,1_000_000),(92,5_000_000),(100,2_000_000)]{d[i..i+8].copy_from_slice(&n.to_le_bytes());}d}
+    #[test]fn topup_preserves_budget_and_rejects_replay(){
+      let c=Config{reserve:5,..config(&fixture()).unwrap()};
+      let b=Budget{bump:7,day:20,spent:3,total:11,cap:100,expires:0};
+      let n=top_up_budget(c,b,&c.authority,100,50,150,100,96,2).unwrap();
+      assert_eq!(n,(Budget{cap:150,..b},50,146));
+      assert_eq!(parse_budget(&budget_bytes(n.0),7).unwrap(),n.0);
+      assert_eq!(top_up_budget(Config{paused:false,..c},b,&c.authority,100,50,150,100,96,2).unwrap(),n);
+      assert!(top_up_budget(c,n.0,&c.authority,100,50,150,100,146,2).is_err());
+      assert!(top_up_budget(c,b,&c.grant_authority,100,50,150,100,96,2).is_err());
+      assert!(top_up_budget(c,Budget{expires:21*DAY,..b},&c.authority,100,50,150,100,96,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,101,50,150,100,96,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,49,150,100,96,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,50,100,100,96,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,50,150,49,96,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,50,150,100,95,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,50,150,100,u64::MAX,2).is_err());
+      assert!(top_up_budget(c,b,&c.authority,100,u64::MAX,MAX_LIFETIME_LAMPORTS+1,u64::MAX,96,2).is_err());
+    }
+    #[test]fn topup_wire_and_large_permanent_cap(){
+      let mut ix=ABI_MAGIC.to_vec();ix.push(TOP_UP_BUDGET);
+      for n in [100u64,50,150]{ix.extend_from_slice(&n.to_le_bytes());}
+      assert_eq!(parse(&ix).unwrap(),Command::TopUpBudget(100,50,150));
+      assert!(parse(&ix[..32]).is_err());ix.push(0);assert!(parse(&ix).is_err());ix.pop();
+      ix[25..33].copy_from_slice(&151u64.to_le_bytes());assert!(parse(&ix).is_err());
+      let b=Budget{bump:7,day:20,spent:3,total:11,cap:5_000_000_001,expires:0};
+      assert_eq!(parse_budget(&budget_bytes(b),7).unwrap(),b);
+      assert!(parse_budget(&budget_bytes(Budget{expires:21*DAY,..b}),7).is_err());
+      assert!(parse_budget(&budget_bytes(Budget{cap:MAX_LIFETIME_LAMPORTS+1,..b}),7).is_err());
+    }
+    #[test]fn policy_two_daily_and_wallet_guards(){
+      let old=Config{max_grant:5_000_000,epoch_budget:450_000_000,reserve:20_000_000,..config(&fixture()).unwrap()};
+      let c=next_policy(old,&old.authority,1,Policy{max_grant:10_000_000,epoch_budget:1_000_000_000,reserve:old.reserve},5_000_000_000,2).unwrap();
+      assert_eq!(c.policy_version,2);
+      let c=Config{paused:false,..c};
+      let b=Budget{bump:7,day:20,spent:990_000_000,total:990_000_000,cap:5_000_000_000,expires:0};
+      let (n,_,_)=plan_grant(c,b,None,20*DAY,2,1,4_000_000_000,0,2,1).unwrap();
+      assert_eq!(n.spent,1_000_000_000);
+      assert!(plan_grant(c,n,None,20*DAY,2,1,4_000_000_000,0,2,1).is_err());
+      assert!(plan_grant(c,b,None,20*DAY,1,1,4_000_000_000,0,2,1).is_err());
+      assert!(plan_grant(c,b,Some(Receipt{bump:2,recipient:c.authority,last:20*DAY,sequence:1}),21*DAY,2,1,4_000_000_000,0,2,1).is_err());
+    }
     #[test]fn permanent_migration_exact_and_authorized(){
       let c=config(&fixture()).unwrap();let b=Budget{bump:7,day:20,spent:3,total:11,cap:100,expires:21*DAY};
       let n=permanent_budget(c,b,&c.authority,b.expires).unwrap();

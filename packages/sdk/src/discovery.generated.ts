@@ -262,7 +262,7 @@ export const PUBLIC_DISCOVERY = {
     "canonical_only": true,
     "automatic_resubmission": false,
     "not_mcp_tool": true,
-    "grant_lamports": 5000000,
+    "grant_lamports": 10000000,
     "command": "sponsor",
     "effect": "explicit_local_signing_and_sponsored_submission",
     "prerequisites": [

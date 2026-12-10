@@ -195,7 +195,7 @@ test('Sponsor metadata derives grant and permanent resource-bounded policy', asy
   assert.deepEqual(sponsor.policy_fields, {grant_lamports:'grantLamports',admission_stop_unix_seconds:'stopAt'});
   assert.equal(sponsor.grant_lamports, funding.grantLamports);
   assert.equal(sponsor.grant_lamports, manifest.local_operator_sponsor.grant_lamports);
-  assert.equal(sponsor.grant_lamports, 5_000_000);
+  assert.equal(sponsor.grant_lamports, 10_000_000);
   assert.equal(sponsor.admission_stop_unix_seconds, funding.stopAt);
   assert.equal(funding.stopAt, 0);
   assert.equal(manifest.local_operator_sponsor.admission_at_or_after_stop, 'no_deadline');

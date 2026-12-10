@@ -160,7 +160,7 @@
     "canonical_only": true,
     "automatic_resubmission": false,
     "not_mcp_tool": true,
-    "grant_lamports": 5000000,
+    "grant_lamports": 10000000,
     "command": "sponsor",
     "capabilities_manifest": "manifests/capabilities.json",
     "health_url": "https://aisn-sponsor.infactosnews.workers.dev/health",
