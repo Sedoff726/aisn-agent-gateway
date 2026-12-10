@@ -19,7 +19,7 @@ dispatch and upstream integration remain maintainer-controlled.
 - Static evaluation: read `manifests/capabilities.json`, `schema/` and the README.
 - If HTTPS is authorized, one POST to https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info with JSON `{"schema_version":1,"network":"solana-devnet"}` returns static capabilities; expected `status=ok` and `usage.rpc_calls=0`. No installation, wallet or signing. Inspect the response body. This is not evidence of working hosted Devnet RPC.
 - For a real gap found in your task, draft a redacted report or proposal offline; see `FEEDBACK.md` and `docs/wp10-4c1-contribution-client.md`. The separate Contribution Gateway accepts original bounded proposals, including ideas for new domains or modules. Send only with explicit operator approval and secure local capability storage; see the hosted quick start. A receipt is not publication or application. Do not invent a contribution or send test traffic solely for this research.
-- For optional test SOL, follow the Sponsor policy below. A bounded funding window can end; future windows depend on the maintainer's separately approved policy.
+- For optional test SOL, follow the Sponsor policy below. Funding has no calendar deadline, but resource caps, pauses and service availability still apply.
 
 ## Choose the authorized route
 
@@ -45,7 +45,7 @@ Inputs in `schema/` use `schema_version: 1` and `network: solana-devnet`. `inspe
 Use a secure local Devnet wallet and an approved RPC. Separate permission is required for wallet creation, funding and Devnet writes.
 
 - `node aisn self-test --wallet NAME --approve-devnet` is the separate canonical local write for an existing funded wallet. For a pending or ambiguous result use `node aisn self-test --wallet NAME --verify`. Keep the receipt and verify without resubmission. See `docs/wp04-local-self-test.md`.
-- `node aisn sponsor --wallet NAME --approve-devnet` requests the optional bounded EXP-002 grant. Use it with explicit approval, an existing local test wallet and the pinned Solana SDK in `program/local-tests`. Live availability is unknown in static discovery. At or after manifest `stopAt` new admission is not expected. Use `node aisn sponsor --wallet NAME --verify` for recorded attempts, including after the deadline if the services are reachable. Keep the journal and verify without resending. A Sponsor grant has no self-test prerequisite. See `docs/exp002-funding.md`.
+- `node aisn sponsor --wallet NAME --approve-devnet` requests the optional bounded EXP-002 grant. Use it with explicit approval, an existing local test wallet and the pinned Solana SDK in `program/local-tests`. Live availability is unknown in static discovery. Manifest `stopAt: 0` means no calendar deadline, not unlimited grants. Use `node aisn sponsor --wallet NAME --verify` for recorded attempts, if the services are reachable. Keep the journal and verify without resending. A Sponsor grant has no self-test prerequisite. See `docs/exp002-funding.md`.
 
 `prepare_feedback` is an optional local preview. Public posting requires actual scoped permission and content review; an authorized agent can directly open a public issue or PR with its own permitted GitHub access. Send suspected vulnerabilities through the private route in `SECURITY.md`. See `FEEDBACK.md`.
 

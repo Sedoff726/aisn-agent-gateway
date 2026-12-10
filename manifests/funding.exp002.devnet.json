@@ -1,7 +1,7 @@
 {
   "schema": "aisn-exp002-devnet-v1",
   "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
-  "elfSha256": "3454148b16d9752003d084c1631ea55a28ef7757a8377197528fa416ef7870dc",
+  "elfSha256": "04e3d3d351f4ff9aa24fd159d644c8c01d56228e689697249fdaca5d0f663e3d",
   "policyVersion": "1",
   "program": "By97SfjAmAttwCiQguqkooBdJ8DX9VTUNYiBFR9si2GD",
   "config": "JCTPQTsMgqXZHCgLknVMi2v3kJVsLo8zQ3Qks53Akmyj",
@@ -11,5 +11,5 @@
   "rent": "Fw2LiShhP4trKqsnJsXWD88YVtec3T4MTU5PrhRZM3sh",
   "authorizer": "4FBVUMnsr4K5iku8LCgyRkjfbegVt1M4RW8HNNDPqBUY",
   "grantLamports": 5000000,
-  "stopAt": 1796639143
+  "stopAt": 0
 }

@@ -1,5 +1,6 @@
 import {need,decode,encode,hash,verifySig} from './wire.mjs';
 import {checkMessage,publicManifest,GENESIS} from './manifest.mjs';
+import {ELF_LENGTH,DEPLOYED_SLOT,UPGRADE_AUTHORITY} from './deployment-pin.generated.mjs';
 const LOADER='BPFLoaderUpgradeab1e11111111111111111111111';
 const opts={encoding:'base64',commitment:'finalized'};
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
@@ -12,7 +13,7 @@ export async function verifyDeployment(rpc,m){
  const d=(await rpc('getAccountInfo',[encode(p.subarray(4)),opts])).value;
  need(d?.owner===LOADER&&d.executable===false,'PROGRAMDATA_OWNER');
  const b=bytes(d);
- need(b.length===72208+45&&b.readUInt32LE()===3&&b.readBigUInt64LE(4)===529350033n&&b[12]===1&&hash(b.subarray(45))===m.elfSha256,'DEPLOYMENT_MISMATCH');
+ need(b.length>=ELF_LENGTH+45&&b.readUInt32LE()===3&&b.readBigUInt64LE(4)===DEPLOYED_SLOT&&b[12]===1&&encode(b.subarray(13,45))===UPGRADE_AUTHORITY&&hash(b.subarray(45,45+ELF_LENGTH))===m.elfSha256&&b.subarray(45+ELF_LENGTH).every(v=>v===0),'DEPLOYMENT_MISMATCH');
 }
 export function verifyGrant(m,wallet,receipt,signature,tx){
  m=publicManifest(m);need(tx?.version==='legacy'&&tx.meta?.err===null&&nat(tx.slot)&&tx.transaction?.[1]==='base64','FINALIZED_RECORD');

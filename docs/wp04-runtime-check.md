@@ -40,7 +40,7 @@ Node checks `NO_PROXY` and `no_proxy` for equality when both are set, then evalu
 
 ### Sponsor evidence and exit status
 
-`--sponsor-health` explicitly selects one GET to the pinned public Sponsor `/health` endpoint. A Python RPC selection can include this flag when the separately checked Node transport is available. The response is checked for AISN Sponsor, EXP-002 and `solana-devnet`. Only recognized `online` or `disabled` status, `configured` or `disabled` funding, and the reported journal and RPC readiness indicators appear in `health`. Unrecognized optional indicators are `null`. The offline `admission_window` comes from the pinned local manifest and clock as `before_stop`, `expired` or `unknown`. A successful GET reports service health only. Admission, grants, balances, solvency, deployment integrity and identity are outside the check.
+`--sponsor-health` explicitly selects one GET to the pinned public Sponsor `/health` endpoint. A Python RPC selection can include this flag when the separately checked Node transport is available. The response is checked for AISN Sponsor, EXP-002 and `solana-devnet`. Only recognized `online` or `disabled` status, `configured` or `disabled` funding, and the reported journal and RPC readiness indicators appear in `health`. Unrecognized optional indicators are `null`. The offline `admission_window` comes from the pinned local manifest and clock as `no_deadline` (sentinel zero), `before_stop`, `expired` or `unknown`. A successful GET reports service health only. Admission, grants, balances, solvency, deployment integrity and identity are outside the check.
 
 | Exit | Meaning |
 | ---: | --- |

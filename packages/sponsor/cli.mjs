@@ -40,7 +40,7 @@ export async function main(args=process.argv.slice(3)){
   let request;
   if(verifyOnly){const a=readPrivate(journal,4096);need(a.wallet===w.address&&a.program===m.program&&a.experiment==='EXP-002'&&/^[a-f0-9]{64}$/.test(a.requestId),'JOURNAL_SCOPE');request=a.requestId;}
   else {
-   need(Date.now()<m.stopAt*1000,'EXPERIMENT_STOPPED');need(!fs.existsSync(journal),'PREVIOUS_ATTEMPT_REVIEW_REQUIRED');
+   need((m.stopAt===0||Date.now()<m.stopAt*1000),'EXPERIMENT_STOPPED');need(!fs.existsSync(journal),'PREVIOUS_ATTEMPT_REVIEW_REQUIRED');
    const signMessage=signer(dir,name,w.address);
    const r=await fund({manifest:m,wallet:w.address,deriveReceipt:async()=>receipt,signConsent:signMessage,signGrant:signMessage,onAttempt:async a=>reserve(journal,{...a,program:m.program,experiment:'EXP-002'})});
    request=r.requestId;

@@ -355,6 +355,8 @@ test('Sponsor GET is fixed, separate and bounded, with no admission conclusion',
   const read=()=>JSON.stringify({schema:'aisn-exp002-devnet-v1',genesis:GENESIS,stopAt:10});
   assert.equal(sponsorWindow(9999,read).admission_window,'before_stop');
   assert.equal(sponsorWindow(10000,read).admission_window,'expired');
+  const permanent=()=>JSON.stringify({schema:'aisn-exp002-devnet-v1',genesis:GENESIS,stopAt:0});
+  assert.equal(sponsorWindow(Date.UTC(2030,0,1),permanent).admission_window,'no_deadline');
   assert.equal(sponsorWindow(10000,()=>'{').admission_window,'unknown');
   assert.deepEqual(sponsorWindow(10000,()=>{throw canaryError('ENOENT');}),
     {manifest_present:false,admission_window:'unknown'});
@@ -363,5 +365,5 @@ test('Sponsor GET is fixed, separate and bounded, with no admission conclusion',
     {nodeVersion:'22.16.0',now:Date.UTC(2030,0,1)});
   assert.deepEqual(f.live.map(x=>x.kind),['python']);
   assert.equal(r.live.sponsor_health.code,'PROXY_RUNTIME_UNSUPPORTED');
-  assert.equal(r.offline.sponsor.admission_window,'expired');
+  assert.equal(r.offline.sponsor.admission_window,'no_deadline');
 });

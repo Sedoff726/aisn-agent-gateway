@@ -4,7 +4,7 @@ AISN is a source-only experimental distribution for Solana Devnet under Apache-2
 
 The recorded [EXP-001 `v0.1.0-alpha` prerelease](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) was published on 30 November 2026 UTC. The tag points to `74247372bb17e6042160ee10318083ab18af6a3e`. Later source includes the WP10.1D merge at `78ae6341fe937774c70beb94c56d5d19972ac6f3`. The later accepted WP10.4E.4C.6 source is commit `33fe409857887931202b47d19aaa76ac078a25d0` (PR #17). Compare the checked-out SHA with the publication record when selecting a release; documentation updates do not create a new release. [WP10.1D review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4)
 
-The [capability manifest](manifests/capabilities.json) is the source for discovery metadata. Run `node scripts/generate-discovery.mjs` when editing the discovery fields. The SDK projection uses the pinned funding manifest for grant size and the admission deadline. Offline regression tests check version, tool and metadata parity.
+The [capability manifest](manifests/capabilities.json) is the source for discovery metadata. Run `node scripts/generate-discovery.mjs` when editing the discovery fields. The SDK projection uses the pinned funding manifest for grant size and admission cutoff sentinel. Offline regression tests check version, tool and metadata parity.
 
 ## Verified baseline
 
@@ -23,7 +23,7 @@ The maintainer must confirm effective repository protection, private vulnerabili
 
 ## EXP-002 — limited Devnet sponsorship
 
-Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest admission deadline. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. [Funding guide](docs/exp002-funding.md)
+Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest cutoff sentinel. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. R5 permanent-budget migration and same-journal Worker activation were verified on Devnet with funding paused; this is not evidence of a new grant or public launch. [Funding guide](docs/exp002-funding.md)
 
 ## WP10.3F — hosted public pilot
 
