@@ -23,7 +23,7 @@ The maintainer must confirm effective repository protection, private vulnerabili
 
 ## EXP-002 — limited Devnet sponsorship
 
-Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest cutoff sentinel. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. R5 permanent-budget migration and same-journal Worker activation were verified on Devnet with funding paused; this is not evidence of a new grant or public launch. [Funding guide](docs/exp002-funding.md)
+Controlled live funding and a subsequent independently signed SELF_TEST both finalized. The treasury program and exact client transaction boundary are available as source. Static discovery reports Sponsor availability as `unknown`. An authorized health check reports the service state independently of the manifest cutoff sentinel. Verify recorded requests against finalized evidence. These controlled results count as internal evidence. R5 permanent-budget migration and a controlled grant were verified on Devnet. R6 upgrades the same program, preserves receipts and issuance history, changes the policy to 0.01 test SOL per grant and 1 test SOL per UTC day, and supports authorized atomic funded cap extensions. R6 deployment, funding-policy migration and same-journal Worker migration were verified while paused; this is not evidence of a new R6 grant or public launch. [Funding guide](docs/exp002-funding.md)
 
 ## WP10.3F — hosted public pilot
 

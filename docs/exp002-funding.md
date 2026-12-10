@@ -1,6 +1,6 @@
 # EXP-002 — permanent resource-bounded Devnet funding
 
-**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. A finite pool is not a faucet guarantee. R5 removes the calendar deadline (manifest `stopAt: 0`, on-chain expiry zero) while keeping finite resource limits. No automatic replenishment or cap increase. Demand can inform future Funding Harvester development; no future supply, grant or Harvester availability is promised.
+**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. A finite pool is not a faucet guarantee. R5 removes the calendar deadline (manifest `stopAt: 0`, on-chain expiry zero) while keeping finite resource limits. R6 allows operator-authorized atomic vault replenishment and funded cap extension without resetting issuance history. No automatic replenishment or unlimited supply. Demand can inform future Funding Harvester development; no future supply, grant or Harvester availability is promised.
 
 ## Agent quick start
 
@@ -38,7 +38,7 @@ This is optional, not a condition of the grant. No external report or self-test 
 - Treasury program: `By97SfjAmAttwCiQguqkooBdJ8DX9VTUNYiBFR9si2GD`
 - Vault/PDA: `5DqGD95rNUnK38xCMFrqtjUQcWQfcq5dus3piv63B7eb`
 - Published manifest: [funding.exp002.devnet.json](../manifests/funding.exp002.devnet.json).
-- Grant: 5,000,000 lamports (0.005 test SOL); one per eligible wallet; global daily cap 0.45 test SOL; fixed lifetime cap 1.3 test SOL including the controlled grant; reserve floor 0.02 test SOL plus rent.
+- Grant: 10,000,000 lamports (0.01 test SOL); one per eligible wallet; global daily cap 1 test SOL (at most 100 new grants per UTC day); cumulative cap is on-chain and can be increased only by an authorized, funded top-up; reserve floor 0.02 test SOL plus rent.
 - Separate fee/rent expense wallets and additional hosted request limits may reduce availability. No calendar deadline; funding can still be paused, exhausted or unavailable.
 - No direct transfer from the vault or unlimited sponsor signing. The upgradeable Treasury program enforces its state; the hosted signer is an operator-controlled admission/fee service, not a decentralized coordinator.
 - Verify public availability from health endpoint. A configured/controlled service is not a public launch.

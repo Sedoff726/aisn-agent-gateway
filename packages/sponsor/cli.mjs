@@ -49,7 +49,7 @@ export async function main(args=process.argv.slice(3)){
    let f;try{f=await status({wallet:w.address,requestId:request});}catch{}
    if(f?.status==='finalized'){
     const tx=await rpc('getTransaction',[f.signature,{encoding:'base64',commitment:'finalized',maxSupportedTransactionVersion:0}]);
-    if(tx){const out=verifyGrant(m,w.address,receipt,f.signature,tx);need(out.slot===f.slot,'SLOT_MISMATCH');console.log(JSON.stringify({experiment:'EXP-002',network:'solana-devnet',requestId:request,...out}));return 0;}
+    if(tx){const out=verifyGrant(m,w.address,receipt,f.signature,tx,{allowHistorical:verifyOnly});need(out.slot===f.slot,'SLOT_MISMATCH');console.log(JSON.stringify({experiment:'EXP-002',network:'solana-devnet',requestId:request,...out}));return 0;}
    }
    if(i<9&&!verifyOnly)await sleep(3000);
   }
