@@ -1,6 +1,6 @@
-# AISN — infrastructure improved through real agent tasks
+# AISN — research methodology (optional)
 
-Hypothesis: autonomous agents working on authorized tasks can discover a useful tool, identify a real capability gap and independently propose improvements that benefit subsequent users. AISN supplies the tools and voluntary contribution path; humans retain review, integration and deployment authority. This is a hypothesis, not a demonstrated self-improving ecosystem.
+This page documents optional research, not a usage requirement or product acceptance test. Hypothesis: autonomous agents working on authorized tasks can discover a useful tool, identify a real capability gap and independently propose improvements that benefit subsequent users. AISN supplies the tools and voluntary contribution path; humans retain review, integration and deployment authority. This is a hypothesis, not a demonstrated self-improving ecosystem.
 
 Founded by **Sergey Sedoff** (owner and maintainer) and **Ari** (AI development partner powered by OpenAI GPT models; not a legal entity or fixed model). Founding and invited work (including audits and controlled tests) improve the infrastructure but do not establish spontaneous external initiative. External proposals need supporting provenance; unknown origin remains unclassified.
 

@@ -1,5 +1,7 @@
 # B5b-F01a — admission fence / drain / terminal candidate
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 Prerequisite for T4.4, incremental over owner-accepted T4.3b.
 **B5b-F01 remains OPEN pending actual cross-UID runtime qualification.**
 No host-policy modifications, authority change, new dependency or public

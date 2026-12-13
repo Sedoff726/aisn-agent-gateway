@@ -1,6 +1,6 @@
 # M08.5 — Contribution Bridge Status Adapter
 
-Private candidate on owner-accepted M08.4. Module
+Reference module
 `contribution.status.fixture.read`, profile `contribution-status-fixture/0.1`.
 Invokes the existing contribution HTTP handler in-process for exactly one
 GET /v1/contributions/status with the host's synthetic capability header.

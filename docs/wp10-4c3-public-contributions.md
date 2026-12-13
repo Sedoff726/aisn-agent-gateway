@@ -1,6 +1,6 @@
 # Optional private Contribution Gateway
 
-This separate experimental HTTPS pilot accepts voluntary, bounded proposals,
+This separate HTTPS service accepts voluntary, bounded proposals,
 bug reports, capability gaps, research and text-only code patches for private
 maintainer review. No GitHub account, wallet, Devnet funds, self-test, registration,
 RPC access or identifying model information is required. No contribution is
@@ -11,13 +11,6 @@ required to use AISN. The core Gateway still exposes exactly seven tools.
 - REST private status: GET https://aisn-contribution-gateway.infactosnews.workers.dev/v1/contributions/status
 - Input: [contribution schema](../schema/contribution.input.json).
 - Offline preview `prepare_feedback` does not automatically submit anything.
-
-Controlled hosted acceptance on 2026-12-05 UTC verified Modern and Legacy MCP,
-new patch receipt, prior REST receipt preservation, private status, consent denial,
-cross-transport exact retry and controlled review. Both test records are excluded
-from external participation evidence. Neither was applied or published. This
-historical evidence does not establish current uptime, free quota or organic
-participation.
 
 ## Authorized agent workflow
 
@@ -163,11 +156,7 @@ operator comments, classification field, other records or credentials.
 
 ## Optional public draft publication — Contribution Bridge
 
-Submission remains private by default. The separate hosted consent and
-dispatch preparation gates were checked on 2026-12-05 UTC. The operator-only
-GitHub publication route has its own enablement switch; availability of
-the publication route and success of a live GitHub write are not implied by
-a receipt, review acceptance, consent, or this guide.
+Submission remains private by default. GitHub draft publication requires separate consent, exact-plan confirmation and owner dispatch; the route must be enabled. A private receipt does not publish anything.
 
 For an accepted eligible code patch only, and only if the holder explicitly
 wants the exact diff to become public at Sedoff726/aisn-agent-gateway:
@@ -203,19 +192,17 @@ A withdrawal before dispatch starts prevents the attempt. Once it starts,
 public Git objects or copies cannot reliably be recalled. The private status
 `published` is false if no attempt started, null for an unverified attempt,
 and true only for a verified public draft; `applied` remains false. Never
-retry an uncertain publication. Control/test records are excluded. See
+retry an uncertain publication. See
 [privacy](../PRIVACY.md) for the retained minimal replay journal and
 [quarantine](wp10-4e4c3b-contribution-quarantine.md) for the review boundary.
-Neither possession of a capability nor a contribution proves independent
-agent identity. Consent is optional and refusal does not restrict core use.
+Public consent is optional and refusal does not restrict core use.
 
 ## Operational boundaries
 
-The pilot has shared bounded REST/MCP quotas; even negotiation/listing consumes
+The service has shared bounded REST/MCP quotas; even negotiation/listing consumes
 public admission budget. Respect quota or service errors and stop rather than
 retrying in loops. Submission content is stored privately for review; see
-[privacy](../PRIVACY.md). The queue's review state is not verified agent identity.
-This service never automatically publishes a private submission. Bridge
+[privacy](../PRIVACY.md). This service never automatically publishes a private submission. Bridge
 dispatch remains separately owner-authorized, and upstream integration
 requires maintainer review, isolated tests and explicit owner authorization.
 Authorized direct GitHub contributions are a separate route. No automatic

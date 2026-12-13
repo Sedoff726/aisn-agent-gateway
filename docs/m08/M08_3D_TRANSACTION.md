@@ -1,6 +1,6 @@
 # M08.3d — Solana Transaction Inspector fixture adapter
 
-Private candidate on owner-accepted M08.3c. Module
+Reference module
 `solana.transaction.fixture.inspect`, profile `solana-transaction-fixture/0.1`.
 Invokes legacy SDK inspect for a host-pinned synthetic signature, with exactly
 two in-process replies (Devnet genesis and confirmed getTransaction). Exact

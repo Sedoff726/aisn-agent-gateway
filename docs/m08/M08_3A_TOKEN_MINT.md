@@ -1,6 +1,6 @@
 # M08.3a — SPL Token Mint fixture adapter
 
-Private candidate on owner-accepted M08.2. New module
+Reference module
 `solana.token.mint.fixture.inspect`, profile `spl-token-mint-fixture/0.1`.
 Calls the existing SDK inspect with a fixed in-process transport, exact ordered
 getGenesisHash and getAccountInfo bodies, no retry and zero external RPC.
@@ -23,5 +23,4 @@ are unchanged. A future live path requires its own approved profile, witnessed
 RPC, correlated result and host qualification.
 
 Build and run the existing reference vertical and tests/token-mint-module.test.mjs.
-Next M08.3b: separate classic token account profile; program/transaction profiles
-and Token-2022 are deliberately deferred. No privileges accrue from discovery.
+Token-2022 is outside this profile; see [module integration](M08_6_INTEGRATION.md) for the other reference profiles. No privileges accrue from discovery.

@@ -1,5 +1,7 @@
 # T4.3a — immutable offline lifecycle candidate
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 Variant B, incremental over T4.2c. This is a local synthetic START / commit
 candidate prototype, NOT an authoritative AMS COMMIT/VERDICT or a new registry
 protocol. No new dependencies, no public API, no signing key in the registry.

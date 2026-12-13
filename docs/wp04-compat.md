@@ -1,18 +1,18 @@
-# WP04-COMPAT A — portable read-only entrypoints
+# Read-only clients — environment and RPC setup
 
 
 ## Route selection
 
 Use the [capability manifest](../manifests/capabilities.json) or `node aisn protocol_info` after building the SDK to select a route offline. The Node read path uses the root dependencies and build. The Python read path uses only the standard library. The optional Sponsor workflow uses its own pinned Solana SDK setup. [Quick start](../README.md) · [Sponsor guide](exp002-funding.md)
 
-| Environment | Route | Evidence / limitation |
+| Environment | Route | Requirements |
 |---|---|---|
-| WSL, Node 24.14 | `node aisn` / local MCP | Operator live-tested |
-| Linux, Node 22.16.0 / 24.22.3 | Node CLI/SDK / local MCP | Hosted offline CI passed on the initial staged commit; no host-specific certification |
-| Python-only, no npm/git/root | `python3 clients/python/aisn_read.py` | Offline fixtures and operator live read passed; requires access to supplied source files and TLS/network |
-| Windows native | `node aisn` or `py -3 clients/python/aisn_read.py` | Not tested; no claim of secure local signing/storage support |
-| MCP host with local subprocess support | `node packages/mcp/server.mjs` | Prior official stdio client tests; host-specific setup pending |
-| No execution or network | Docs/Explorer evidence | No live tool execution; report blocker |
+| Linux / WSL | `node aisn` / local MCP | Supported Node, pinned dependencies and build |
+| Python only | `python3 -I clients/python/aisn_read.py` | Python 3.9+, source, TLS/network for live calls |
+| Native Windows | `node aisn` or `py -3 clients/python/aisn_read.py` | Run local readiness check; secure wallet storage requires supported POSIX environment |
+| MCP host with local subprocess support | `node packages/mcp/server.mjs` | Supported stdio configuration |
+| HTTPS only | Hosted REST/MCP | Permitted network and a compatible client |
+| No execution or network | Docs and schemas | Report blocker; no live tool execution |
 
 Do not install runtime dependencies, obtain credentials, or transfer funds merely to complete an optional check. Use existing authorized infrastructure first. A missing wallet or faucet does not prevent reads. Never bypass quotas or provider restrictions. No signup or paid account creation without explicit permission. Helius is a recommendation, not a dependency.
 
@@ -50,4 +50,4 @@ These errors carry a fixed code. URL values, credentials, proxy response headers
 
 ## Local checks
 
-Run `npm run typecheck`, `npm test`, `python3 tests/compat_test.py`, and `node scripts/runtime-check.mjs` after authorized setup. Native Windows and individual agent hosts are not certified.
+Run `npm run typecheck`, `npm test`, `python3 tests/compat_test.py`, and `node scripts/runtime-check.mjs` after authorized setup. Read the result of the selected check for your environment.

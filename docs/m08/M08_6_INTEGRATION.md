@@ -1,11 +1,6 @@
-# M08.6 — Local integration candidate and M09 boundary
+# Local module integration — reference profiles and live boundaries
 
-Based on owner-accepted M08.5. This closes the **local synthetic adapter**
-series, subject to owner acceptance of M08.6. It is not a production release,
-security qualification, live RPC approval, or a new operation/module.
-No new profile, dependency, runtime authority, external route or protected
-journal/evidence modification. The earlier M06 inventory is historical;
-this document describes the M08 candidate.
+This developer reference covers the eleven local synthetic adapter profiles. It is not a protected runtime or production execution path.
 
 ## Local module matrix
 
@@ -47,7 +42,7 @@ Output is redacted summary only: no input/result values, receipt IDs, key,
 run IDs, private paths or endpoint. No network imports or global fetch in
 the independent negative-control process. No writes by the closure runner.
 
-## M09 prerequisites and release boundary
+## Protected runtime requirements
 
 1. Freeze accepted M08 source pins and explicit read-only pilot scope.
 2. Implement separate trusted live transport/admission and per-profile evidence
@@ -61,9 +56,9 @@ the independent negative-control process. No writes by the closure runner.
 4. Keep sign, submit, fund, build/simulate transaction, external code execution,
    contribution writes/consent/dispatch, x402 and any commercial workloads
    outside this gate. No automatic registration, publication or deployment.
-5. Before release: separately authorized disposable-host resource/rootfs/agent
+5. Before protected runtime admission: separately authorized disposable-host resource/rootfs/agent
    isolation qualification, independent evidence verification, Codex and GPT
-   Work review, fixes/retest, M07 SBOM and release attestation/licensing review.
+   Work review, fixes/retest, runtime and dependency attestation review.
    Cloud workers, product documentation and optional privacy-preserving
    analytics stay separate release work; no tokenomics.
 

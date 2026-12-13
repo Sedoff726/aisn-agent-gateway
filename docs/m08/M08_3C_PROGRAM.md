@@ -1,6 +1,6 @@
 # M08.3c — Solana Program Inspector fixture adapter
 
-Private candidate on owner-accepted M08.3b. Module
+Reference module
 `solana.program.fixture.inspect`, profile `solana-program-fixture/0.1`.
 Uses the existing SDK discover with exactly three in-process replies: Devnet
 genesis, executable Program account, and a 45-byte ProgramData header slice.

@@ -1,6 +1,6 @@
 # M10.3 — MDK package to private Contribution Bridge
 
-This candidate connects M10.2 to the existing private-review code-patch lane;
+This workflow connects a checked MDK source package to the private-review code-patch lane;
 it adds no public endpoint, bypass, deployment, execution or publication.
 
 ## Author workflow (offline)

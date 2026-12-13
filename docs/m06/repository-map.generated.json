@@ -89,7 +89,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_5_CONTRIBUTION_STATUS.md",
-          "sha256": "28ca6c2cdda568e044533de33bde7c9aafbda606b4c7bc99f26ca81e4900d041"
+          "sha256": "db24e8e67e682d4a3dacc2e4f3e9b0494fc72bed00d7ba988194f8092feeafe0"
         }
       ]
     },
@@ -153,11 +153,11 @@
       "documentation": [
         {
           "path": "docs/m06/M06_MDK_CATALOG_FIXTURE.md",
-          "sha256": "f675747cffb172d3f8880df1459ead8ff6500a65200ab1203faa46f44422478e"
+          "sha256": "d77df87506e2cf9a7581aa65c718cab8efe70cddbf0ea7c26082f230a13a8bce"
         },
         {
           "path": "docs/m06/M06_MDK_DEVELOPER_GUIDE.md",
-          "sha256": "9f16e5fc828a731568cdb6a9b99e0a367fe500fe72b6554bd298d0c50ad1a07d"
+          "sha256": "1bfbaf70876d48f945d666544f313d5a0712f360d624c2038466f485dc085635"
         }
       ]
     },
@@ -225,7 +225,7 @@
         },
         {
           "path": "docs/m06/M06_MODULE_REGISTRY.md",
-          "sha256": "6b4191e69cc47ab8aec5477e1b745d1fbf2e3d8d2ac7911c3c25c65cc31bdfd2"
+          "sha256": "3be537e90348984af73b87d906a8de25c4410db70bf2b3dfb250ae51d354d8e4"
         }
       ]
     },
@@ -285,7 +285,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_1_PROTOCOL_INFO.md",
-          "sha256": "038069755de627d4c903c5830a22362ba007e7b58a597230e9b0f1f4cb734d33"
+          "sha256": "06410d2f08eacd3d5249dc0c9ee9737426a17b677da35f82ea5e0fd3021eff4c"
         }
       ]
     },
@@ -361,7 +361,7 @@
         },
         {
           "path": "docs/m06/M06_MODULE_REGISTRY.md",
-          "sha256": "6b4191e69cc47ab8aec5477e1b745d1fbf2e3d8d2ac7911c3c25c65cc31bdfd2"
+          "sha256": "3be537e90348984af73b87d906a8de25c4410db70bf2b3dfb250ae51d354d8e4"
         }
       ]
     },
@@ -433,7 +433,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3C_PROGRAM.md",
-          "sha256": "7200d07c1f1ed0627e89916a1a62e6dafc7eb124dda8654b7621d04e5ed7a386"
+          "sha256": "b345a652c0ac2e62553a9306611b97df9560a7bad5f1c69dc485bcfd5cfefbaf"
         }
       ]
     },
@@ -505,7 +505,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_2_VERIFY_SELF_TEST.md",
-          "sha256": "06263a4731311a0656e272d3ac0ecd280224ab6fdbb55d505489b418cd9c594a"
+          "sha256": "9176d4505900215203b995cf3e392d70a734c566a2dae57d586048b3c4363e68"
         }
       ]
     },
@@ -589,7 +589,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_4_SPONSOR_STATUS.md",
-          "sha256": "210fb935b8c77c206af7eccf3680dd08e031d7b2190963d461473970e5ba31ca"
+          "sha256": "e4fa5757b0cbfbb58f54dcb770692a15e95af3edacc811bd77aa4f120ab2da64"
         }
       ]
     },
@@ -661,7 +661,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3B_TOKEN_ACCOUNT.md",
-          "sha256": "cb9fd4294821018de12831eb1c1b943dd42efe857d752f3a2c88e0778d9872ba"
+          "sha256": "1ae73e9987bc38e5c64fd3bc7adf8d6431a08cee7f0e8dae6cf97242e8e14c93"
         }
       ]
     },
@@ -733,7 +733,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3A_TOKEN_MINT.md",
-          "sha256": "83fa437fde2222bef6959c6d9a408eed9b730c5e4b31b1cb1f3f1b6919dbaa19"
+          "sha256": "f7fff97e57cf7ff3805ec10d5ed393420bc86917483ed3bfacf27c4a9d82f24f"
         }
       ]
     },
@@ -805,7 +805,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3D_TRANSACTION.md",
-          "sha256": "04d9a948e25c27174ee6e659748d0af02b9dadc276b789a2368a015bc97a8624"
+          "sha256": "59e62901b5971560503eee33754b742c23ec70a5af089aac420fed72a06ab6d0"
         }
       ]
     }
@@ -821,27 +821,27 @@
     },
     {
       "path": "docs/m06/M06_REFERENCE_VERTICAL.md",
-      "sha256": "455c10bc83da8ba028e0362653b9336bb416a1570dca0dc27eef76635fe45a01"
+      "sha256": "49cc9b464615cdd3bf05fa8aaa836ff1e960249023c4b6c35f50b6e2ed05a082"
     },
     {
       "path": "docs/m06/M06_REPOSITORY_MAP.md",
-      "sha256": "9ad3ecf046049398fd260073dd542366ecff28dde7d260079b3c6c1bf8d2c6c9"
+      "sha256": "c95c4315d80c63bc7320e0a4507176fa84ef35029d9e1ce799c32f5c6f818a2b"
     },
     {
       "path": "docs/m08/M08_6_INTEGRATION.md",
-      "sha256": "fe8fe8cea20b4ec1bd1f20fded4d13653286b59f2b08587c06df668cd1ac7cc8"
+      "sha256": "205f71ac4d4c7971daeb6f04c20f61a3a9d3eb1d22b57518f6ebaf014306c744"
     },
     {
       "path": "docs/m10/M10_1_LOCAL_USAGE.md",
-      "sha256": "b0d64e988a32b5800ab20a19e31d4d84535c1e14d48302962ebe8f6b812b27dc"
+      "sha256": "33346e90075a99397fd252bc7e0f7a6d7db370b9a3c87460a4642ebb28f07849"
     },
     {
       "path": "docs/m10/M10_2_MODULE_PACKAGE.md",
-      "sha256": "f16d8cdd602389247a660161f0b1f2375d24fce4d24e92987500467287eacb1d"
+      "sha256": "3629af5983d40dcc9b00c9be0d363cdd4b094b1acfe6047fc6069b7e84157edd"
     },
     {
       "path": "docs/m10/M10_3_CONTRIBUTION_BRIDGE.md",
-      "sha256": "93188a4754d108a88fd0babf3f7f85e10b3ddb09b800fdccdc7c4cc3f39e2326"
+      "sha256": "69e644f80d7d3c100b895de45ff104786d89c1ea10102e8903e9fe5419ec1512"
     },
     {
       "path": "docs/m10/M10_4_ARTIFACT_REVIEW.md",
@@ -853,11 +853,11 @@
     },
     {
       "path": "docs/m10/M10_6_LIFECYCLE_INTEGRATION.md",
-      "sha256": "aac33b90a09c5ce4c0c1e9656fceb7001c65cc711c8e3a8b535dda7dcb0962e8"
+      "sha256": "0673010daec014edfea06e28e56f48b62e060aea2a20eca33ab506fede460877"
     },
     {
       "path": "docs/t4/T4_3A_OFFLINE_LIFECYCLE.md",
-      "sha256": "933cbf2e60a0f99b8af6e162c457ba796ecfb23bbc95edd873d6218039d5a65f"
+      "sha256": "a1e53c402bbf48a1e9b56fdfc302e98309336ec05bd97c5768338cb9a05aa66d"
     },
     {
       "path": "packages/ams/src/index.ts",
@@ -1001,7 +1001,7 @@
     },
     {
       "path": "packages/sdk/src/discovery.generated.ts",
-      "sha256": "f28a2759ffb0f5d86537a9ef979175600e7c5a38b04e68167d4ab40043455f87"
+      "sha256": "26d2ca2d35e4775caf7f4aaa7f80eceff110949064c3e84dfc97809da21e4665"
     },
     {
       "path": "packages/sdk/src/index.ts",

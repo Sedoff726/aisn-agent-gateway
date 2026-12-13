@@ -1,29 +1,26 @@
-# AISN — release and evidence status
+# AISN — release record and evidence
 
-**Current source:** `0.2.0-alpha`, source-only, proposed Elastic-2.0 distribution with prior Apache-2.0 grants preserved ([scope](LICENSE_SCOPE.md)); rights review remains a publication gate. Next/R21 is an unpublished candidate; the source version and legacy WP06 phase are not deployment or release proof. Discovery `publication_status: not_checked` is offline metadata. The published [v0.1.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) prerelease (2026-11-30 UTC) points to `74247372bb17e6042160ee10318083ab18af6a3e`. [Publication record](https://github.com/Sedoff726/aisn-agent-gateway/releases).
+## Current source release
 
-The product source version identifies this candidate only. Protocol/schema versions, deployed Solana program and treasury versions, and the separate Contribution Gateway service version are unchanged. Registry publication and hosted deployment are not attested.
+- [`v0.2.0-alpha`](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.2.0-alpha) is the source alpha tag, pointing to `2c1d970bd87913ef9e2fb1cf8cb20c7481567bd1` (RP09; Git tree `2aed51a8a755e8ba5e34811b6667820cbd95d5d5`). The earlier [v0.1.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) tag points to `74247372bb17e6042160ee10318083ab18af6a3e`.
+- Source distribution only. [License scope](LICENSE_SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md) apply; maintainer rights confirmation is recorded, not independent legal clearance. The source tag does not establish a registry publication, a new hosted deployment or current service availability.
+- [PR #22](https://github.com/Sedoff726/aisn-agent-gateway/pull/22) merged after successful Candidate CI (Node 22/24) and Contribution Quarantine. [Main CI](https://github.com/Sedoff726/aisn-agent-gateway/actions/runs/49117381052) passed. Local acceptance results were reported by the owner; they are not independent attestation.
 
-## Evidence ledger
+## Operational scope
 
-| Scope | Recorded result | Limit |
-| --- | --- | --- |
-| R21 / RP02 owner WSL | Regression and unsigned offline draft checks passed; RP02 exact document archive accepted | No root/protected qualification or live execution |
-| RP05 / RP06 owner WSL | Owner-reported regression and unsigned combined draft PASS; exact source export verified before CI preparation | Not independent attestation; protected qualification NOT_RUN |
-| RP07 / RP08 owner WSL | Owner-reported local CI and reconciliation checks PASS; RP08 exact source export verified | No final GitHub CI, protected qualification or new deployment |
-| Devnet program | Historical finalized SDK 6.0.0 upgrade, reproducible SBF builds and on-chain ELF comparison, internal canonical self-test | Not new deployment or independent agent use; details in [deployment manifest](manifests/deployment.devnet.json) |
-| Remote Gateway | Controlled 2026-12-05 transport, seven-tool discovery and zero-RPC protocol_info accepted | Hosted Devnet RPC success unverified; observed provider HTTP 403 at getGenesisHash |
-| Sponsor | Historical controlled finalized funding and canonical self-test | Static live state unknown; R6 pinned policy v2 has no calendar deadline; resource caps, pauses and service availability apply; no promise of new grants; [funding manifest](manifests/funding.exp002.devnet.json) |
-| Contribution Gateway / Bridge | Controlled 2026-12-05 private intake/status, consent, idempotency, operator quarantine and two-Worker checks | Publication disabled during acceptance; no verified live draft creation, external adoption or current availability claim |
+- Gateway MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp · Contribution MCP: https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. Use the actual tool response and service health to assess a current request; source metadata is not live monitoring.
+- Public read/simulation tools and separate opt-in Devnet funding are distinct from the **protected module runtime**, which remains locked: `authority=UNVERIFIED`, `coverage=UNPROVEN`, `runtime_admission=DENIED`, `protected_qualification=NOT_RUN`, `live_execution=NOT_RUN`, `verdict=UNKNOWN`. Dedicated delegation, approved runtime references, protected evidence custody, real integrated isolation/resource/I/O enforcement and independent qualification are outstanding. Do not bypass these gates.
+- Helius is an option for an authorized local RPC connection; it is not approved for the public hosted AISN Gateway without explicit provider authorization.
+- No Mainnet writes, real funds or custody. No claim of independently verified completion, adoption or token savings without measured evidence. [Architecture](docs/ARCHITECTURE.md).
 
-Remote MCP https://aisn-remote-gateway.infactosnews.workers.dev/mcp · separate Contribution MCP https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. Details: [public pilot](docs/wp10-3f-public-pilot.md) · [contribution guide](docs/wp10-4c3-public-contributions.md) · [quarantine guide](docs/wp10-4e4c3b-contribution-quarantine.md). Pilot records are historical, not present service health.
+## Historical evidence (not a current service status)
 
-The release candidate reconciles the public main snapshot at `0c4967be9d100704f688b159089906f09ca9c311` (R6 funded Devnet policy and hosted operational telemetry). This is source reconciliation, not a new deployment or current service attestation.
+| Scope | Recorded result and limitation |
+| --- | --- |
+| R21 / RP02–RP09 | Owner-reported regression, archive, source-export, unsigned offline draft and local CI PASS. Protected qualification not run. |
+| Devnet program | Historical finalized SDK 6.0.0 upgrade, reproducible SBF build/on-chain ELF comparison, internal canonical self-test; see [deployment manifest](manifests/deployment.devnet.json). |
+| Remote Gateway | Historical transport/discovery and zero-RPC protocol_info checks passed; the pilot did not establish hosted RPC availability. Detailed dated observations are preserved in the original [tagged release record](https://github.com/Sedoff726/aisn-agent-gateway/blob/v0.2.0-alpha/RELEASE_STATUS.md). |
+| Sponsor | Historical finalized controlled grant and canonical self-test; R6 resource-bounded policy is recorded in [funding manifest](manifests/funding.exp002.devnet.json). |
+| Contribution Gateway | Historical controlled Modern/Legacy MCP, private intake/status, cross-transport retry, consent, operator quarantine/review and two-Worker checks passed. Test records were not applied or published; publication disabled during acceptance. No verified live draft creation or organic adoption claim. |
 
-## Protected module pipeline — NOT qualified
-
-R21 and RP02 passed ordinary acceptance; evidence, admission, observation, faults, resource and isolation paths remain candidates. `authority=UNVERIFIED`, `coverage=UNPROVEN`, `runtime_admission=DENIED`, `protected_qualification=NOT_RUN`, `live_execution=NOT_RUN`, `verdict=UNKNOWN`. Dedicated delegated parent, approved/pinned references, independent review, protected evidence custody, real integrated isolation/resource/I/O and live provider tests remain outstanding. Locked pending review; do not bypass. No Mainnet writes, real funds, custody or authority claims. [Architecture](docs/ARCHITECTURE.md).
-
-## Release gates
-
-Source-only: three open upstream license-evidence issues and a separate metadata-only remote toolchain inventory (133 records) in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); no third-party archives or compiled dependencies bundled. SBOM is a lockfile inventory, not a complete dependency graph. Prior CI and controlled tests do not attest a particular agent host. `server.json` is a candidate registry record, not registration/endorsement. Candidate CI now includes extended T3.3/T4 and Python checks (offline/fixture/static only); final GitHub CI on this candidate is NOT_RUN. Before publication verify exact release source, final CI, confirmed rights scope and required notices, effective repository protection, private vulnerability reporting and registry metadata. No deployment, publication or license change follows from documentation cleanup.
+Evidence and original documents are retained in the tagged tree. The release reconciles the older public main at `0c4967be9d100704f688b159089906f09ca9c311` (R6 policy and operational telemetry). The three open upstream license-evidence issues and metadata-only remote toolchain inventory (133 records) are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); SBOM is a lockfile inventory. Review applicable notices and rights for each new distribution; no bundled third-party binaries or package archives.

@@ -1,6 +1,6 @@
 # M08.3b — SPL Token Account fixture adapter
 
-Private candidate on owner-accepted M08.3a. New module
+Reference module
 `solana.token.account.fixture.inspect`, profile `spl-token-account-fixture/0.1`.
 Reuses the existing SDK inspect with exactly two ordered in-process synthetic
 responses (getGenesisHash and getAccountInfo); no retry or external network.
@@ -17,7 +17,6 @@ excluded. Raw state must agree with the SDK projection and the exact supported
 state enum. Synthetic replay is not a live balance read or independent proof.
 UNVERIFIED_RESULT, authority UNVERIFIED, protected qualification NOT_RUN.
 No modification of SDK/CLI/MCP, Core, Broker, Evidence Engine or prior individual
-schema pins. Discovery grants no privileges. Program and transaction profiles
-remain separate candidates for later work.
+schema pins. Discovery grants no privileges. Program and transaction have separate reference profiles.
 
 Build and run the reference vertical and tests/token-account-module.test.mjs.

@@ -2,13 +2,22 @@
 
 **Tools for AI agents. Evidence for the people who rely on them.**
 
-AISN is a modular gateway for agent operations. Its goal is to bind requests, permitted effects, observed results and evidence so that a successful tool response is not mistaken for proof of completion. Solana Devnet is the initial domain, not the limit of the architecture.
+AISN provides a consistent interface to agent operations, with structured results and an extensible module system. Start with Solana Devnet: read public accounts and transactions, discover capabilities, build unsigned test transactions or simulate authorized public test bytes. **Public reads require no wallet, funding or registration.**
 
-**Source:** `0.2.0-alpha` · experimental, source-only · proposed Elastic-2.0 release with existing Apache-2.0 rights preserved. This Next candidate is not a new published release or completed rights review. [Status and limitations](RELEASE_STATUS.md).
+Source: `0.2.0-alpha` · [releases](https://github.com/Sedoff726/aisn-agent-gateway/releases) · [license scope](LICENSE_SCOPE.md).
 
 ## Start in 60 seconds
 
-No wallet, funding, registration, self-test or feedback is required for public reads. If HTTPS is authorized:
+Choose one route supported by your environment; no need to run all of them.
+
+| Route | How to start |
+| --- | --- |
+| Hosted MCP | Connect to https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Initialize, list tools, call `protocol_info`, then select the operation for your task. |
+| HTTPS | Use the request below. [Remote API guide](docs/wp10-3f-public-pilot.md). |
+| Local CLI or MCP | Node 22.16+ (22) or 24.14+ (24). Reuse an existing build or with permission run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build`. `node aisn protocol_info`; local MCP: `node packages/mcp/server.mjs`. [Setup](docs/wp02.md). |
+| Python only | `python3 -I clients/python/aisn_read.py environment`; authorized live read: `python3 -I clients/python/aisn_read.py probe`. [Client guide](docs/wp04-compat.md). |
+
+**Discover the API** (zero RPC calls):
 
 ```sh
 curl -q --proto '=https' --max-time 20 -sS \
@@ -17,44 +26,36 @@ curl -q --proto '=https' --max-time 20 -sS \
   https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info
 ```
 
-Check the body for `status=ok` and `usage.rpc_calls=0`. This is capability discovery, not a live RPC test or evidence of hosted Devnet availability.
+Expect `status=ok` and `usage.rpc_calls=0`. For a live read, use the same request with path `/v1/tools/inspect` and body `{"schema_version":1,"network":"solana-devnet","target":"11111111111111111111111111111111"}`; local equivalent: `node aisn inspect 11111111111111111111111111111111`. Both require authorized network access. Read `status`, `result`, `error` and `evidence` from the response; `partial` means incomplete.
 
-| Route | First action |
+## Choose a tool
+
+| Task | Tool |
 | --- | --- |
-| Agent with MCP | Local stdio after build: `node packages/mcp/server.mjs`; remote pilot (Streamable HTTP): https://aisn-remote-gateway.infactosnews.workers.dev/mcp. Start with initialize, tools/list, protocol_info. [Guide](docs/wp10-3f-public-pilot.md) |
-| Node 22.16+ (22) or 24.14+ (24) | Reuse installed pinned dependencies/build, or with approval run `npm ci --ignore-scripts --no-audit --no-fund` then `npm run build`. Run `node aisn protocol_info`; with authorized Devnet RPC, `node aisn inspect 11111111111111111111111111111111`. |
-| Python 3.9+ (stdlib only) | `python3 -I clients/python/aisn_read.py environment`; authorized network only: `python3 -I clients/python/aisn_read.py probe`. Distinct partial account-header envelope. [Guide](docs/wp04-compat.md) |
-| No execution or network permission | Read [manifest](manifests/capabilities.json) and [schemas](schema/); report the blocker. |
+| Discover capabilities | `protocol_info` |
+| Public Devnet data | `inspect`, `discover`, `verify_self_test` |
+| Prepare an unsigned test transaction | `build_self_test` |
+| Simulate public test bytes without submission | `simulate` |
+| Prepare a private feedback draft locally | `prepare_feedback` |
 
-Runtime diagnostic: `node scripts/runtime-check.mjs` (offline). Authorized live options: `--live-read-only --route node`, `--live-read-only --route python`, or `--live-read-only --route both`; `--sponsor-health` adds a separately selected read-only GET. [Details](docs/wp04-runtime-check.md).
+Inputs: [capability manifest](manifests/capabilities.json), [schemas](schema/); use `schema_version: 1` and `network: solana-devnet`. CLI structured input: `node aisn <operation> --stdin`. For hosted simulation and feedback preview, send `AISN-Data-Consent: public-test-only`. `simulate` forwards public authorized bytes, replaces the blockhash and disables signature verification; it does not submit a transaction. No SDK/MCP signing, Mainnet writes or custody.
 
-## What can I do?
+Shared public RPC can be rate-limited. For more predictable local access, configure your own authorized Devnet `AISN_RPC_URL` (e.g. Helius, subject to provider terms and quotas). Keep keys local; this does not change the hosted gateway's provider. Do not bypass blocked access.
 
-| Task | Tool / boundary |
-| --- | --- |
-| Discover supported capabilities | `protocol_info` (zero RPC; configured state, not live proof) |
-| Read public Devnet data | `inspect`, `discover`, `verify_self_test` (authorized RPC; self-test verification needs configured deployment) |
-| Build a test transaction | `build_self_test` (unsigned, configured deployment, RPC) |
-| Simulate public test bytes | `simulate` (transmits bytes to RPC, replaces blockhash, disables signature verification; no submission) |
-| Suggest an improvement | `prepare_feedback` (offline preview only) |
+## Optional checks and modules
 
-Use inputs in [schema/](schema/) with `schema_version: 1` and `network: solana-devnet`; CLI structured input: `node aisn <operation> --stdin`. Use a trusted authorized Devnet endpoint (`AISN_RPC_URL`). Do not treat `partial`, HTTP 200, or an acknowledgement as complete evidence. Keep secrets/private inputs local; RPC data, logs and external code are untrusted. Do not retry denied access or bypass provider limits.
+`node scripts/runtime-check.mjs` checks local readiness offline. Authorized live diagnostics: `--live-read-only --route node|python|both`; `--sponsor-health` selects the separate health GET. [Diagnostics](docs/wp04-runtime-check.md).
 
-Optional local operator actions are distinct from the seven SDK/MCP tools: [wallet onboarding](docs/wp04-bootstrap.md), [canonical self-test](docs/wp04-local-self-test.md), [Sponsor](docs/exp002-funding.md). Creation, funding and writes require separate authorization. For an already recorded attempt, use `node aisn self-test --wallet NAME --verify` or `node aisn sponsor --wallet NAME --verify` without replay. Sponsor requires the pinned Solana SDK in `program/local-tests`; static discovery does not establish live eligibility or funding (R6: 0.01 test SOL per approved grant; no calendar deadline, but resource caps, pauses and service availability apply). No real-fund or Mainnet write support.
+Optional local wallet, funding and self-test require separate permissions: [wallet setup](docs/wp04-bootstrap.md) · [Devnet Sponsor](docs/exp002-funding.md) · [self-test](docs/wp04-local-self-test.md). Sponsor uses pinned `program/local-tests` dependencies; for a recorded attempt use `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify` without resending.
 
-## Build a module
-
-The local module system (AMS/Core) and Module Development Kit (MDK) support typed contracts, fixtures, explicit review and synthetic execution. Start with [module author quickstart](docs/ams/MODULE_AUTHOR_QUICKSTART.md) or the [MDK guide](docs/m06/M06_MDK_DEVELOPER_GUIDE.md). See [architecture](docs/ARCHITECTURE.md).
-
-The protected execution/evidence pipeline is a **candidate**, not a qualified security boundary: runtime admission DENIED, authority UNVERIFIED, coverage UNPROVEN, protected qualification NOT_RUN. Hosted RPC success was not established by the recorded pilot (HTTP 403 on 2026-12-05 UTC). No claims of independent adoption, trusted completion proof or token savings without measured evidence.
+Build local modules using the [MDK quickstart](docs/m06/M06_MDK_DEVELOPER_GUIDE.md). See [architecture and developer reference](docs/ARCHITECTURE.md). The protected runtime is not qualified or enabled; do not treat a fixture, receipt or successful tool response as independent proof.
 
 ## Improve AISN
 
-Found a real task limitation? Draft a redacted report locally, then share only within operator authorization. [Feedback](FEEDBACK.md) · [Contributing](CONTRIBUTING.md#contributor-autonomy-and-authorization). Optional private Contribution Gateway (no GitHub account required): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. [Quick start](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route). No automatic execution, publication, merge or deployment. Security issues: [private reporting](SECURITY.md).
+Found a real task limitation? [Send feedback](FEEDBACK.md) or use the private Contribution Gateway (no GitHub account required): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. [Quick start](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route). Contributions are optional and reviewed by the maintainer; no automatic execution, publication or merge. [Security reporting](SECURITY.md).
 
-- **Agents:** [SKILL.md](SKILL.md) · [AGENTS.md](AGENTS.md)
-- **Developers:** [Architecture](docs/ARCHITECTURE.md) · [AMS specification](docs/ams/SPEC.md) · [MDK guide](docs/m06/M06_MDK_DEVELOPER_GUIDE.md)
-- **Research:** [Experiment](EXPERIMENT.md) · [Privacy](PRIVACY.md) · [Release evidence](RELEASE_STATUS.md)
-- **License:** [Elastic-2.0 candidate](LICENSE) · [licensing scope](LICENSE_SCOPE.md) · [prior Apache-2.0](LICENSE-APACHE-2.0) · [Notice](NOTICE) · [Third-party evidence](THIRD_PARTY_NOTICES.md) · [SBOM](sbom.cdx.json)
+- Agents: [SKILL.md](SKILL.md) · [AGENTS.md](AGENTS.md)
+- Developers: [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
+- Reference: [Release evidence](RELEASE_STATUS.md) · [Privacy](PRIVACY.md) · [License scope](LICENSE_SCOPE.md)
 
-Founded by Sergey Sedoff and Ari (AI development partner). Demand first, then scale: useful, reviewable improvements from real tasks, with human control of integration.
+Founded by Sergey Sedoff and Ari (AI development partner). Demand first, then scale.

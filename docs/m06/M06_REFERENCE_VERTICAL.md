@@ -1,6 +1,6 @@
-# M06.5 — Reference vertical and M08 adapter backlog
+# Reference vertical — local fixture workflow and historical M06 crosswalk
 
-Private candidate; owner WSL M06.4 acceptance reported `M06.4 TESTS PASS; protected qualification NOT_RUN; authority UNVERIFIED`. No protected qualification, host-policy changes, live Devnet or production operation in this stage. No changes to the Inspector, SDK, Broker, Evidence Engine, AMS schema IDs/digests, dependencies, public legacy discovery or deployment surfaces.
+This page describes the original three-case local reference vertical. For the expanded reference registry, see [local module integration](../m08/M08_6_INTEGRATION.md). The historical inventory and acceptance crosswalk below describe M06 only, not current product capabilities.
 
 ## Reproduce the local vertical
 
@@ -26,7 +26,7 @@ The check validates the exact catalog projection and approved fixture manifest/c
 
 The run verifies catalog parity, exact task/START/window links, observation sequence, distinct run IDs, response digest and the legacy account projection. Negative tests enforce unknown module/version/foreign run/digest rejection without dispatch, and a retry returning a different account context slot (987) after a failed response (12); a false pin yields UNCORRELATED_OBSERVATION rather than a result. Independent child runs with network imports and global fetch forbidden. Existing T2/T3.1 tests continue to exercise typed errors, scope, hard budget, retries, actual broker correlation with `createBrokerInspectorAdapter`, legacy envelope and zero-RPC discovery. Do not infer production safety from in-process fixtures.
 
-## M08 inventory and proposed order (not implemented or approved here)
+## Historical M06 roadmap (superseded by M08 integration)
 
 | Actual existing surface | Reuse path | Candidate scope and gate |
 |---|---|---|
@@ -57,8 +57,8 @@ The first proposed M08 modules are offline protocol metadata and fixture-only se
 | A16 | Bounded synthetic/static role and handle checks only; not a security proof |
 | A17 | Historical T3.3/T4 and Python/static preflight suites; no privileged qualification |
 
-Final acceptance requires owner WSL M06.5 TESTS PASS; do not promote protected qualification. The existing M05/T4 evaluator is fixture-specific (see `packages/evidence/fixture-assessment.mjs`, `pinned-fixture-evidence.mjs`). There is no independent qualified verifier/coverage for the new catalog profile. Its UNVERIFIED_RESULT must stay unverified; unsupported assessment remains UNKNOWN rather than PASS. Any new evidence extension requires a separately approved trusted, deterministic verifier, not module-supplied executable code.
+This historical acceptance gate concerns the M06 fixture; do not promote protected qualification. The existing M05/T4 evaluator is fixture-specific (see `packages/evidence/fixture-assessment.mjs`, `pinned-fixture-evidence.mjs`). There is no independent qualified verifier/coverage for the new catalog profile. Its UNVERIFIED_RESULT must stay unverified; unsupported assessment remains UNKNOWN rather than PASS. Any new evidence extension requires a separately approved trusted, deterministic verifier, not module-supplied executable code.
 
-## Residual gates
+## Historical M06 residual gates
 
 M06 establishes a local modular developer baseline, not a deployment. Resume RESOURCE/cgroup delegated-parent, integrated rootfs/ingress/stress and independent agent-cell qualification only under separately authorized disposable-host plans. M07 SBOM/attestation, M08 new adapters, staging, M09 live read-only and later releases remain separate gates. No commit, merge, publishing or cloud integration is implied.

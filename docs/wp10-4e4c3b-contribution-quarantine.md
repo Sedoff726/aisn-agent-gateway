@@ -1,4 +1,4 @@
-# WP10.4E.4C.3B — Contribution Bridge quarantine
+# Contribution Bridge — maintainer quarantine rules
 
 The raw `aisn-contribution/` Draft PR is a review artifact, not a merge candidate.
 Never execute its code, merge it, mark it ready for review, or use its commit as a
@@ -21,10 +21,7 @@ raw branch to evade quarantine.
   expressions are interpolated into shell scripts. A successful quarantine
   check is not a review or a test of the patch.
 
-GitHub's default public-repository event policy blocks `pull_request_target`
-(enforced from December 2, 2026 for affected repositories). The hosted probe
-confirmed startup failure for both PRs with that event. Keep the provider's
-protection enabled; use `pull_request` with empty permissions instead. This
+Use `pull_request` with empty permissions; keep provider protections enabled. This
 workflow is taken from the PR merge branch, not independently from `main`.
 The Bridge's allowed patch paths exclude `.github` and its App must have no
 workflow-write permission. These are prerequisites. The actual publication
@@ -34,8 +31,7 @@ that behavior separately before enabling real publication.
 
 ## Hosted verification before enabling publication
 
-1. Merge this maintainer change only after normal CI. The Contribution Worker
-   remains unchanged, GitHub publication disabled. Confirm both active main
+1. Before enabling live publication, confirm both active main
    rulesets and keep the Bridge out of every bypass list. The owner control
    ruleset may allow repository admins to update only through PRs; the separate
    main protection ruleset has no bypasses. Keep both existing offline checks.
@@ -54,7 +50,7 @@ that behavior separately before enabling real publication.
 
 Do not enable live publication if any verification is incomplete. The check is
 only defense in depth, not a substitute for branch rules, token isolation or
-owner review. No agent submissions or secrets are involved in this source change.
+owner review. Use synthetic probes without agent submissions or secrets.
 
 References:
 - https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks

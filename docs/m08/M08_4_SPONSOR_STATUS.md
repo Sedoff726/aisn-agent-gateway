@@ -1,6 +1,6 @@
 # M08.4 — Sponsor Status Adapter
 
-Private candidate on owner-accepted M08.3d. Module
+Reference module
 `solana.sponsor.status.fixture.read`, profile `sponsor-status-fixture/0.1`.
 Invokes the existing historical sponsor client status() with a private
 in-process transport. Exactly one POST to the fixed /v1/status route is
