@@ -1,3 +1,55 @@
+AISN Agent Gateway - proposed new release licensing
+
+See LICENSE (Elastic License 2.0 candidate), LICENSE_SCOPE.md and LICENSE-APACHE-2.0. Prior Apache-2.0 rights and third-party terms are preserved. The maintainer confirms rights to the owner-controlled material; this is not an independent legal attestation or publication authorization.
+
+Historical EXP-001 notice (preserved verbatim):
+
 AISN Agent Gateway — EXP-001
 
 The public AISN source distribution is licensed under Apache License, Version 2.0. See LICENSE. Third-party dependency information and original notices are in THIRD_PARTY_NOTICES.md and docs/licenses/. No grant is made for private components outside this distribution.
+
+The historical LICENSE reference above refers to the original Apache-2.0 text now preserved as LICENSE-APACHE-2.0.
+
+Modification inventory (source candidate 0.2.0-alpha, compared with public main 0c4967be9d100704f688b159089906f09ca9c311):
+The maintainer has changed the following retained files. This inventory does not revoke prior grants, replace applicable per-file notices for third-party derivatives, or assert ownership of third-party materials.
+  .github/workflows/ci.yml
+  .gitignore
+  AGENTS.md
+  CONTRIBUTING.md
+  EXPERIMENT.md
+  FEEDBACK.md
+  LICENSE
+  NOTICE
+  PRIVACY.md
+  README.md
+  RELEASE_STATUS.md
+  SKILL.md
+  THIRD_PARTY_NOTICES.md
+  docs/licenses/index.json
+  manifests/capabilities.json
+  manifests/manifest.json
+  package-lock.json
+  package.json
+  packages/contribution/client.mjs
+  packages/contribution/cloud/store.mjs
+  packages/contribution/contract.mjs
+  packages/contribution/handler.mjs
+  packages/contribution/inbox.mjs
+  packages/contribution/patch-policy.mjs
+  packages/github-app/review-workbench.mjs
+  packages/sdk/package.json
+  packages/sdk/src/discovery.generated.ts
+  packages/sdk/src/feedback.ts
+  packages/sdk/src/index.ts
+  sbom.cdx.json
+  schema/feedback.report.json
+  schema/prepare_feedback.input.json
+  schema/response.envelope.json
+  server.json
+  skills/aisn-agent-gateway/SKILL.md
+  tests/contribution.test.mjs
+  tests/discovery.test.mjs
+  tests/feedback.test.mjs
+  tests/github-app-review.test.mjs
+  tests/remote-rest.test.mjs
+  tests/sdk.test.mjs

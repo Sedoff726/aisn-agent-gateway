@@ -1,0 +1,18 @@
+[
+  { "id": "R01", "encoding": "hex", "data": "7b2261223a22c328227d", "expected": "INVALID_UTF8" },
+  { "id": "R02", "encoding": "utf8", "data": "{\"a\":1,\"a\":2}", "expected": "DUPLICATE_DECODED_KEY" },
+  { "id": "R03", "encoding": "utf8", "data": "{\"a\":1,\"\\u0061\":2}", "expected": "DUPLICATE_DECODED_KEY" },
+  { "id": "R04", "encoding": "utf8", "data": "{\"top\":[{\"a\":1,\"a\":2}]}", "expected": "DUPLICATE_DECODED_KEY" },
+  { "id": "R05", "encoding": "utf8", "data": "{/*fixture*/\"a\":1}", "expected": "INVALID_JSON" },
+  { "id": "R06", "encoding": "utf8", "data": "{\"a\":1,}", "expected": "INVALID_JSON" },
+  { "id": "R07", "encoding": "utf8", "data": "{}{}", "expected": "TRAILING_DATA" },
+  { "id": "R08", "encoding": "hex", "data": "efbbbf7b7d", "expected": "BOM_FORBIDDEN" },
+  { "id": "R09", "encoding": "repeat", "prefix": "\"", "unit": "a", "count": 2097153, "suffix": "\"", "expected": "SIZE_LIMIT" },
+  { "id": "R10", "encoding": "nested", "count": 17, "expected": "DEPTH_LIMIT" },
+  { "id": "R11", "encoding": "utf8", "data": "{\"a\":9007199254740993}", "expected": "UNSAFE_NUMBER_LEXEME" },
+  { "id": "R12", "encoding": "utf8", "data": "{\"a\":1e0}", "expected": "UNSAFE_NUMBER_LEXEME" },
+  { "id": "R13", "encoding": "utf8", "data": "{\"a\":-0}", "expected": "UNSAFE_NUMBER_LEXEME" },
+  { "id": "R14", "encoding": "utf8", "data": "{\"a\":\"\\ud800\"}", "expected": "UNPAIRED_SURROGATE" },
+  { "id": "R15", "encoding": "utf8", "data": "{\"\\u005f_proto__\":1}", "expected": "UNSAFE_KEY" },
+  { "id": "R16", "encoding": "utf8", "data": "{\"fixture\":true}", "expected": "VALID_RAW_OBJECT_BEFORE_SCHEMA" }
+]

@@ -7,7 +7,7 @@ export const PUBLIC_DISCOVERY = {
   "quick_start": "README.md",
   "phase_semantics": "historical_implementation_metadata",
   "source": {
-    "version": "0.1.0-alpha",
+    "version": "0.2.0-alpha",
     "version_role": "source",
     "tree_status_role": "source_tree_label",
     "distribution": "source_only",

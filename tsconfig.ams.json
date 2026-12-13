@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "packages/ams/dist",
+    "rootDir": "packages/ams/src"
+  },
+  "include": [
+    "packages/ams/src/**/*.ts"
+  ]
+}

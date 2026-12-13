@@ -16,7 +16,7 @@
       "const": "solana-devnet"
     },
     "sdk_version": {
-      "const": "0.1.0-alpha"
+      "enum": ["0.1.0-alpha", "0.2.0-alpha"]
     },
     "type": {
       "enum": [

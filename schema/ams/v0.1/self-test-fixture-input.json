@@ -1,0 +1,44 @@
+{
+  "$id": "urn:aisn:ams:0.1:self-test-fixture-input",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 88,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "expected_signer": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "expected_challenge": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 32,
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "fixture_digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "network",
+    "signature",
+    "expected_signer",
+    "expected_challenge",
+    "fixture_digest"
+  ],
+  "additionalProperties": false
+}

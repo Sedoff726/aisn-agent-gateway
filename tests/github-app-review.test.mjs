@@ -6,7 +6,8 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeSubmission} from '../packages/contribution/contract.mjs';
-import {inspectPatch,approveReview,verifyCapture,main,readPrivateJson} from '../packages/github-app/review-workbench.mjs';
+import {inspectPatch,approveReview,verifyCapture,main,readPrivateJson,inspectPrivatePatch,approvePrivateReview} from '../packages/github-app/review-workbench.mjs';
+import {validateOwnerReport} from '../packages/github-app/write-session.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const id='11111111-1111-4111-8111-111111111111',time='2026-12-05T02:00:00.000Z';
 const envelope=result=>({schema_version:1,status:'ok',result});
@@ -80,4 +81,56 @@ test('E3C private bounded captures, exclusive report, no following symlink or ac
   chmodSync(exp,0o644);assert.throws(()=>main(['inspect',...args]),/PRIVATE_CAPTURE_REQUIRED/);
   const link=join(repo,'link.json');symlinkSync(cons,link);assert.throws(()=>readPrivateJson(link),/PRIVATE_CAPTURE_INVALID/);
   assert.throws(()=>readPrivateJson(cons,10),/PRIVATE_CAPTURE_REQUIRED/);
+});
+
+const asPrivate=i=>({repo:i.repo,receiptId:i.receiptId,exportEnvelope:i.exportEnvelope,
+  expectedRecordSha256:hash(JSON.stringify(i.exportEnvelope.result.records[0]))});
+test('R08 private exact receipt/base check without any public consent, never a public attestation',t=>{
+  const {capture,repo,git}=fixture(t),i=asPrivate(capture()),before=readFileSync(join(repo,'.git/index'));
+  Object.defineProperty(i,'consentEnvelope',{get(){throw Error('must not access public consent');}});
+  const report=inspectPrivatePatch(i);
+  assert.equal(report.format,'AISN-BRIDGE-PRIVATE-REVIEW-v1');
+  assert.equal(report.scope,'private_owner_exact_patch_applicability');
+  assert.equal(report.accepted_record_sha256,i.expectedRecordSha256);
+  assert.equal(report.local_apply_check,true);assert.equal(report.publication_authorized,false);
+  assert.equal(Object.hasOwn(report,'consent_revision'),false);
+  assert.doesNotMatch(JSON.stringify(report),/Private title|Private summary|Private provenance|\+new/);
+  const a=approvePrivateReview(i,report.review_sha256);
+  assert.equal(a.private_owner_attestation,'exact_private_patch_reviewed');
+  assert.equal(a.publication_consent,'NOT_EVALUATED');
+  assert.throws(()=>validateOwnerReport(a,a.review_sha256),/OWNER_REVIEW_INVALID/);
+  assert.throws(()=>approvePrivateReview(i,'f'.repeat(64)),/REVIEW_HASH_MISMATCH/);
+  assert.deepEqual(readFileSync(join(repo,'.git/index')),before);
+  assert.equal(git('status','--porcelain'),'');assert.equal(readFileSync(join(repo,'docs/example.md'),'utf8'),'old\n');
+});
+test('R08 private receipt pin binds submission, accepted status, timestamp and patch/base',t=>{
+  const {capture}=fixture(t);
+  for(const mutate of [
+    i=>i.expectedRecordSha256=undefined,
+    i=>i.expectedRecordSha256='f'.repeat(64),
+    i=>i.receiptId='22222222-2222-4222-8222-222222222222',
+    i=>i.exportEnvelope.result.records[0].updated_at='2026-12-05T03:00:00.000Z',
+    i=>i.exportEnvelope.result.records[0].review_status='reviewing',
+    i=>i.exportEnvelope.result.records[0].classification='controlled',
+    i=>i.exportEnvelope.result.records[0].sha256='f'.repeat(64),
+    i=>i.exportEnvelope.result.records.push(i.exportEnvelope.result.records[0]),
+    i=>{const r=i.exportEnvelope.result.records[0];r.submission.patch.diff=diff.replace('+new','+changed');r.sha256=hash(JSON.stringify(r.submission));},
+    i=>{const r=i.exportEnvelope.result.records[0];r.submission.patch.base_commit='a'.repeat(40);r.sha256=hash(JSON.stringify(r.submission));}
+  ]){const i=asPrivate(capture());mutate(i);assert.throws(()=>inspectPrivatePatch(i));}
+  assert.throws(()=>inspectPrivatePatch(asPrivate(capture(diff,'a'.repeat(40)))),/LOCAL_HEAD_BASE_MISMATCH/);
+  assert.throws(()=>inspectPrivatePatch(asPrivate(capture(diff.replace('-old','-wrong')))),/LOCAL_GIT_CHECK_FAILED/);
+});
+test('R08 private CLI requires an explicit accepted record pin and exclusive local output',t=>{
+  const {capture,repo}=fixture(t),i=asPrivate(capture()),exp=join(repo,'export.json'),out=join(repo,'private-review.json'),preview=join(repo,'private.diff');
+  writeFileSync(exp,JSON.stringify(i.exportEnvelope),{mode:0o600});
+  const args=[repo,exp,id,i.expectedRecordSha256];
+  assert.throws(()=>main(['inspect-private',...args.slice(0,-1)]),/USAGE/);
+  const r=main(['inspect-private',...args]);assert.equal(r.local_apply_check,true);
+  assert.deepEqual(main(['export-private-diff',...args,preview]),r);
+  assert.equal(readFileSync(preview,'utf8'),diff);
+  assert.throws(()=>main(['export-private-diff',...args,preview]),/PRIVATE_DIFF_WRITE_FAILED/);
+  assert.equal(main(['approve-private-review',...args,r.review_sha256,out]).publication_authorized,false);
+  assert.equal(readPrivateJson(out).private_owner_attestation,'exact_private_patch_reviewed');
+  assert.throws(()=>main(['approve-private-review',...args,r.review_sha256,out]),/PRIVATE_REPORT_WRITE_FAILED/);
+  chmodSync(exp,0o644);assert.throws(()=>main(['inspect-private',...args]),/PRIVATE_CAPTURE_REQUIRED/);
 });

@@ -9673,14 +9673,12 @@
       "bom-ref": "aisn-public-source",
       "licenses": [
         {
-          "license": {
-            "id": "Apache-2.0"
-          }
+          "expression": "Elastic-2.0 AND Apache-2.0"
         }
       ],
       "name": "AISN Agent Gateway",
       "type": "application",
-      "version": "0.1.0-alpha"
+      "version": "0.2.0-alpha"
     },
     "properties": [
       {
@@ -9690,6 +9688,14 @@
       {
         "name": "aisn:graph",
         "value": "dependency relationships not asserted; inventory only"
+      },
+      {
+        "name": "aisn:release-license-scope",
+        "value": "Candidate combined distribution; prior grants preserved; see LICENSE_SCOPE.md; rights review not complete"
+      },
+      {
+        "name": "aisn:remote-toolchain-scope",
+        "value": "133 separate metadata-only locked records in docs/licenses/remote-toolchain-inventory.json; not included in 260 external components"
       }
     ]
   },

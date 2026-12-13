@@ -1,0 +1,315 @@
+{
+  "$id": "urn:aisn:ams:0.1:coverage",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "COVERAGE"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "task_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "run_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "module_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "input_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "profile_id": {
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\/[0-9]+\\.[0-9]+(?![\\s\\S])"
+        },
+        "contract_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "start_digest": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "scope",
+        "task_id",
+        "run_id",
+        "nonce",
+        "module_digest",
+        "input_digest",
+        "profile_id",
+        "contract_digest",
+        "start_digest"
+      ],
+      "additionalProperties": false
+    },
+    "boundaries": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "source_id": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "enforcement": {
+      "type": "string",
+      "enum": [
+        "ENFORCED",
+        "OBSERVED_ONLY",
+        "UNOBSERVED"
+      ]
+    },
+    "stream_id": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "epoch": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "window": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "checkpoint_ref": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "health": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "UNKNOWN"
+      ]
+    },
+    "checkpoint_state": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "obligations": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema7"
+      }
+    },
+    "losses": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema8"
+      }
+    },
+    "unknown_spans": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "binding",
+    "boundaries",
+    "source_id",
+    "enforcement",
+    "stream_id",
+    "epoch",
+    "window",
+    "health",
+    "checkpoint_state",
+    "obligations",
+    "losses",
+    "unknown_spans"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "const": "ams/0.1"
+    },
+    "__schema1": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "started_at": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "started_at",
+        "ended_at"
+      ],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "string",
+      "minLength": 24,
+      "maxLength": 24,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "RECORD"
+        },
+        "source_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "opaque_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "content_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "application/json",
+            "application/octet-stream"
+          ]
+        },
+        "format_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "format_version": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace",
+        "kind",
+        "source_id",
+        "opaque_id",
+        "content_digest",
+        "media_type",
+        "format_id",
+        "format_version"
+      ],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "effect_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "completeness": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "INCOMPLETE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "effect_id",
+        "completeness"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "EVENT_RANGE"
+        },
+        "source_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "epoch": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "first_sequence": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "last_sequence": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "$ref": "#/$defs/__schema3"
+        },
+        "resolver_ref": {
+          "$ref": "#/$defs/__schema6"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace",
+        "kind",
+        "source_id",
+        "stream_id",
+        "epoch",
+        "first_sequence",
+        "last_sequence",
+        "count",
+        "resolver_ref"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

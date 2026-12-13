@@ -6,6 +6,8 @@ import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {normalizeSubmission,MAX_BODY} from '../contribution/contract.mjs';
+import {parseMdkPatch} from '../contribution/mdk-patch.mjs';
+import {verifyModuleSubmission} from '../mdk/module-submission.mjs';
 import {CONSENT_SCOPE,CONSENT_REPOSITORY} from '../contribution/publication-consent.mjs';
 import {REPOSITORY} from './auth.mjs';
 
@@ -22,9 +24,9 @@ const unwrap=v=>{
   return v.result;
 };
 
-export function verifyCapture(exportEnvelope,consentEnvelope,receiptId){
+function verifyAcceptedCapture(exportEnvelope,receiptId){
   need(uuid(receiptId),'INVALID_RECEIPT');
-  const page=unwrap(exportEnvelope),c=unwrap(consentEnvelope);
+  const page=unwrap(exportEnvelope);
   need(exact(page,['records','next_cursor'])&&Array.isArray(page.records)&&page.records.length<=10&&
     (page.next_cursor===null||uuid(page.next_cursor)),'INVALID_EXPORT_PAGE');
   const rows=page.records.filter(r=>r?.receipt_id===receiptId);
@@ -35,7 +37,27 @@ export function verifyCapture(exportEnvelope,consentEnvelope,receiptId){
   let s;
   try{s=normalizeSubmission(r.submission);}catch{throw new ReviewError('INVALID_SUBMISSION');}
   need(s.kind==='code_patch'&&digest(JSON.stringify(s))===r.sha256,'SUBMISSION_MISMATCH');
-  const patchSha=digest(s.patch.diff);
+  if(parseMdkPatch(s.patch.diff)){
+    try{verifyModuleSubmission(s);}catch{throw new ReviewError('MODULE_PACKAGE_BINDING_MISMATCH');}
+  }
+  return {r,s,patchSha:digest(s.patch.diff)};
+}
+
+// Private owner review has a distinct domain and independently supplied
+// exact accepted receipt pin. No public consent capture is required or read.
+export const PRIVATE_REVIEW_SCOPE='private_owner_exact_patch_applicability';
+export function verifyPrivateCapture(exportEnvelope,receiptId,expectedRecordSha256){
+  need(sha(expectedRecordSha256),'EXACT_PRIVATE_RECEIPT_PIN_REQUIRED');
+  const {r,s,patchSha}=verifyAcceptedCapture(exportEnvelope,receiptId);
+  need(digest(JSON.stringify(r))===expectedRecordSha256,'PRIVATE_RECEIPT_PIN_MISMATCH');
+  return {format:'AISN-BRIDGE-PRIVATE-REVIEW-v1',receipt_id:receiptId,repository:REPOSITORY.full_name,
+    repository_id:REPOSITORY.id,base_commit:s.patch.base_commit,submission_sha256:r.sha256,patch_sha256:patchSha,
+    accepted_record_sha256:expectedRecordSha256,receipt_updated_at:r.updated_at,scope:PRIVATE_REVIEW_SCOPE,
+    license:s.patch.license,diff:s.patch.diff};
+}
+
+export function verifyCapture(exportEnvelope,consentEnvelope,receiptId){
+  const c=unwrap(consentEnvelope),{r,s,patchSha}=verifyAcceptedCapture(exportEnvelope,receiptId);
   need(exact(c,['schema_version','receipt_id','scope','repository','submission_sha256','patch_sha256','revision','consent','updated_at','published','applied','eligible_for_next_review_gate'])&&
     c.schema_version===1&&c.receipt_id===receiptId&&c.scope===CONSENT_SCOPE&&c.repository===CONSENT_REPOSITORY&&
     c.submission_sha256===r.sha256&&c.patch_sha256===patchSha&&Number.isSafeInteger(c.revision)&&c.revision>0&&
@@ -54,8 +76,7 @@ function git(repo,index,args,input){
   need(!r.error&&r.status===0,'LOCAL_GIT_CHECK_FAILED');
   return r.stdout;
 }
-export function inspectPatch({exportEnvelope,consentEnvelope,receiptId,repo}){
-  const v=verifyCapture(exportEnvelope,consentEnvelope,receiptId);
+function inspectVerifiedPatch(v,repo){
   need(typeof repo==='string'&&repo.length>0&&commit(v.base_commit),'INVALID_LOCAL_REPOSITORY');
   repo=resolve(repo);
   const temp=mkdtempSync(join(tmpdir(),'aisn-review-'));
@@ -86,6 +107,20 @@ export function inspectPatch({exportEnvelope,consentEnvelope,receiptId,repo}){
     return {...report,review_sha256:digest(JSON.stringify(report))};
   }finally{rmSync(temp,{recursive:true,force:true});}
 }
+export function inspectPatch({exportEnvelope,consentEnvelope,receiptId,repo}){
+  return inspectVerifiedPatch(verifyCapture(exportEnvelope,consentEnvelope,receiptId),repo);
+}
+export function inspectPrivatePatch({exportEnvelope,receiptId,expectedRecordSha256,repo}){
+  return inspectVerifiedPatch(verifyPrivateCapture(exportEnvelope,receiptId,expectedRecordSha256),repo);
+}
+export function approvePrivateReview(input,expectedHash){
+  need(sha(expectedHash),'EXACT_REVIEW_HASH_REQUIRED');
+  const report=inspectPrivatePatch(input);
+  need(report.review_sha256===expectedHash,'REVIEW_HASH_MISMATCH');
+  // Deliberately incompatible with the public owner attestation schema.
+  return {...report,private_owner_attestation:'exact_private_patch_reviewed',
+    publication_consent:'NOT_EVALUATED',publication_authorized:false};
+}
 export function approveReview(input,expectedHash){
   need(sha(expectedHash),'EXACT_REVIEW_HASH_REQUIRED');
   const report=inspectPatch(input);
@@ -109,7 +144,26 @@ export function readPrivateJson(path,max=12*MAX_BODY){
   }catch(e){if(e instanceof ReviewError)throw e;throw new ReviewError('PRIVATE_CAPTURE_INVALID');}
   finally{if(fd!==undefined)closeSync(fd);}
 }
+function privateMain(args){
+  const preview=args[0]==='export-private-diff',approve=args[0]==='approve-private-review';
+  need((args[0]==='inspect-private'||preview||approve)&&args.length===(approve?7:preview?6:5),'USAGE');
+  const [,repo,exportPath,receiptId,expectedRecordSha256,arg,output]=args;
+  const input={repo,receiptId,expectedRecordSha256,exportEnvelope:readPrivateJson(exportPath)};
+  if(preview){
+    const report=inspectPrivatePatch(input);
+    const {diff}=verifyPrivateCapture(input.exportEnvelope,receiptId,expectedRecordSha256);
+    try{writeFileSync(arg,diff,{flag:'wx',mode:0o600});}
+    catch{throw new ReviewError('PRIVATE_DIFF_WRITE_FAILED');}
+    return report;
+  }
+  if(!approve)return inspectPrivatePatch(input);
+  const report=approvePrivateReview(input,arg);
+  try{writeFileSync(output,JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});}
+  catch{throw new ReviewError('PRIVATE_REPORT_WRITE_FAILED');}
+  return {status:'private_owner_review_recorded',review_sha256:report.review_sha256,publication_authorized:false};
+}
 export function main(args){
+  if(['inspect-private','export-private-diff','approve-private-review'].includes(args[0]))return privateMain(args);
   const approve=args[0]==='approve-exact-review',preview=args[0]==='export-exact-diff';
   need((args[0]==='inspect'||approve||preview)&&args.length===(approve?7:preview?6:5),'USAGE');
   const [,repo,exportPath,consentPath,receiptId,expectedHash,output]=args;

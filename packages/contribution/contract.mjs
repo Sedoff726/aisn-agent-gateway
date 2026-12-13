@@ -1,5 +1,6 @@
 // WP10.4A.1: private-review submission contract. No source execution or outbound I/O.
 import {validatePatch} from "./patch-policy.mjs";
+import {parseMdkPatch,mdkBundlePin,mdkPatchMetadata} from "./mdk-patch.mjs";
 export const MAX_BODY = 32768;
 export const MAX_PATCH = 24576;
 const enc = new TextEncoder();
@@ -41,6 +42,12 @@ export function normalizeSubmission(v) {
     patch = {base_commit:v.patch.base_commit,diff,license:'Apache-2.0',rights_confirmed:true,
       provenance:plain(v.patch.provenance,1024,true)};
     for(const k of optional)if(v.patch[k]!==undefined&&v.patch[k]!==null)patch[k]=plain(v.patch[k],1024,true);
+    const group=parseMdkPatch(diff),pin=mdkBundlePin(patch.provenance);
+    if(group||patch.provenance.startsWith('AISN-MDK-MODULE-PACKAGE-v1')){
+      if(!group||!pin||optional.some(k=>Object.hasOwn(patch,k)))fail();
+      const meta=mdkPatchMetadata(group.slug,pin);
+      if(title!==meta.title||summary!==meta.summary||patch.provenance!==meta.provenance)fail();
+    }
   } else if (v.patch !== null) fail();
   const result = {schema_version:1,kind:v.kind,title,summary,
     consent:{private_review:true,public_posting:false,authorized_by_operator:true},patch};

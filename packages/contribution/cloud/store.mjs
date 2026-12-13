@@ -1,6 +1,7 @@
 // SQLite Durable Object adapter. No network, filesystem, or source execution.
 import {SUMMARY_QUERY,summarizeRetained} from '../summary.mjs';
 import {normalizeSubmission,size} from '../contract.mjs';
+import {verifyMdkPatchBinding} from '../mdk-patch.mjs';
 import {digest,tokenOK,uuidOK,fail} from './policy.mjs';
 import {consentView,nextConsent} from '../publication-consent.mjs';
 import {nextAction} from '../status-hints.mjs';
@@ -55,7 +56,9 @@ export class CloudInbox{
   }
   async submit(input,token){
     if(!tokenOK(token))fail('SUBMISSION_KEY_REQUIRED');
-    const payload=JSON.stringify(normalizeSubmission(input)),[d,t]=await Promise.all([digest(payload),digest(token)]);
+    const submission=normalizeSubmission(input);
+    if(!await verifyMdkPatchBinding(submission,digest))fail('INVALID_INPUT');
+    const payload=JSON.stringify(submission),[d,t]=await Promise.all([digest(payload),digest(token)]);
     const bytes=size(payload),timestamp=new Date().toISOString(),day=timestamp.slice(0,10),p=this.policy;
     return this.storage.transactionSync(()=>{
       let row=this.one('SELECT id,digest FROM inbox WHERE token_digest=?',t);

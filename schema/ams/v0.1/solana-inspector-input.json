@@ -1,0 +1,28 @@
+{
+  "$id": "urn:aisn:ams:0.1:solana-inspector-input",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "address": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "commitment": {
+      "type": "string",
+      "const": "confirmed"
+    }
+  },
+  "required": [
+    "address",
+    "network",
+    "commitment"
+  ],
+  "additionalProperties": false
+}

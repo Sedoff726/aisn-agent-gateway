@@ -1,0 +1,72 @@
+{
+  "$id": "urn:aisn:ams:0.1:protocol-metadata-result",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 48,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?(?![\\s\\S])"
+    },
+    "capabilities": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "phase": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "self_test_available": {
+      "type": "boolean",
+      "const": false
+    },
+    "mainnet_execution": {
+      "type": "boolean",
+      "const": false
+    },
+    "signing": {
+      "type": "boolean",
+      "const": false
+    },
+    "submission": {
+      "type": "boolean",
+      "const": false
+    },
+    "telemetry": {
+      "type": "string",
+      "const": "off"
+    },
+    "rpc_calls": {
+      "type": "number",
+      "const": 0
+    }
+  },
+  "required": [
+    "network",
+    "version",
+    "capabilities",
+    "phase",
+    "self_test_available",
+    "mainnet_execution",
+    "signing",
+    "submission",
+    "telemetry",
+    "rpc_calls"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    }
+  }
+}

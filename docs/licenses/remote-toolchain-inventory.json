@@ -1,0 +1,1338 @@
+{
+  "format": "AISN-REMOTE-TOOLCHAIN-LICENSE-INVENTORY-v1",
+  "lockfile": "packages/remote/package-lock.json",
+  "records": [
+    {
+      "declared_license": "MIT OR Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/kv-asset-handler",
+      "optional": false,
+      "path": "node_modules/@cloudflare/kv-asset-handler",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.5.1"
+    },
+    {
+      "declared_license": "MIT OR Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/unenv-preset",
+      "optional": false,
+      "path": "node_modules/@cloudflare/unenv-preset",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.16.2"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workerd-darwin-64",
+      "optional": true,
+      "path": "node_modules/@cloudflare/workerd-darwin-64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workerd-darwin-arm64",
+      "optional": true,
+      "path": "node_modules/@cloudflare/workerd-darwin-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workerd-linux-64",
+      "optional": true,
+      "path": "node_modules/@cloudflare/workerd-linux-64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workerd-linux-arm64",
+      "optional": true,
+      "path": "node_modules/@cloudflare/workerd-linux-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workerd-windows-64",
+      "optional": true,
+      "path": "node_modules/@cloudflare/workerd-windows-64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "MIT OR Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cloudflare/workers-utils",
+      "optional": false,
+      "path": "node_modules/@cloudflare/workers-utils",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.61.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@cspotcode/source-map-support",
+      "optional": false,
+      "path": "node_modules/@cspotcode/source-map-support",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.8.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@emnapi/runtime",
+      "optional": true,
+      "path": "node_modules/@emnapi/runtime",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.11.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/aix-ppc64",
+      "optional": true,
+      "path": "node_modules/@esbuild/aix-ppc64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/android-arm",
+      "optional": true,
+      "path": "node_modules/@esbuild/android-arm",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/android-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/android-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/android-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/android-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/darwin-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/darwin-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/darwin-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/darwin-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/freebsd-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/freebsd-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/freebsd-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/freebsd-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-arm",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-arm",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-ia32",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-ia32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-loong64",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-loong64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-mips64el",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-mips64el",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-ppc64",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-ppc64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-riscv64",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-riscv64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-s390x",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-s390x",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/linux-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/linux-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/netbsd-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/netbsd-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/netbsd-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/netbsd-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/openbsd-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/openbsd-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/openbsd-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/openbsd-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/openharmony-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/openharmony-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/sunos-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/sunos-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/win32-arm64",
+      "optional": true,
+      "path": "node_modules/@esbuild/win32-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/win32-ia32",
+      "optional": true,
+      "path": "node_modules/@esbuild/win32-ia32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@esbuild/win32-x64",
+      "optional": true,
+      "path": "node_modules/@esbuild/win32-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/colour",
+      "optional": false,
+      "path": "node_modules/@img/colour",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.0"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-darwin-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-darwin-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-darwin-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-darwin-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-freebsd-wasm32",
+      "optional": true,
+      "path": "node_modules/@img/sharp-freebsd-wasm32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-darwin-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-darwin-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-darwin-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-darwin-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-arm",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-arm",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-ppc64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-ppc64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-riscv64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-riscv64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-s390x",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-s390x",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linux-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linux-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linuxmusl-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-libvips-linuxmusl-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.4"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-arm",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-arm",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-ppc64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-ppc64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-riscv64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-riscv64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-s390x",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-s390x",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linux-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linux-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linuxmusl-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linuxmusl-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-linuxmusl-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-linuxmusl-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-wasm32",
+      "optional": true,
+      "path": "node_modules/@img/sharp-wasm32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-webcontainers-wasm32",
+      "optional": true,
+      "path": "node_modules/@img/sharp-webcontainers-wasm32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-win32-arm64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-win32-arm64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-win32-ia32",
+      "optional": true,
+      "path": "node_modules/@img/sharp-win32-ia32",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@img/sharp-win32-x64",
+      "optional": true,
+      "path": "node_modules/@img/sharp-win32-x64",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@jridgewell/resolve-uri",
+      "optional": false,
+      "path": "node_modules/@jridgewell/resolve-uri",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "3.1.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@jridgewell/sourcemap-codec",
+      "optional": false,
+      "path": "node_modules/@jridgewell/sourcemap-codec",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.6.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@jridgewell/trace-mapping",
+      "optional": false,
+      "path": "node_modules/@jridgewell/trace-mapping",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.3.9"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@poppinss/colors",
+      "optional": false,
+      "path": "node_modules/@poppinss/colors",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.1.6"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@poppinss/dumper",
+      "optional": false,
+      "path": "node_modules/@poppinss/dumper",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.6.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@poppinss/exception",
+      "optional": false,
+      "path": "node_modules/@poppinss/exception",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.2.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@sindresorhus/is",
+      "optional": false,
+      "path": "node_modules/@sindresorhus/is",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "7.2.0"
+    },
+    {
+      "declared_license": "CC0-1.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@speed-highlight/core",
+      "optional": false,
+      "path": "node_modules/@speed-highlight/core",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.2.24"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@types/node",
+      "optional": false,
+      "path": "node_modules/@types/node",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "18.19.130"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@types/node-fetch",
+      "optional": false,
+      "path": "node_modules/@types/node-fetch",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.6.13"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@types/yargs",
+      "optional": false,
+      "path": "node_modules/@types/yargs",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "17.0.24"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "@types/yargs-parser",
+      "optional": false,
+      "path": "node_modules/@types/yargs-parser",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "21.0.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "abort-controller",
+      "optional": false,
+      "path": "node_modules/abort-controller",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "3.0.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "agentkeepalive",
+      "optional": false,
+      "path": "node_modules/agentkeepalive",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.6.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "asynckit",
+      "optional": false,
+      "path": "node_modules/asynckit",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.4.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "call-bind-apply-helpers",
+      "optional": false,
+      "path": "node_modules/call-bind-apply-helpers",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "chalk",
+      "optional": false,
+      "path": "node_modules/chalk",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.3.0"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "cloudflare",
+      "optional": false,
+      "path": "node_modules/cloudflare",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.2.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "combined-stream",
+      "optional": false,
+      "path": "node_modules/combined-stream",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.8"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "cookie",
+      "optional": false,
+      "path": "node_modules/cookie",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "delayed-stream",
+      "optional": false,
+      "path": "node_modules/delayed-stream",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.0"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "detect-libc",
+      "optional": false,
+      "path": "node_modules/detect-libc",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.1.2"
+    },
+    {
+      "declared_license": "BSD-3-Clause",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "devtools-protocol",
+      "optional": false,
+      "path": "node_modules/devtools-protocol",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.0.1182435"
+    },
+    {
+      "declared_license": "BSD-2-Clause",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "dotenv",
+      "optional": false,
+      "path": "node_modules/dotenv",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "16.3.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "dunder-proto",
+      "optional": false,
+      "path": "node_modules/dunder-proto",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "error-stack-parser-es",
+      "optional": false,
+      "path": "node_modules/error-stack-parser-es",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "es-define-property",
+      "optional": false,
+      "path": "node_modules/es-define-property",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "es-errors",
+      "optional": false,
+      "path": "node_modules/es-errors",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "es-object-atoms",
+      "optional": false,
+      "path": "node_modules/es-object-atoms",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "es-set-tostringtag",
+      "optional": false,
+      "path": "node_modules/es-set-tostringtag",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.1.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "esbuild",
+      "optional": false,
+      "path": "node_modules/esbuild",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.28.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "event-target-shim",
+      "optional": false,
+      "path": "node_modules/event-target-shim",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "form-data",
+      "optional": false,
+      "path": "node_modules/form-data",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.0.6"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "form-data-encoder",
+      "optional": false,
+      "path": "node_modules/form-data-encoder",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.7.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "formdata-node",
+      "optional": false,
+      "path": "node_modules/formdata-node",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.4.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "fsevents",
+      "optional": true,
+      "path": "node_modules/fsevents",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.3.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "function-bind",
+      "optional": false,
+      "path": "node_modules/function-bind",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "get-intrinsic",
+      "optional": false,
+      "path": "node_modules/get-intrinsic",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.3.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "get-proto",
+      "optional": false,
+      "path": "node_modules/get-proto",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "gopd",
+      "optional": false,
+      "path": "node_modules/gopd",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.2.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "has-symbols",
+      "optional": false,
+      "path": "node_modules/has-symbols",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "has-tostringtag",
+      "optional": false,
+      "path": "node_modules/has-tostringtag",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "hasown",
+      "optional": false,
+      "path": "node_modules/hasown",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.0.4"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "humanize-ms",
+      "optional": false,
+      "path": "node_modules/humanize-ms",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.2.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "kleur",
+      "optional": false,
+      "path": "node_modules/kleur",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.1.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "math-intrinsics",
+      "optional": false,
+      "path": "node_modules/math-intrinsics",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.1.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "mime-db",
+      "optional": false,
+      "path": "node_modules/mime-db",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.52.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "mime-types",
+      "optional": false,
+      "path": "node_modules/mime-types",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.1.35"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "miniflare",
+      "optional": false,
+      "path": "node_modules/miniflare",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.20261201.0-beta"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "ms",
+      "optional": false,
+      "path": "node_modules/ms",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.1.3"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "node-domexception",
+      "optional": false,
+      "path": "node_modules/node-domexception",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.0.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "node-fetch",
+      "optional": false,
+      "path": "node_modules/node-fetch",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.7.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "path-to-regexp",
+      "optional": false,
+      "path": "node_modules/path-to-regexp",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "6.3.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "pathe",
+      "optional": false,
+      "path": "node_modules/pathe",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.0.3"
+    },
+    {
+      "declared_license": "ISC",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "semver",
+      "optional": false,
+      "path": "node_modules/semver",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "7.8.6"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "sharp",
+      "optional": false,
+      "path": "node_modules/sharp",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.35.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "supports-color",
+      "optional": false,
+      "path": "node_modules/supports-color",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "10.2.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "tr46",
+      "optional": false,
+      "path": "node_modules/tr46",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.0.3"
+    },
+    {
+      "declared_license": "0BSD",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "tslib",
+      "optional": true,
+      "path": "node_modules/tslib",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.9.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "undici",
+      "optional": false,
+      "path": "node_modules/undici",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "7.30.2"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "undici-types",
+      "optional": false,
+      "path": "node_modules/undici-types",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.26.5"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "unenv",
+      "optional": false,
+      "path": "node_modules/unenv",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "2.0.0-rc.24"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "web-streams-polyfill",
+      "optional": false,
+      "path": "node_modules/web-streams-polyfill",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.0.0-beta.3"
+    },
+    {
+      "declared_license": "BSD-2-Clause",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "webidl-conversions",
+      "optional": false,
+      "path": "node_modules/webidl-conversions",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "3.0.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "whatwg-url",
+      "optional": false,
+      "path": "node_modules/whatwg-url",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "5.0.0"
+    },
+    {
+      "declared_license": "Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "workerd",
+      "optional": false,
+      "path": "node_modules/workerd",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "1.20261201.1"
+    },
+    {
+      "declared_license": "MIT OR Apache-2.0",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "wrangler",
+      "optional": false,
+      "path": "node_modules/wrangler",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.171.0"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": "archive_documents_present",
+      "name": "ws",
+      "optional": false,
+      "path": "node_modules/ws",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "8.23.1"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "youch",
+      "optional": false,
+      "path": "node_modules/youch",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "4.1.0-beta.10"
+    },
+    {
+      "declared_license": "MIT",
+      "dev": true,
+      "indexed_name_version_match": null,
+      "name": "youch-core",
+      "optional": false,
+      "path": "node_modules/youch-core",
+      "review_status": "LOCK_METADATA_ONLY",
+      "version": "0.3.3"
+    }
+  ],
+  "scope": "metadata only; not verified license documents or actual distribution",
+  "sha256": "5b72398c06778d251b7fb88bae2529419fca6fbd1a4ae25abe333d8b292a5383"
+}

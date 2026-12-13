@@ -1,8 +1,12 @@
 # Third-party dependency notices — AISN EXP-001
 
-This is a source-only distribution. Third-party packages, node_modules, compiled dependencies and SBF binaries are not included. Dependencies are resolved from their original registries using the locked versions. Their respective terms apply. AISN's Apache-2.0 grant does not relicense third-party materials.
+This is a source-only distribution. Third-party packages, node_modules, compiled dependencies and SBF binaries are not included. Dependencies are resolved from their original registries using the locked versions. Their respective terms apply. The proposed ELv2 distribution and preserved Apache-2.0 grants do not relicense third-party materials. See [licensing scope](LICENSE_SCOPE.md).
 
 `docs/licenses/index.json` records all 260 external lockfile records (90 npm, 170 Cargo), available original license/notice evidence and unresolved gaps; identical documents are stored once by SHA-256 in `docs/licenses/`. Documents are preserved verbatim, including alternative terms and copyright notices. The index distinguishes package archive evidence and version-specific upstream evidence. The inventory includes build, test, optional and platform-specific components and is not a statement that every component is linked or shipped.
+
+## Separate remote deployment toolchain inventory
+
+`packages/remote/package-lock.json` pins 133 external npm package records (Wrangler toolchain). [Remote inventory](docs/licenses/remote-toolchain-inventory.json) records declared lockfile metadata, not verified archive license text or linked/bundled components. Only one name/version matches the older 260-record evidence index; 132 have no exact indexed match. Even that match is not a verification of remote archive bytes. LGPL and mixed expressions are among the declarations; resolve actual applicable obligations before bundling or distributing any toolchain or Worker artifact. No such artifact is included in this source-only candidate. The original 260-record index and SBOM external component records remain unchanged and do not claim coverage of the remote toolchain.
 
 ## Open upstream discrepancies
 

@@ -1,0 +1,289 @@
+{
+  "format": "AISN-R07-QUALIFICATION-MATRIX-v1",
+  "source": "Original GPT Work completeness audit matrix and B5b-F01; candidate mapping is not independent review",
+  "protected_qualification": "NOT_RUN",
+  "authority": "UNVERIFIED",
+  "runtime_admission": "DENIED",
+  "rows": [
+    {
+      "id": "EP01",
+      "original_source": "M05/T4 §8.1:194",
+      "original_status": "PARTIAL",
+      "original_gap": "Общий позитивный и негативный protected agent path с теми же ACL отсутствует. F-001.",
+      "candidate_and_remaining": "R07A–J: fixed same-driver normal, semantic-negative, faults, resource and paired schedule; shared reference/runtime/native pins and separate case custody; actual integrated qualification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP02",
+      "original_source": "M05/T4 §8.1:195",
+      "original_status": "PARTIAL",
+      "original_gap": "До first exec нужен independently approved exact runtime closure. F-002/F-005.",
+      "candidate_and_remaining": "R02A/B: unsigned exact closure draft; independent approval and installed bootstrap pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP03",
+      "original_source": "M05/T4 §8.1:196",
+      "original_status": "IMPLEMENTED",
+      "original_gap": "Host-supplied pins и подпись отделены от assertion. На общем host qualification pending.",
+      "candidate_and_remaining": "R02B/R04A: owner reference and external custody candidate; real independent verification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP04",
+      "original_source": "M05/T4 §8.1:197",
+      "original_status": "PARTIAL",
+      "original_gap": "Нет полного сценария independently evaluated CLAIM-required/optional. F-003.",
+      "candidate_and_remaining": "R06A–F: finite predicates, result/claim/delivery and dispatch alternatives; independent live proof pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP05",
+      "original_source": "M05/T4 §8.1:198",
+      "original_status": "PARTIAL",
+      "original_gap": "Read-only access in same protected candidate и server-side capability требуют F-001/F-002.",
+      "candidate_and_remaining": "R05A/B_R1 + R06: instance-bound admission and read-only design; actual protected reader pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP06",
+      "original_source": "M05/T4 §8.1:199",
+      "original_status": "PARTIAL",
+      "original_gap": "Offline slot и exact recompute есть, freshness/channel/gate binding остаются. F-002.",
+      "candidate_and_remaining": "R05A/B_R1: pidfd/credentials and gated seal candidate; expiry/revocation on eligible host pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP07",
+      "original_source": "M05/T4 §8.1:200",
+      "original_status": "PARTIAL",
+      "original_gap": "Parallel B5 fixtures и F01 не покрывают ту же M09 composition. F-001/F-004.",
+      "candidate_and_remaining": "R03A/B + R07C/D: fence, termination and negative custody; complete schedule pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP08",
+      "original_source": "M05/T4 §8.1:201",
+      "original_status": "IMPLEMENTED",
+      "original_gap": "Детерминизм внутри ограниченного offline capsule.",
+      "candidate_and_remaining": "R04A/B and R07: fixed capsule recompute; historical fixture only, protected replay pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP09",
+      "original_source": "M05/T4 §8.1:202",
+      "original_status": "PARTIAL",
+      "original_gap": "Нет интегрированного fault/recovery and bounded channels в той же cell. F-001/F-013.",
+      "candidate_and_remaining": "R01 + R07D–F: bounded fault and capacity candidates; full crash/recovery schedule pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "EP10",
+      "original_source": "M05/T4 §8.1:203",
+      "original_status": "PARTIAL",
+      "original_gap": "Default fail-closed есть. Полная историческая executable attestation UNVERIFIED. F-002/F-005.",
+      "candidate_and_remaining": "R02A/B + R05: signed reference candidate and gate remains DENIED; independent attestation pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG01",
+      "original_source": "M05/T4 §8.2:211",
+      "original_status": "PARTIAL",
+      "original_gap": "Нет scoped runtime admission по свежему независимому challenge. F-002.",
+      "candidate_and_remaining": "R05A/B_R1: instance-bound session candidate; actual fresh challenge pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG02",
+      "original_source": "M05/T4 §8.2:212",
+      "original_status": "PARTIAL",
+      "original_gap": "Закрытие staging whole runtime независимо утверждёнными pins требуется. F-005.",
+      "candidate_and_remaining": "R02A/B: app/native closure drafts; signature and installed trust pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG03",
+      "original_source": "M05/T4 §8.2:213",
+      "original_status": "PARTIAL",
+      "original_gap": "В Approval есть committed_at, TTL actual admission и same-instance absent. F-002.",
+      "candidate_and_remaining": "R05A/B_R1: finite session and admission candidate; real TTL/revocation pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG04",
+      "original_source": "M05/T4 §8.2:214",
+      "original_status": "MISSING",
+      "original_gap": "Невозможно испытать обязательную same-instance гарантию. F-002.",
+      "candidate_and_remaining": "R05A/B_R1: same-instance credential/pidfd candidate; OS qualification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG05",
+      "original_source": "M05/T4 §8.2:215",
+      "original_status": "PARTIAL",
+      "original_gap": "Measured approval before exec и поддержание границы до seal неполны. F-002/F-005.",
+      "candidate_and_remaining": "R02B/R05B_R1: before-exec pins and seal gate candidate; measured continuity pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG06",
+      "original_source": "M05/T4 §8.2:216",
+      "original_status": "PARTIAL",
+      "original_gap": "Offline signer перепроверяет capsule. Protected attester-based access требует F-002.",
+      "candidate_and_remaining": "R04A/B/R05B_R1: separate custody and seal candidate; actual attester reader pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG07",
+      "original_source": "M05/T4 §8.2:217",
+      "original_status": "PARTIAL",
+      "original_gap": "Нет revoked/expired real capabilities и trusted recovery attester. F-002.",
+      "candidate_and_remaining": "R05A/B_R1: finite capability candidate; trusted recovery/reset pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG08",
+      "original_source": "M05/T4 §8.2:218",
+      "original_status": "PARTIAL",
+      "original_gap": "Encryption-dependent tests остаются вне минимального plaintext prototype по §4.2 п. 5. Отдельная proof isolation остаётся обязательной.",
+      "candidate_and_remaining": "Plaintext minimum only; encryption-dependent tests outside minimum; proof isolation pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG09",
+      "original_source": "M05/T4 §8.2:219",
+      "original_status": "IMPLEMENTED",
+      "original_gap": "Синтетическое independent role replay есть.",
+      "candidate_and_remaining": "R04/R07: replay candidate; actual role isolation on eligible host pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "VG10",
+      "original_source": "M05/T4 §8.2:220",
+      "original_status": "IMPLEMENTED",
+      "original_gap": "Отказывают неподтверждённым grants; аппаратная trust claim отдельно.",
+      "candidate_and_remaining": "Default denial intact; hardware trust not claimed; independent review pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q01",
+      "original_source": "B5_B §Portable inventory, B6 §Remaining Q",
+      "original_status": "PARTIAL",
+      "original_gap": "Negative protected originals and control на той же runtime composition неполны. F-001.",
+      "candidate_and_remaining": "R07A/C/H/J: rootfs mount/FD/UID observations and guard; fixed all-role synthetic canary and socket-family creation matrix; actual protected original and control qualification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q02",
+      "original_source": "B5_B/B6 Q02",
+      "original_status": "PARTIAL",
+      "original_gap": "Удержание доступных независимому reader артефактов и result после cleanup отсутствует. F-006.",
+      "candidate_and_remaining": "R04A/B, R06C: independent pins and result/delivery candidate; protected retained lookup pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q03",
+      "original_source": "B5_B/B6 Q03",
+      "original_status": "PARTIAL",
+      "original_gap": "Concurrent OS cells и teardown этих ролей на WSL не квалифицированы. F-001.",
+      "candidate_and_remaining": "R05/R07A/G/J: identity and role observations, bounded pair supervisor and fixed schedule candidate; actual concurrent cell/teardown stress and adversarial isolation pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q04",
+      "original_source": "B5_B/B6 Q04",
+      "original_status": "PARTIAL",
+      "original_gap": "Loopback host checks и фиксированные payload controls есть. Полная запретительная матрица на этом runtime отсутствует. F-001.",
+      "candidate_and_remaining": "R07A/H/I/J: mount/network/ACL readback, fixed proc escape, reciprocal peer marker, separate fixed loopback wire identity and all-role socket-family creation matrix; direct foreign namespace/host escape and real OS qualification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q05",
+      "original_source": "B5_B/B6 Q05",
+      "original_status": "PARTIAL",
+      "original_gap": "Wire identity строгая на синтетических портах. Измеренное cross-role negative coverage отдельное.",
+      "candidate_and_remaining": "R07B/C/I/J: fixed negative transport scenarios, reciprocal run denial/exact own response and socket creation denied for holder/signer/reader; actual cross-role qualification pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q06",
+      "original_source": "B5_B/B6 Q06",
+      "original_status": "PARTIAL",
+      "original_gap": "Одновременные реальные изолированные ячейки не покрыты драйвером. F-001.",
+      "candidate_and_remaining": "R07G/H/I/J: simultaneous readiness, reciprocal marker and fixed loopback run identity, all-role socket creation and bound independent results; actual OS qualification and direct cross-namespace adversarial matrix pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q07",
+      "original_source": "B5_B/B6 Q07, F01",
+      "original_status": "PARTIAL",
+      "original_gap": "См. F-004.",
+      "candidate_and_remaining": "R03A/B + R07D: fence/drain/finalize and fault candidate; actual schedule pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q08",
+      "original_source": "B5_B/B6 Q08",
+      "original_status": "PARTIAL",
+      "original_gap": "Independent fault schedule на eligible runtime отсутствует. Никакого blind retry при unknown outcome.",
+      "candidate_and_remaining": "R06E/F + R07D: retry/fault candidate; authorized actual fault schedule pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q09",
+      "original_source": "B5_B/B6 Q09",
+      "original_status": "PARTIAL",
+      "original_gap": "Точное локальное покрытие отдельных источников. Нет full source/storage coverage. F-001/F-003.",
+      "candidate_and_remaining": "R07C/D/F: negative custody and low-cap tmpfs byte/inode candidate; crash coverage pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q10",
+      "original_source": "B5_B/B6 Q10",
+      "original_status": "PARTIAL",
+      "original_gap": "Общая независимая оценка forbidden/missing/budget branch отсутствует. F-003.",
+      "candidate_and_remaining": "R06A–F + R07B/C: predicates and negative candidate; adversarial same-cell matrix pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q11",
+      "original_source": "B5_B/B6 Q11",
+      "original_status": "PARTIAL",
+      "original_gap": "Stale/tamper detection в локальном срезе. WSL retention/restart absent. F-006.",
+      "candidate_and_remaining": "R04A/B/R07C/D: custody/replay candidate; WSL retention/restart pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q12",
+      "original_source": "B5_B/B6 Q12; T4 §9",
+      "original_status": "PARTIAL",
+      "original_gap": "Измерение hard enforcement CPU/RAM/PID/IO/disk/time на одной ячейке отсутствует. Host parent prerequisite отдельно. F-001/F-013.",
+      "candidate_and_remaining": "R07E/F/J: low-cap CPU/RAM/PID/tmpfs byte/inode candidates in fixed schedule; operational limits and block I/O not qualified; dedicated parent absent",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q13",
+      "original_source": "B5_B/B6 Q13",
+      "original_status": "PARTIAL",
+      "original_gap": "Раздельные fixture пути. Real Inspector плюс независимо разрешимый result на eligible runtime отсутствует. F-001/F-003.",
+      "candidate_and_remaining": "R06/R07: synthetic same-cell path candidate; real Inspector and independent resolution pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "Q14",
+      "original_source": "B5_B/B6 Q14",
+      "original_status": "PARTIAL",
+      "original_gap": "Synthetic secret scope и cleanup видны. Приватный ограниченный replayable evidence store отдельно. F-006/F-013.",
+      "candidate_and_remaining": "R04/R07: bounded synthetic custody candidate; eligible-host privacy/retention review pending",
+      "qualification": "NOT_RUN"
+    },
+    {
+      "id": "F01",
+      "original_source": "B5b-F01; docs/t33/F01_A_TERMINATION_CANDIDATE.md",
+      "original_status": "OPEN",
+      "original_gap": "Late observation after terminal REVOKE; holder rejects anchor.",
+      "candidate_and_remaining": "R03A/B and R07D: bounded fence/drain and fault custody candidate; full termination schedule pending",
+      "qualification": "NOT_RUN"
+    }
+  ]
+}

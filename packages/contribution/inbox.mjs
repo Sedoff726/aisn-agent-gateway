@@ -3,6 +3,8 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash,randomUUID} from 'node:crypto';
 import {openSync,closeSync,lstatSync} from 'node:fs';
 import {normalizeSubmission,size,ContributionError} from './contract.mjs';
+import {parseMdkPatch} from './mdk-patch.mjs';
+import {verifyModuleSubmission} from '../mdk/module-submission.mjs';
 export const validToken=t=>typeof t==='string'&&/^[0-9a-f]{64}$/.test(t);
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const moves={received:['quarantined','reviewing','rejected'],quarantined:['reviewing','rejected'],reviewing:['quarantined','accepted','rejected'],accepted:[],rejected:[]};
@@ -32,7 +34,11 @@ export class ContributionInbox {
   }
   submit(input,token) {
     if(!validToken(token))throw new ContributionError('SUBMISSION_KEY_REQUIRED',400);
-    const payload=JSON.stringify(normalizeSubmission(input));
+    const submission=normalizeSubmission(input);
+    if(submission.kind==='code_patch'&&parseMdkPatch(submission.patch.diff)){
+      try{verifyModuleSubmission(submission);}catch{throw new ContributionError('INVALID_INPUT');}
+    }
+    const payload=JSON.stringify(submission);
     const digest=hash(payload),tokenDigest=hash(token);
     const bytes=size(payload),timestamp=new Date(this.clock()).toISOString(),day=timestamp.slice(0,10);
     this.db.exec('BEGIN IMMEDIATE');

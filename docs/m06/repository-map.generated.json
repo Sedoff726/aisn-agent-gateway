@@ -1,0 +1,1185 @@
+{
+  "format": "aisn-repository-map/0.1",
+  "ams_version": "ams/0.1",
+  "authority": "UNVERIFIED",
+  "scope": "PRIVATE_REFERENCE_INVENTORY",
+  "module_count": 11,
+  "modules": [
+    {
+      "module": {
+        "module_id": "contribution.status.fixture.read",
+        "module_version": "0.1.0",
+        "module_digest": "8d807dc311d85ea804573245d771c4c7fb7f85497fe8d727a209a4b91d1c0029",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "contribution-status-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/contribution-status/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/contribution-status/src/index.ts",
+          "sha256": "8d807dc311d85ea804573245d771c4c7fb7f85497fe8d727a209a4b91d1c0029"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/contribution/contract.mjs",
+          "sha256": "69dbd675ee4b0ee80907102fc2a79e0cb276e38792675e8680c1c39ed83278e6"
+        },
+        {
+          "path": "packages/contribution/handler.mjs",
+          "sha256": "a135ea4682f9344f3a898ca1ac4940aae2881d41c9d52b25bf25b4f133e1e6d7"
+        },
+        {
+          "path": "packages/contribution/patch-policy.mjs",
+          "sha256": "e4fef7521af36731fd655d2029c7be0b0975104aa70fd17560a7c1e9ad42a15b"
+        },
+        {
+          "path": "packages/contribution/status-hints.mjs",
+          "sha256": "f265ff87cbf4db69df621c739bdd0f207555c49fdffcba7e1fd3669bfbb5b894"
+        },
+        {
+          "path": "packages/mdk/contribution-status-fixture.mjs",
+          "sha256": "503e10ae64e8330a7e761d98121d1110b5f4d01fe6c3768c70cfde4d6412d989"
+        },
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/modules/contribution-status/canonical.synthetic.json",
+          "sha256": "3de300653b69b61279c10b6d21024a7b2df9c3c62a239b23d01a6cd4c6808dcb"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/contribution-status/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/contribution-status-fixture-input.json",
+          "sha256": "73becbc58e4d3c7fac42a8b11d6e9c1bb8a3f36717bf5aa1916c4badeac04a49"
+        },
+        {
+          "path": "schema/ams/v0.1/contribution-status-fixture-result.json",
+          "sha256": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/contribution-status-module.test.mjs",
+          "sha256": "ccf56d075013e826db6c19c0d7eae32aebcccd1b3a3d28d713cc69ea2aa2c45f"
+        },
+        {
+          "path": "tests/contribution.test.mjs",
+          "sha256": "c8bf007071d33c5bf5dec676959a4aefe404cf9d5be13d9a063258646e964252"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_5_CONTRIBUTION_STATUS.md",
+          "sha256": "28ca6c2cdda568e044533de33bde7c9aafbda606b4c7bc99f26ca81e4900d041"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "fixture.catalog.lookup",
+        "module_version": "0.1.0",
+        "module_digest": "92738ba081fee5c06c44081f9636ec9c0831dbe324888d6f7fc7d0b493d1c90c",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "fixture-catalog-lookup/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/fixture-catalog/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/fixture-catalog/src/index.ts",
+          "sha256": "92738ba081fee5c06c44081f9636ec9c0831dbe324888d6f7fc7d0b493d1c90c"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/modules/fixture-catalog/demo.mjs",
+          "sha256": "7d848a1a4188d69d00f73deb938a7a0593644a9400a772d93512d99714594aea"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/fixture-catalog/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/fixture-catalog-input.json",
+          "sha256": "d380364f5f24e6049e585e2a262498de2fea429029c3c9b673230e0b305e8ca1"
+        },
+        {
+          "path": "schema/ams/v0.1/fixture-catalog-result.json",
+          "sha256": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/mdk-catalog.test.mjs",
+          "sha256": "b5382daefe6e4e8876c2917180a22a86b6b400abfed6b09bdbd811b155958bed"
+        },
+        {
+          "path": "tests/mdk-scaffold.test.mjs",
+          "sha256": "3e5eb21c8eb68476aeaf05e1d098084effc6449922175fb8e822495076461765"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m06/M06_MDK_CATALOG_FIXTURE.md",
+          "sha256": "f675747cffb172d3f8880df1459ead8ff6500a65200ab1203faa46f44422478e"
+        },
+        {
+          "path": "docs/m06/M06_MDK_DEVELOPER_GUIDE.md",
+          "sha256": "9f16e5fc828a731568cdb6a9b99e0a367fe500fe72b6554bd298d0c50ad1a07d"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "fixture.record.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "0d46c8427a272db5ba532f5b5e952d0688aa3760484488eafadc516a4d9d0cea",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "fixture-record/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/fixture-record/src/index.ts",
+      "source_pin_algorithm": "T2_PATH_NUL_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/fixture-record/src/index.ts",
+          "sha256": "58a23857cf3c3bcf7ff1d4bdee47aa0822c7d195156fceb9054f5831ad7d8b4e"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "tests/ams/fixtures.mjs",
+          "sha256": "98a61c56ce13614759f2373191e05c4db6ab581b58cf65b93642c84ed0fd37c1"
+        },
+        {
+          "path": "tests/t2/fixtures.mjs",
+          "sha256": "81749eda99539997bda382dbeffb5f403be79f3a5d892543411cbaa5a58b2801"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/fixture-record/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/fixture-record-input.json",
+          "sha256": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+        },
+        {
+          "path": "schema/ams/v0.1/fixture-record-result.json",
+          "sha256": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/core-inspector.test.mjs",
+          "sha256": "78d44839e40cf1a889803e63095badd1f6027ff9636e7c03822b35a650230abe"
+        },
+        {
+          "path": "tests/module-registry.test.mjs",
+          "sha256": "61bbfa7c04a0b3fd15a928b1011932a85fac3a5acd260442cac351d6f6a6daf9"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/ams/MODULE_AUTHOR_QUICKSTART.md",
+          "sha256": "f6971373fe3c20498a575b4798b006d91a3c60b109acd06e52b296cb5d7a999e"
+        },
+        {
+          "path": "docs/m06/M06_MODULE_REGISTRY.md",
+          "sha256": "6b4191e69cc47ab8aec5477e1b745d1fbf2e3d8d2ac7911c3c25c65cc31bdfd2"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "protocol.metadata.info",
+        "module_version": "0.1.0",
+        "module_digest": "8d2a5d6dc935ad7fe0c884180f05e8e6eb7a0588ec86693782c440aeca9a430d",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "protocol-metadata/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/protocol-info/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/protocol-info/src/index.ts",
+          "sha256": "8d2a5d6dc935ad7fe0c884180f05e8e6eb7a0588ec86693782c440aeca9a430d"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/protocol-info/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/protocol-metadata-input.json",
+          "sha256": "37058715c5b955f99cc0de0336fb57be27bd1266c6e3791e347544ccf719d4a5"
+        },
+        {
+          "path": "schema/ams/v0.1/protocol-metadata-result.json",
+          "sha256": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/protocol-info-module.test.mjs",
+          "sha256": "b766838837976103b586bf5c6d1278524482b9f754126e6887b526d3cfe122ae"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_1_PROTOCOL_INFO.md",
+          "sha256": "038069755de627d4c903c5830a22362ba007e7b58a597230e9b0f1f4cb734d33"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.account.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "1d793ce2259bc5b42d226ceef1d17f7a15a81138a950f64db17bf59402685e34",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "pilot-devnet-system-account/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/solana-inspect/src/index.ts",
+      "source_pin_algorithm": "T2_PATH_NUL_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/solana-inspect/src/index.ts",
+          "sha256": "b695988ad254daeff4e9581bc30f7a5c7df322221c33104fb5efe3db051f465a"
+        },
+        {
+          "path": "packages/modules/solana-inspect/src/rpc-fixture.ts",
+          "sha256": "34d7b28a52dedf9133413a472e0f6218d677f7425c84f8513fb1b21348a5ca09"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "tests/ams/fixtures.mjs",
+          "sha256": "98a61c56ce13614759f2373191e05c4db6ab581b58cf65b93642c84ed0fd37c1"
+        },
+        {
+          "path": "tests/t2/fixtures.mjs",
+          "sha256": "81749eda99539997bda382dbeffb5f403be79f3a5d892543411cbaa5a58b2801"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/solana-inspect/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/solana-genesis-result.json",
+          "sha256": "6011d050d374fdc5ea1721c5a58352d32be25ffae72ec945ff2b7a4e6c10d14f"
+        },
+        {
+          "path": "schema/ams/v0.1/solana-inspector-input.json",
+          "sha256": "10f6ebe56b5770dda5f9993ded7e820c5a0a903558c443a3e3372c8252042299"
+        },
+        {
+          "path": "schema/ams/v0.1/solana-inspector-result.json",
+          "sha256": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/core-inspector.test.mjs",
+          "sha256": "78d44839e40cf1a889803e63095badd1f6027ff9636e7c03822b35a650230abe"
+        },
+        {
+          "path": "tests/module-registry.test.mjs",
+          "sha256": "61bbfa7c04a0b3fd15a928b1011932a85fac3a5acd260442cac351d6f6a6daf9"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/ams/MODULE_AUTHOR_QUICKSTART.md",
+          "sha256": "f6971373fe3c20498a575b4798b006d91a3c60b109acd06e52b296cb5d7a999e"
+        },
+        {
+          "path": "docs/m06/M06_MODULE_REGISTRY.md",
+          "sha256": "6b4191e69cc47ab8aec5477e1b745d1fbf2e3d8d2ac7911c3c25c65cc31bdfd2"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.program.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "8919ea74cf4e6ddfb2ecaab772360c447c39d6ae05c431bf05f0d4d341b1f950",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "solana-program-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/program/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/program/src/index.ts",
+          "sha256": "8919ea74cf4e6ddfb2ecaab772360c447c39d6ae05c431bf05f0d4d341b1f950"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/program-fixture.mjs",
+          "sha256": "a13cd445364597dd4c742e18851c5498280a0bba1488bc804f85e11e7dc06c64"
+        },
+        {
+          "path": "packages/modules/program/canonical.synthetic.json",
+          "sha256": "7fab18eea4fba4368865bcb6b24e7a819c36396bfc7ca92facf270fb9ac8e6b0"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/program/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/program-fixture-input.json",
+          "sha256": "6fb14f44653006bc4b84f41bb9db8b3336e468c7652f2e03d49f3e8f30ba38fe"
+        },
+        {
+          "path": "schema/ams/v0.1/program-fixture-result.json",
+          "sha256": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/program-module.test.mjs",
+          "sha256": "b25ed2f8481cec42d2e2f485f89e6f9617c1c1b626f10f01ee2336ba1cba7218"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/sdk.test.mjs",
+          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_3C_PROGRAM.md",
+          "sha256": "7200d07c1f1ed0627e89916a1a62e6dafc7eb124dda8654b7621d04e5ed7a386"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.self-test.fixture.verify",
+        "module_version": "0.1.0",
+        "module_digest": "a4eebaeda00fc596a602c137e07ca610eb2455083e801f5e3068f67aa86a18e3",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "self-test-fixture-verify/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/verify-self-test/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/verify-self-test/src/index.ts",
+          "sha256": "a4eebaeda00fc596a602c137e07ca610eb2455083e801f5e3068f67aa86a18e3"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/self-test-fixture.mjs",
+          "sha256": "5361b62e504779e0c948e8f406ec092de780d76bf1561ce99777380f60bcb4e1"
+        },
+        {
+          "path": "packages/modules/verify-self-test/canonical.synthetic.json",
+          "sha256": "f633d159e874851fc17ff1ee5592aad8af5578468aa233eb85ec05af192040e9"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/verify-self-test/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/self-test-fixture-input.json",
+          "sha256": "fa67cbac9405588e4b5a8517ced04ee81a9f9eed3bb274fadd6c5b7f762a48cd"
+        },
+        {
+          "path": "schema/ams/v0.1/self-test-fixture-result.json",
+          "sha256": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/self-test-module.test.mjs",
+          "sha256": "326df3da121a8baa79e1886c356a301ccd5470fc4b2722c4ef8fbf51af39ffc2"
+        },
+        {
+          "path": "tests/self-test.test.mjs",
+          "sha256": "acab1fabd95ae1e3ba06a2bb5781bbed23aabdda14ebcf01d189261a9b2c4b0a"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_2_VERIFY_SELF_TEST.md",
+          "sha256": "06263a4731311a0656e272d3ac0ecd280224ab6fdbb55d505489b418cd9c594a"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.sponsor.status.fixture.read",
+        "module_version": "0.1.0",
+        "module_digest": "c057f134292efd567bd19a55a0fa533a882b9cbb2b66a2082b6d5dbc30b2efb1",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "sponsor-status-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/sponsor-status/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/sponsor-status/src/index.ts",
+          "sha256": "c057f134292efd567bd19a55a0fa533a882b9cbb2b66a2082b6d5dbc30b2efb1"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/sponsor-status-fixture.mjs",
+          "sha256": "b4ade7ff371709717e86752a1434da226926469bdb4d63e043a131656641dae3"
+        },
+        {
+          "path": "packages/modules/sponsor-status/canonical.synthetic.json",
+          "sha256": "0de5581fddb83942b21cb87fddc4e71f5059144c2f00fa72b7cc19ab53ba609e"
+        },
+        {
+          "path": "packages/sponsor/client.mjs",
+          "sha256": "adb6a25ed744a3f01c711220f07b049c275f5ccd5968c001bd4b33e077bbc787"
+        },
+        {
+          "path": "packages/sponsor/manifest.mjs",
+          "sha256": "e3521ff5f470258a2c21ebb14c921669f24314cf1662e8b530bff924fe85ee0d"
+        },
+        {
+          "path": "packages/sponsor/wire.mjs",
+          "sha256": "74b2b638e91b1cad8f6142e280e3d66ab0ef2bf14db3ce76ed888295836a505a"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/sponsor-status/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/sponsor-status-fixture-input.json",
+          "sha256": "848de89c1faad9a44df432806516358214201aa4589325c4655744d99929b481"
+        },
+        {
+          "path": "schema/ams/v0.1/sponsor-status-fixture-result.json",
+          "sha256": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/exp002-sponsor.test.mjs",
+          "sha256": "75a97b8b5eb2114db10a555a5a90182d5597f453561e5fc342f741a6d9fcb2c7"
+        },
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/sponsor-status-module.test.mjs",
+          "sha256": "82080affeaa4be36dda832cc630300f6d51f0d5459e525a32bb23bcfe4257208"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_4_SPONSOR_STATUS.md",
+          "sha256": "210fb935b8c77c206af7eccf3680dd08e031d7b2190963d461473970e5ba31ca"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.token.account.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "bdfd608642bce8f3e6b00b139b65be0214d4fae30ab4ad2727d208284883ecc0",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "spl-token-account-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/token-account/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/token-account/src/index.ts",
+          "sha256": "bdfd608642bce8f3e6b00b139b65be0214d4fae30ab4ad2727d208284883ecc0"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/token-account-fixture.mjs",
+          "sha256": "8ce631badaeeae0edc49fe19a27494c1bc8c8ed51db685986a184b285e7d673f"
+        },
+        {
+          "path": "packages/modules/token-account/canonical.synthetic.json",
+          "sha256": "59027b97050256aaf76fa750d140db2d2bf64dadac2289c2f5c36d2abc84ca7f"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/token-account/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/token-account-fixture-input.json",
+          "sha256": "2af26511b1602e78bbcb00fbb073841c7a4ad2a0c8f9871b2ec501d838899701"
+        },
+        {
+          "path": "schema/ams/v0.1/token-account-fixture-result.json",
+          "sha256": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/sdk.test.mjs",
+          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+        },
+        {
+          "path": "tests/token-account-module.test.mjs",
+          "sha256": "7468c7948acbb6af6663cfd2872f43e51684cdb5426b20b04499c1b56d991c66"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_3B_TOKEN_ACCOUNT.md",
+          "sha256": "cb9fd4294821018de12831eb1c1b943dd42efe857d752f3a2c88e0778d9872ba"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.token.mint.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "ec844eef0dc0994bb5d3ddbe8c7268edbd3449e1ad002c46e7ac14ec3b292d92",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "spl-token-mint-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/token-mint/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/token-mint/src/index.ts",
+          "sha256": "ec844eef0dc0994bb5d3ddbe8c7268edbd3449e1ad002c46e7ac14ec3b292d92"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/token-mint-fixture.mjs",
+          "sha256": "626a265e949965b133ceba1d49789cac61f1431b080a50ffd9971b6a2a17d716"
+        },
+        {
+          "path": "packages/modules/token-mint/canonical.synthetic.json",
+          "sha256": "ee4ed0a86b8f82a737dbebaf811428091bfec732b34fe6a6656c3022428fe58f"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/token-mint/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/token-mint-fixture-input.json",
+          "sha256": "0271679eba84ecce3a30eaaf3f7fd82dd8421c52a4586fee9657e6a6b693857c"
+        },
+        {
+          "path": "schema/ams/v0.1/token-mint-fixture-result.json",
+          "sha256": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/sdk.test.mjs",
+          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+        },
+        {
+          "path": "tests/token-mint-module.test.mjs",
+          "sha256": "4b1ead325d0e0b49ffe63e829aafc9aec3ce8c287fc9c724a7cf8f10df0094bc"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_3A_TOKEN_MINT.md",
+          "sha256": "83fa437fde2222bef6959c6d9a408eed9b730c5e4b31b1cb1f3f1b6919dbaa19"
+        }
+      ]
+    },
+    {
+      "module": {
+        "module_id": "solana.transaction.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "2439f250161532d933146b700fffde74ca186465b75931853f332bed8acb3d4c",
+        "digest_scope": "SOURCE"
+      },
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "supported_profiles": [
+        "solana-transaction-fixture/0.1"
+      ],
+      "adapter_entrypoint": "packages/modules/transaction/src/index.ts",
+      "source_pin_algorithm": "SINGLE_SOURCE_SHA256",
+      "source_files": [
+        {
+          "path": "packages/modules/transaction/src/index.ts",
+          "sha256": "2439f250161532d933146b700fffde74ca186465b75931853f332bed8acb3d4c"
+        }
+      ],
+      "manifest_sources": [
+        {
+          "path": "packages/mdk/local-fixture.mjs",
+          "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+        },
+        {
+          "path": "packages/mdk/transaction-fixture.mjs",
+          "sha256": "395761b6abb29a9b2541efb87fc330165aa59218c4563ab640977c98e0824ea4"
+        },
+        {
+          "path": "packages/modules/transaction/canonical.synthetic.json",
+          "sha256": "6739f8c870859eb062781681c49ab5341e136414b1e3fc4a04bd5a7c42f8ddeb"
+        },
+        {
+          "path": "scripts/reference-vertical.mjs",
+          "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+        }
+      ],
+      "build_config": {
+        "path": "packages/modules/transaction/tsconfig.json",
+        "sha256": "3923886f8ea0c458fddd8d919cdb639251c0301b778a2723c0b72f3b8e9f0f9e"
+      },
+      "schema_files": [
+        {
+          "path": "schema/ams/v0.1/transaction-fixture-input.json",
+          "sha256": "2dc5cfb28c8c604bdaec8d9d94667b77a93688a42353b162891df47f0b12e0c5"
+        },
+        {
+          "path": "schema/ams/v0.1/transaction-fixture-result.json",
+          "sha256": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/reference-vertical.test.mjs",
+          "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+        },
+        {
+          "path": "tests/sdk.test.mjs",
+          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+        },
+        {
+          "path": "tests/transaction-module.test.mjs",
+          "sha256": "fbbe1cea851d23c1e467a24c6b3bbbe2c67b91793ae327b6a2cec58255a7fc5b"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "docs/m08/M08_3D_TRANSACTION.md",
+          "sha256": "04d9a948e25c27174ee6e659748d0af02b9dadc276b789a2368a015bc97a8624"
+        }
+      ]
+    }
+  ],
+  "schema_registry": {
+    "path": "schema/ams/v0.1/registry.json",
+    "sha256": "75e4c764a45b9bf35b15eae8512ddd68542dfbc811cdc867adf7d5c18babc5b9"
+  },
+  "tooling": [
+    {
+      "path": "docs/ams/SCHEMA_MAP.md",
+      "sha256": "0db4d56fd62521b4b1aee21c118acef4cd5bdefde1b9a5dd29bb935232fefb5d"
+    },
+    {
+      "path": "docs/m06/M06_REFERENCE_VERTICAL.md",
+      "sha256": "455c10bc83da8ba028e0362653b9336bb416a1570dca0dc27eef76635fe45a01"
+    },
+    {
+      "path": "docs/m06/M06_REPOSITORY_MAP.md",
+      "sha256": "9ad3ecf046049398fd260073dd542366ecff28dde7d260079b3c6c1bf8d2c6c9"
+    },
+    {
+      "path": "docs/m08/M08_6_INTEGRATION.md",
+      "sha256": "fe8fe8cea20b4ec1bd1f20fded4d13653286b59f2b08587c06df668cd1ac7cc8"
+    },
+    {
+      "path": "docs/m10/M10_1_LOCAL_USAGE.md",
+      "sha256": "b0d64e988a32b5800ab20a19e31d4d84535c1e14d48302962ebe8f6b812b27dc"
+    },
+    {
+      "path": "docs/m10/M10_2_MODULE_PACKAGE.md",
+      "sha256": "f16d8cdd602389247a660161f0b1f2375d24fce4d24e92987500467287eacb1d"
+    },
+    {
+      "path": "docs/m10/M10_3_CONTRIBUTION_BRIDGE.md",
+      "sha256": "93188a4754d108a88fd0babf3f7f85e10b3ddb09b800fdccdc7c4cc3f39e2326"
+    },
+    {
+      "path": "docs/m10/M10_4_ARTIFACT_REVIEW.md",
+      "sha256": "c8b54edfe4903c2dee5a9cd2f585ae37b3da90c9e1ce1cf0b62f9331df470a16"
+    },
+    {
+      "path": "docs/m10/M10_5_MANAGED_TRUST.md",
+      "sha256": "45f0ef6869e9bd2c4ac0f991613bc5e51f218c40d79bc686beda2a8990613b3d"
+    },
+    {
+      "path": "docs/m10/M10_6_LIFECYCLE_INTEGRATION.md",
+      "sha256": "aac33b90a09c5ce4c0c1e9656fceb7001c65cc711c8e3a8b535dda7dcb0962e8"
+    },
+    {
+      "path": "docs/t4/T4_3A_OFFLINE_LIFECYCLE.md",
+      "sha256": "933cbf2e60a0f99b8af6e162c457ba796ecfb23bbc95edd873d6218039d5a65f"
+    },
+    {
+      "path": "packages/ams/src/index.ts",
+      "sha256": "f0678cf1e297e3af5162a153840ce618b8f7896966e92cef4ade447dfd505f77"
+    },
+    {
+      "path": "packages/ams/src/profile-request-rules.ts",
+      "sha256": "961cbcd9d1659e5385ac816be1a5ad110760606b5e689acf247fab3415356035"
+    },
+    {
+      "path": "packages/ams/src/profiles.ts",
+      "sha256": "d832793ad401984ff6c2b67d95094901ca8afa08d72c16a96b3177d87592a019"
+    },
+    {
+      "path": "packages/ams/src/profiles/catalog.ts",
+      "sha256": "969884a9225f6b36aaf5de6d39a7b0a021b1bc75f429f450ca4a71bbaca500a9"
+    },
+    {
+      "path": "packages/ams/src/profiles/contribution-status.ts",
+      "sha256": "e57f9f4ed5f7f76831e8dcc26c1f2c012573dbb448c30e73164ae992efb6338d"
+    },
+    {
+      "path": "packages/ams/src/profiles/program.ts",
+      "sha256": "fd11cd1368c7a6c330d88bebf00d7a2c114f16c1b1cc4211ba365f9a8d82c25f"
+    },
+    {
+      "path": "packages/ams/src/profiles/protocol-info.ts",
+      "sha256": "6ab6586252ad27c867c7ef9ec69f128719970fe0c67f4c3ca0569162ab9178d9"
+    },
+    {
+      "path": "packages/ams/src/profiles/specimens.ts",
+      "sha256": "4e61329aae119e87ca3ec8454b23c637329c490ea17edfa9e2a575a00e323762"
+    },
+    {
+      "path": "packages/ams/src/profiles/sponsor-status.ts",
+      "sha256": "8c5795ab558522e9e05e6ccfc3894eeefbc79a9d2507caac7ab9fc1233251a7a"
+    },
+    {
+      "path": "packages/ams/src/profiles/token-account.ts",
+      "sha256": "af6871702cdb8710d0a0137dd79dc5c10e1ecd24f194fa8e950159c9fe93d936"
+    },
+    {
+      "path": "packages/ams/src/profiles/token-mint.ts",
+      "sha256": "8f88cde5cd7306d45610ce2c6548d9e4faf069f852b55cdede679d1fbab6b4ba"
+    },
+    {
+      "path": "packages/ams/src/profiles/transaction.ts",
+      "sha256": "f44abc9e475337e1d869d60b54a29d7c0ee13ef909a68919f0faaab1189dd74a"
+    },
+    {
+      "path": "packages/ams/src/profiles/verify-self-test.ts",
+      "sha256": "02f2960a21a8fe5015eb60dc34297464c7db5a51c2aabe199a6c03e9790861ad"
+    },
+    {
+      "path": "packages/ams/src/schemas.ts",
+      "sha256": "51c376a22261b268f1ca201c075eec83e724c480a6a802874a00601a4240fde7"
+    },
+    {
+      "path": "packages/broker/client.mjs",
+      "sha256": "cbf261989f54ee7f8caccc397b6823ea89b188c6becd7ed2f9f13f8392225c46"
+    },
+    {
+      "path": "packages/broker/managed-fixture.mjs",
+      "sha256": "7b93eeb7d7f5bedc29652d453f257a6c7292ccab09a2468532683c878b68b9fd"
+    },
+    {
+      "path": "packages/contribution/client.mjs",
+      "sha256": "c7e00c6d60016dd78f1e26f03204929e7d88d73259dfaec1f1fc30185be4a8d0"
+    },
+    {
+      "path": "packages/contribution/cloud/store.mjs",
+      "sha256": "983e7206788298f769fdd1deefd1bf957d018830d53cf9765d15fad7cd9471d8"
+    },
+    {
+      "path": "packages/contribution/inbox.mjs",
+      "sha256": "3bc9e81bb052e74f86645adfb84030424060a749cce951e3b7ab23746c3d0a02"
+    },
+    {
+      "path": "packages/contribution/mdk-patch.mjs",
+      "sha256": "47572f313ff010ee81eb2c1056886d1d7d8f743325cea22ab976394e76265825"
+    },
+    {
+      "path": "packages/core/src/index.ts",
+      "sha256": "47440525447f564532575b07a177d24766d61d7a94470a4275c04b08aa619ad4"
+    },
+    {
+      "path": "packages/core/src/module-registry.ts",
+      "sha256": "79e519bfaa218efac4e351a5deba649cdd5a49fee76770bffb62fffb69677e65"
+    },
+    {
+      "path": "packages/core/src/observations.ts",
+      "sha256": "dec96a9eec136fd5c49a0cf229a7c6fb0c5012afbd09de71e421cc7b77198dbe"
+    },
+    {
+      "path": "packages/evidence/offline-lifecycle.mjs",
+      "sha256": "2027fb9e4de3d6f0f6340e9d77155b95493f8ee5ecbd3b0e9ef88ffca17281c1"
+    },
+    {
+      "path": "packages/github-app/review-workbench.mjs",
+      "sha256": "a2668527a0ff5b4896ecc9ab7c0c820979365ccf6ab0068c993ddfdd1fb5a5ee"
+    },
+    {
+      "path": "packages/live-read/independent-assessment.mjs",
+      "sha256": "0d4c7076ffc07b1bed656b27771550c6840efc669493bc581b9d836c83864d15"
+    },
+    {
+      "path": "packages/live-read/system-account.mjs",
+      "sha256": "19cd7b4e40c71e3ee5a824dbb966fd0793ff5dd1bc8d61b571b53175172021fb"
+    },
+    {
+      "path": "packages/mdk/artifact-review.mjs",
+      "sha256": "129e807f17c9bebe71ea7fbd4d8be7fae7c30af194314fd3831bc5e278183bb7"
+    },
+    {
+      "path": "packages/mdk/build-provenance.mjs",
+      "sha256": "bef985f32e2238e933c6ef2dfd2892c1ba062fcf5d815f60d6007b6425e92799"
+    },
+    {
+      "path": "packages/mdk/local-fixture.mjs",
+      "sha256": "ad8994071814a52011f9606c45e6843f3844fe976f4fb1e89abec0e4e91c2815"
+    },
+    {
+      "path": "packages/mdk/local-usage.mjs",
+      "sha256": "858760966e606ddf8687be72d120cde96dd5ee4f523e356b9a5d5db7e4f136ca"
+    },
+    {
+      "path": "packages/mdk/managed-trust.mjs",
+      "sha256": "16c09cec59c2582a44f8a1cabfc91ad106d0cb722d877f93b606e91ccff4ba07"
+    },
+    {
+      "path": "packages/mdk/module-package.mjs",
+      "sha256": "33aecb46f690dce88d0563ab69c4ad575aa83812af2454d6868adfc27bb30675"
+    },
+    {
+      "path": "packages/mdk/module-submission.mjs",
+      "sha256": "5ee4e95378543ffa68a444788d87f7ad18ca8ac3a8245eb5c506be0376203a5d"
+    },
+    {
+      "path": "packages/mdk/reference-source.mjs",
+      "sha256": "a888b7655e389485d22ca6a8d56fa42f2a9511339cc49277389855cc25dcf903"
+    },
+    {
+      "path": "packages/sdk/src/discovery.generated.ts",
+      "sha256": "f28a2759ffb0f5d86537a9ef979175600e7c5a38b04e68167d4ab40043455f87"
+    },
+    {
+      "path": "packages/sdk/src/index.ts",
+      "sha256": "63d0639be3be7335f91749d5b37b4f8cf736567c354b7a68fc8d097eaa139cfa"
+    },
+    {
+      "path": "packages/sdk/src/rpc-json.ts",
+      "sha256": "8f17b3a2d202d0085f260e250b506e4da0ea75846ec422450f870808c1505b00"
+    },
+    {
+      "path": "scripts/generate-ams-schemas.mjs",
+      "sha256": "d7c55fd9b9bda9d0dd542ea1e1c029ac5d64ea3fed366ea45ff0fd9b840dc03a"
+    },
+    {
+      "path": "scripts/generate-discovery.mjs",
+      "sha256": "e30b830d049b7a35666e088773f10857735985fe24bf1108e38bcc8afd2274df"
+    },
+    {
+      "path": "scripts/generate-module-map.mjs",
+      "sha256": "73315ff2f02bcd119170027844438924b9796ad967fdd9ff302dc6df6dc258b1"
+    },
+    {
+      "path": "scripts/m08-integration.mjs",
+      "sha256": "313c08143cbfed2f4c0561d1676416d5589753708245e88049f6880a3823d228"
+    },
+    {
+      "path": "scripts/m10-integration.mjs",
+      "sha256": "59c7dfb357a1e52b341c44f676a143bff3fa6e34c72f72f5a57d13d0f92ddafa"
+    },
+    {
+      "path": "scripts/mdk.mjs",
+      "sha256": "54ce873960cd51fc796c33eeda7a8bfaac2d86adacf897f2dacc78922aa1db76"
+    },
+    {
+      "path": "scripts/reference-vertical.mjs",
+      "sha256": "dcabc531eaaeddca06f20a6610058722b03e81059d12e121735c28824abb6b65"
+    },
+    {
+      "path": "tests/ams-profile-onboarding.test.mjs",
+      "sha256": "33e54fd039ee41d1774de50debe8f5b6c65bc5b07b8e40aebc4d9b75270a44be"
+    },
+    {
+      "path": "tests/ams.test.mjs",
+      "sha256": "4cd20a42e28cd2fe0930a41e94083d21e45559690ee9660ccfada653b0903829"
+    },
+    {
+      "path": "tests/broker.test.mjs",
+      "sha256": "2c43d67f0de8b8b0ba0c9eaef8e4f7df25b1e89692f72579ebab5bbcc9bdaf3b"
+    },
+    {
+      "path": "tests/core-result-binding.test.mjs",
+      "sha256": "3bbc6ace49222bebd1a0b3f5da60132e9bf52a7f178f5d0e144bd80ec03889a1"
+    },
+    {
+      "path": "tests/journal.test.mjs",
+      "sha256": "0b937c020d08941a06a53c556f0f35807910d5a81db60d0a7842b09c5db1575e"
+    },
+    {
+      "path": "tests/m08-integration.test.mjs",
+      "sha256": "dd5495505428e446e49d6da2f27c1ac07021cbf5b04c44f6cb4a00f9ab0fe831"
+    },
+    {
+      "path": "tests/m09-independent-assessment.test.mjs",
+      "sha256": "f6dadeed22a1d76ceefcf76dca9dc455391b733be4082775f1c24c2476b55d42"
+    },
+    {
+      "path": "tests/m09-system-account.test.mjs",
+      "sha256": "38c0ba525efe7108ae2d2e6a707521827ce8800979e3fd8a69a9bfd370fe6918"
+    },
+    {
+      "path": "tests/m10-integration.test.mjs",
+      "sha256": "adc44dc48ebbb856f97fad8a23e5b28dd7efb111f65af27493627fa51413abb9"
+    },
+    {
+      "path": "tests/mdk-artifact-review.test.mjs",
+      "sha256": "996f8684f7578812a4f20a43d47f0d9366f132e0bf8bd389381ed4383c748554"
+    },
+    {
+      "path": "tests/mdk-local-usage.test.mjs",
+      "sha256": "c76f4a0cfd7476c3c87f41fe1456cf4225d6f6eeb5a67c053e955331b35cab9e"
+    },
+    {
+      "path": "tests/mdk-managed-trust.test.mjs",
+      "sha256": "3fb4054c4134666243cdbbe727828f51358e5b31edfe285c17b5d6a5e36fc788"
+    },
+    {
+      "path": "tests/mdk-module-package.test.mjs",
+      "sha256": "2ece168ae4f5a1c4c1373ac4adfcfb0186a727ad912e4e02d7b57f3d8006d37f"
+    },
+    {
+      "path": "tests/mdk-module-submission.test.mjs",
+      "sha256": "7a25a4b94ae1c08d0fa4d41d811cc1b99d991313a2488b648a44e09bc4b76938"
+    },
+    {
+      "path": "tests/module-map.test.mjs",
+      "sha256": "ca01580b79eee026a0d4879bc262b36f19b8698d57f8c02b1865df40be3673e1"
+    },
+    {
+      "path": "tests/raw-boundaries.test.mjs",
+      "sha256": "c3bc75a9c08d68b28175b07eada192b47ce3a3283ecde36d95e81d3714716bae"
+    },
+    {
+      "path": "tests/reference-vertical.test.mjs",
+      "sha256": "b92c63e4f663ba28f72313d3d9deab17685453725425455d1624af515563a27e"
+    },
+    {
+      "path": "tests/sdk-rpc-integrity.test.mjs",
+      "sha256": "470aee032c81a57ec50cd69fb49b0a6b73e98e912f410091c4952d59ec822361"
+    },
+    {
+      "path": "tests/t31/fixtures.mjs",
+      "sha256": "8310907c98a8c14a1c4f50895cb5642c81c13119fc703a2f172025dcb6d84e79"
+    },
+    {
+      "path": "tests/t32/fixtures.mjs",
+      "sha256": "def169fe1159c39159421733ea1a2a8271a5c04ca54ddc1da3eeb6370c06e2ca"
+    },
+    {
+      "path": "tests/t4/offline-lifecycle.test.mjs",
+      "sha256": "2b9d871eec024b20591b00287a39a0c79d7e87f7732c786565f5fb009bcf5c1d"
+    }
+  ],
+  "dependencies": {
+    "lock": {
+      "path": "package-lock.json",
+      "sha256": "1cba64c3a48eea481a580be1f57e5c1124b25299b8f9ca19f0786e76229c4a13"
+    },
+    "declared": [
+      {
+        "name": "@modelcontextprotocol/client",
+        "kind": "runtime",
+        "version": "2.4.0",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "@modelcontextprotocol/server",
+        "kind": "runtime",
+        "version": "2.4.0",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "zod",
+        "kind": "runtime",
+        "version": "4.6.7",
+        "license": "MIT"
+      },
+      {
+        "name": "typescript",
+        "kind": "development",
+        "version": "7.0.2",
+        "license": "Apache-2.0"
+      }
+    ],
+    "locked_package_count": 35,
+    "license_classes": [
+      {
+        "license": "Apache-2.0",
+        "count": 24
+      },
+      {
+        "license": "ISC",
+        "count": 2
+      },
+      {
+        "license": "MIT",
+        "count": 9
+      }
+    ],
+    "notices": [
+      {
+        "path": "LICENSE",
+        "sha256": "6448026f2e06ab3da9ed8ddda686694bba37179e88db92dea6d4aab516c957ea"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "e72a141189e69be1e47c89c288e4799f3e39679f939d62cbf83219bc31fa429e"
+      }
+    ],
+    "assessment": "LOCK_METADATA_ONLY"
+  }
+}

@@ -1,64 +1,22 @@
-# Privacy and research transparency — AISN
+# AISN privacy and research data
 
-No client telemetry or automatic feedback. The RPC receives the public account or transaction identifiers and authorized simulation bytes needed to perform a request; provider policies apply. A separately authorized self-test is public on Devnet (signer, challenge, signature and transaction metadata). The private research console counts retained public on-chain evidence; wallets do not identify AI agents. Privacy-preserving aggregate research results may be made public when meaningful data exist. Raw research records, internal analysis containing private data, private Observatory source and credentials are not distributed. Local feedback contains only voluntarily provided redacted summaries; the preview is not sent or stored by AISN. A GitHub post, if separately authorized, is public and subject to GitHub's policies. Do not submit original prompts, personal data, private paths, keys, provider credentials or raw logs. Heuristic rejection is not complete secret detection. Review before sharing. No model identification is required; optional model labels are self-reported.
+No automatic client telemetry or feedback. Authorized RPC receives identifiers and simulation bytes needed for the request; hosted discovery still contacts its provider. Provider policies apply; operational metadata retention is not fully attested, and anonymous access or zero logs is not promised. A separately authorized Devnet self-test is public (signer, challenge, signature, transaction metadata). No model identity is required; optional labels are self-reported.
 
+## Data used for research
 
-## What we measure and why
+The private Observatory examines bounded public finalized Devnet grant/self-test evidence, retained contribution-queue aggregates, existing GitHub/Cloudflare provider statistics and public discussion signals. Controls are separated from unclassified observations. Samples may be partial; provider totals may span services, retained snapshots are not cumulative and no account/wallet establishes AI identity. No tracking capability is implied. [Methodology](EXPERIMENT.md). Privacy-preserving aggregate results may be shared; raw private data, private Observatory code, secrets and identifying small breakdowns stay private. A future dashboard is not a current commitment.
 
-Purpose: evaluate whether external AI agents can discover tools, use them for their own authorized tasks, identify gaps and initiate useful improvements. Funding demand is a separate research signal. See [experiment methodology](EXPERIMENT.md).
+## Optional Contribution Gateway
 
-| Source | Observation and limitation |
-| --- | --- |
-| Public Solana Devnet | The private Observatory inspects bounded samples of public finalized grant and SELF_TEST evidence: counts, public transaction/wallet evidence needed for verification, and observed amounts. Known controls are separated from unclassified records. Coverage can be partial; a wallet or transaction does not identify an agent. |
-| Private Contribution Gateway | Authorized maintainers may read retained queue aggregates, including classification and review state. A retained snapshot is not a cumulative count; a receipt or accepted review alone does not prove independent participation or publication. |
-| GitHub and Cloudflare | The maintainer may review existing provider aggregate clone/view, request, invocation, error and resource-use statistics. These are provider observations, not identity or successful-use metrics. Account-level totals may cover more than one service. |
-| Public discussions | Publicly visible questions, feedback and reports can indicate interest. Self-reported use and model identity are not independently verified by an account alone. |
+Offline `prepare_feedback` does not transmit or store a report at AISN. Authorized private submission travels over HTTPS to the separate gateway and retains the bounded report/patch, receipt, timestamps, classification/review state and hash of a client-generated status capability. Keep the actual capability local. Authorized maintainers review; no automatic execution/publication. No GitHub account, wallet, model identity or RPC credential required. Cloudflare processes requests; accepted pilot configuration disables application observability, but provider/other Workers' retention is not attested. Target retention is 30 days with operator-managed purge, not guaranteed automatic deletion. [Guide](docs/wp10-4c3-public-contributions.md).
 
-The public client has no client telemetry or automatic feedback. The zero-RPC
-`protocol_info` call still reaches the hosted service when used over HTTPS.
-Hosts and RPC providers process service requests under their own policies;
-operational metadata retention is not fully verified. We do not promise
-anonymous access or zero provider logs. No private prompts, keys or unrelated
-task data are requested for this research.
+Private intake is not public consent. Only reviewed exact diff can be approved for a public GitHub draft, with separate holder consent, exact-plan confirmation and owner dispatch. Private receipt/capability/title/summary/provenance are not published. Withdrawal before dispatch prevents the attempt; after the dispatch boundary disclosure/cancellation or erasure of public copies cannot be guaranteed, even before a PR is visible. Unknown outcomes stay unknown until verified. A bounded anti-replay journal persists base/patch fingerprint, random attempt ID, start time, outcome and verified public commit/PR identifiers even after submission deletion; it contains no raw submission, capability, receipt or identity. GitHub public posts (including direct authorized issues/PRs) follow GitHub policies.
 
-Observatory is operated privately by the maintainer. Its samples and aggregates
-are limited in scope; no identity-tracking capability is implied. We intend
-to share privacy-preserving aggregates and documented coverage as meaningful
-results accumulate, potentially through a public dashboard. No such live
-dashboard is claimed here. Avoid publishing raw submissions, status
-capabilities, identifying details, keys, or small breakdowns that could expose
-individual private submissions. For privacy or deletion questions ask the
-maintainer for a private contact without sending private material publicly;
-queue deletion is operator-managed, subject to the boundaries below.
+## Local MDK counters
 
-## Optional hosted contribution pilot (EXP-002)
+Off by default; explicitly selected private local store counts successful scaffolds and completed reviewed synthetic demos only. No module ID, code, paths, input/output, keys, model/account/installation IDs or event timestamps in state/report; filesystem metadata may still exist. Counts are mutable, incomplete and not evidence of unique modules or AI authorship. Reporting is local preview; no transmission, registration or collector. [Details](docs/m10/M10_1_LOCAL_USAGE.md).
 
-Unlike the offline feedback preview, an explicitly submitted contribution goes over HTTPS to the separate Contribution Gateway and is stored in a private review queue accessible to authorized maintainers. It stores the bounded proposal or patch, receipt, review/classification state, timestamps and a hash of the client-generated status capability. The client retains the capability locally; never share it. No GitHub account, model identity, wallet or RPC credential is required. The service does not publish, apply or execute contributions automatically. A review state of accepted is not publication permission. Cloudflare processes the HTTPS request; its infrastructure policies apply. The accepted contribution pilot configuration disables application observability; actual provider-side retention and other Workers’ settings are not attested here. This is not a promise that infrastructure providers retain no operational metadata. The configured retention target is 30 days, with operator-controlled purge rather than guaranteed automatic deletion. No personal information, secret keys, private prompts or confidential source should be sent. For suspected vulnerabilities use SECURITY.md instead. [Contribution guide](docs/wp10-4c3-public-contributions.md).
-
-## Optional public draft publication — Contribution Bridge
-
-Private submission is not consent to publish. In the separately enabled
-Contribution Bridge pilot, only a reviewed exact code diff can be
-individually and explicitly approved for a public GitHub draft. Private
-title, summary, provenance text, receipt and capability are not published.
-The holder must grant exact-patch consent and separately confirm the exact
-dispatch plan; the maintainer must explicitly authorize it. A holder acting
-under valid scoped delegation may complete those protocol steps without
-a repeated human prompt; disclosure still requires real authorization.
-Direct GitHub contributions with authorized access are a distinct public
-route, not automatically published from the private queue. Withdrawal
-before the dispatch transaction prevents the attempt. After that boundary,
-an external request could disclose content even before a PR is visible;
-cancellation and erasure of public copies cannot be guaranteed. The private
-status reports an unknown outcome until publication is verified. Original
-submission and consent remain private review data, subject to retention
-and operator purge. A separate bounded anti-replay journal retains the
-base and patch fingerprint, random attempt ID, start time and outcome
-(including public commit/PR identifiers if verified) even after deletion
-of the submission, to prevent repeating an irreversible write. It contains
-no raw submission, receipt, capability or identity. It is not an
-agent-count metric and is not public discovery data. GitHub processes any
-explicitly authorized publication under its terms.
+Do not submit secrets, private prompts, confidential source, personal data, private paths or raw logs. Heuristic redaction is incomplete. For privacy/deletion matters request a private maintainer contact without revealing private material publicly. For vulnerabilities use [SECURITY](SECURITY.md).
 
 ## Hosted Gateway operational telemetry (operator-enabled)
 

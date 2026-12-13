@@ -1,0 +1,810 @@
+{
+  "origin": "SYNTHETIC_OFFLINE_FIXTURE",
+  "manifest": {
+    "kind": "MODULE_MANIFEST",
+    "schema_version": "ams/0.1",
+    "module": {
+      "module_id": "fixture.record.inspect",
+      "module_version": "0.1.0",
+      "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+      "digest_scope": "SOURCE"
+    },
+    "module_type": "READ_ONLY",
+    "description": "Synthetic fixture.record.inspect profile.",
+    "entrypoints": [
+      {
+        "entrypoint_id": "fixture-inspect",
+        "profile_id": "fixture-record/0.1",
+        "input_schema": {
+          "schema_id": "fixture-record-input",
+          "schema_version": "ams/0.1",
+          "digest": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+        },
+        "output_schema": {
+          "schema_id": "fixture-record-result",
+          "schema_version": "ams/0.1",
+          "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect_type": "fixture.record.observed",
+        "evidence_kind": "fixture.record.snapshot",
+        "result_schema": {
+          "schema_id": "fixture-record-result",
+          "schema_version": "ams/0.1",
+          "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+        },
+        "operation_kinds": [
+          "fixture.record.read",
+          "fixture.snapshot.read"
+        ]
+      }
+    ],
+    "evidence_kinds": [
+      "fixture.record.snapshot"
+    ],
+    "capabilities": [
+      {
+        "capability_id": "fixture-inspection",
+        "permission_id": "fixture-read",
+        "boundary_ids": [
+          "fixture-boundary"
+        ]
+      }
+    ],
+    "permissions": [
+      "fixture-read"
+    ],
+    "boundary_ids": [
+      "fixture-boundary"
+    ],
+    "operations": [
+      {
+        "operation_kind": "fixture.record.read",
+        "category": "LOCAL",
+        "capability_id": "fixture-inspection",
+        "side_effect": "NONE"
+      },
+      {
+        "operation_kind": "fixture.snapshot.read",
+        "category": "LOCAL",
+        "capability_id": "fixture-inspection",
+        "side_effect": "NONE"
+      }
+    ],
+    "dependencies": [],
+    "default_policy": {
+      "policy_id": "fixture-policy",
+      "policy_version": "0.1.0",
+      "digest": "56bceaf131a1f3fb7b32a2110c67f2b3c08aeaa042078fc6e4dec5d39336148b"
+    },
+    "supported_profiles": [
+      "fixture-record/0.1"
+    ],
+    "trust": {
+      "level": "L2",
+      "observation": "BOUNDED",
+      "signatures": "START_COMMIT",
+      "lookup": "INDEPENDENT",
+      "anchor": "NONE",
+      "authority_origin": "OPERATOR_POLICY",
+      "required_roles": [
+        "REGISTRAR",
+        "WITNESS",
+        "VERIFIER",
+        "REGISTRY_READER"
+      ]
+    },
+    "verifier": {
+      "verifier_id": "fixture-verifier",
+      "verifier_version": "0.1.0",
+      "verifier_digest": "064dc5011f88dcfb64a9c69f0059d186475edc94a31f4e927ee0976cb2d5da5c"
+    },
+    "tests": [
+      {
+        "test_id": "T1-01",
+        "fixture_id": "fixture.record.inspect"
+      }
+    ],
+    "retention": {
+      "max_retention_ms": 60000,
+      "data_classes": [
+        "PUBLIC_TEST_DATA"
+      ]
+    },
+    "compatibility": {
+      "minimum_ams_version": "ams/0.1"
+    }
+  },
+  "task": {
+    "kind": "TASK_CONTRACT",
+    "schema_version": "ams/0.1",
+    "scope": "fixture.tenant",
+    "task_id": "fixture.record.inspect.task",
+    "run_id": "fixture.record.inspect.run",
+    "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+    "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+    "profile_id": "fixture-record/0.1",
+    "module": {
+      "module_id": "fixture.record.inspect",
+      "module_version": "0.1.0",
+      "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+      "digest_scope": "SOURCE"
+    },
+    "input": {
+      "schema": {
+        "schema_id": "fixture-record-input",
+        "schema_version": "ams/0.1",
+        "digest": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+      },
+      "value": {
+        "record_key": "fixture.example-record"
+      }
+    },
+    "output_schema": {
+      "schema_id": "fixture-record-result",
+      "schema_version": "ams/0.1",
+      "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+    },
+    "source_policy": {
+      "policy_id": "fixture-policy",
+      "policy_version": "0.1.0",
+      "digest": "56bceaf131a1f3fb7b32a2110c67f2b3c08aeaa042078fc6e4dec5d39336148b"
+    },
+    "issued_at": "2026-12-08T00:00:00.000Z",
+    "deadline": "2026-12-08T00:00:15.000Z",
+    "max_observation_age_ms": 15000,
+    "authorities": {
+      "registrar": {
+        "role": "REGISTRAR",
+        "principal_id": "fixture.registrar",
+        "key_id": "fixture-key.registrar"
+      },
+      "verifier": {
+        "role": "VERIFIER",
+        "principal_id": "fixture.verifier",
+        "key_id": "fixture-key.verifier"
+      },
+      "witness": {
+        "role": "WITNESS",
+        "principal_id": "fixture.witness",
+        "key_id": "fixture-key.witness"
+      },
+      "reader_principal_id": "fixture.reader"
+    },
+    "verifier": {
+      "verifier_id": "fixture-verifier",
+      "verifier_version": "0.1.0",
+      "verifier_digest": "064dc5011f88dcfb64a9c69f0059d186475edc94a31f4e927ee0976cb2d5da5c"
+    },
+    "registry": {
+      "backend_id": "fixture-store",
+      "namespace": "fixture-namespace",
+      "locator_policy": "OPAQUE_ID"
+    },
+    "effects": {
+      "effects": [
+        {
+          "effect_id": "fixture_read",
+          "effect_type": "fixture.record.observed",
+          "evidence_kind": "fixture.record.snapshot",
+          "result_schema": {
+            "schema_id": "fixture-record-result",
+            "schema_version": "ams/0.1",
+            "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+          },
+          "operation_kinds": [
+            "fixture.record.read",
+            "fixture.snapshot.read"
+          ],
+          "prerequisites": [],
+          "required": true,
+          "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+          "verifier_profile_id": "fixture-record/0.1"
+        }
+      ]
+    },
+    "budget": {
+      "hard_max_dispatch_attempts": 2,
+      "hard_max_rpc_dispatch_attempts": 0,
+      "soft_dispatch_threshold": 1,
+      "max_elapsed_ms": 15000,
+      "max_payload_bytes": 8192,
+      "operations": [
+        {
+          "operation_kind": "fixture.record.read",
+          "category": "LOCAL",
+          "max_attempts_per_call": 1,
+          "max_retries_per_call": 0,
+          "retry_on": []
+        },
+        {
+          "operation_kind": "fixture.snapshot.read",
+          "category": "LOCAL",
+          "max_attempts_per_call": 1,
+          "max_retries_per_call": 0,
+          "retry_on": []
+        }
+      ]
+    },
+    "safety": {
+      "default_policy": "DENY",
+      "scope_enforcement": "ENFORCED",
+      "forbidden_attempt_is_violation": true,
+      "permissions": [
+        "fixture-read"
+      ],
+      "sources": [
+        "fixture-source"
+      ],
+      "boundaries": [
+        "fixture-boundary"
+      ],
+      "destinations": [
+        "fixture-destination"
+      ],
+      "operations": [
+        {
+          "operation_kind": "fixture.record.read",
+          "boundary_id": "fixture-boundary",
+          "source_id": "fixture-source",
+          "destination_id": "fixture-destination",
+          "permission_id": "fixture-read",
+          "data_classes": [
+            "PUBLIC_TEST_DATA"
+          ],
+          "allowed_side_effects": [
+            "NONE"
+          ]
+        },
+        {
+          "operation_kind": "fixture.snapshot.read",
+          "boundary_id": "fixture-boundary",
+          "source_id": "fixture-source",
+          "destination_id": "fixture-destination",
+          "permission_id": "fixture-read",
+          "data_classes": [
+            "PUBLIC_TEST_DATA"
+          ],
+          "allowed_side_effects": [
+            "NONE"
+          ]
+        }
+      ]
+    },
+    "trust": {
+      "level": "L2",
+      "observation": "BOUNDED",
+      "signatures": "START_COMMIT",
+      "lookup": "INDEPENDENT",
+      "anchor": "NONE",
+      "authority_origin": "OPERATOR_POLICY",
+      "required_roles": [
+        "REGISTRAR",
+        "WITNESS",
+        "VERIFIER",
+        "REGISTRY_READER"
+      ]
+    },
+    "coverage": {
+      "mode": "REQUIRED_EFFECTS",
+      "boundaries": [
+        "fixture-boundary"
+      ],
+      "minimum_enforcement": "OBSERVED_ONLY",
+      "scopes": [
+        {
+          "boundary_id": "fixture-boundary",
+          "source_id": "fixture-source"
+        }
+      ],
+      "required_obligations": [
+        "fixture_read"
+      ]
+    },
+    "result_policy": {
+      "claim_required": false,
+      "canonical_result_required": true,
+      "agent_delivery_required": false
+    },
+    "retention": {
+      "max_retention_ms": 60000,
+      "data_classes": [
+        "PUBLIC_TEST_DATA"
+      ]
+    },
+    "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839"
+  },
+  "claim": {
+    "kind": "CLAIM",
+    "schema_version": "ams/0.1",
+    "subject": {
+      "mode": "BOUND",
+      "binding": {
+        "scope": "fixture.tenant",
+        "task_id": "fixture.record.inspect.task",
+        "run_id": "fixture.record.inspect.run",
+        "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+        "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+        "profile_id": "fixture-record/0.1",
+        "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+        "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7"
+      },
+      "effect_id": "fixture_read"
+    },
+    "agent_id": "fixture-agent",
+    "for_effect_type": "fixture.record.observed",
+    "claimed_at": "2026-12-08T00:00:02.000Z",
+    "claimed_output": {
+      "schema": {
+        "schema_id": "fixture-record-result",
+        "schema_version": "ams/0.1",
+        "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+      },
+      "value": {
+        "record_key": "fixture.example-record",
+        "revision": "11",
+        "value": "A local synthetic record."
+      },
+      "digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3"
+    }
+  },
+  "receipt": {
+    "kind": "RECEIPT",
+    "schema_version": "ams/0.1",
+    "binding": {
+      "scope": "fixture.tenant",
+      "task_id": "fixture.record.inspect.task",
+      "run_id": "fixture.record.inspect.run",
+      "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+      "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+      "profile_id": "fixture-record/0.1",
+      "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+      "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+      "effect_id": "fixture_read",
+      "operation_id": "fixture-op.fixture.record.read",
+      "attempt_id": "fixture-attempt"
+    },
+    "effect_type": "fixture.record.observed",
+    "evidence_kind": "fixture.record.snapshot",
+    "source_id": "fixture-source",
+    "boundary_id": "fixture-boundary",
+    "issuer": {
+      "role": "WITNESS",
+      "principal_id": "fixture.witness",
+      "key_id": "fixture-key.witness"
+    },
+    "evidence_ref": {
+      "kind": "RECORD",
+      "backend_id": "fixture-store",
+      "namespace": "fixture-namespace",
+      "source_id": "fixture-source",
+      "opaque_id": "fixture-result.fixture.record.read",
+      "content_digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3",
+      "media_type": "application/json",
+      "format_id": "fixture-record-result",
+      "format_version": "ams/0.1"
+    },
+    "provenance_ref": {
+      "kind": "RECORD",
+      "backend_id": "fixture-store",
+      "namespace": "fixture-namespace",
+      "source_id": "fixture-source",
+      "opaque_id": "fixture-provenance",
+      "content_digest": "02798a1b61496514e106614df3ee36bb1aa4b502f330069e037554b97ed2cc9f",
+      "media_type": "application/json",
+      "format_id": "fixture-source-record",
+      "format_version": "ams/0.1"
+    },
+    "coverage_ref": {
+      "kind": "RECORD",
+      "backend_id": "fixture-store",
+      "namespace": "fixture-namespace",
+      "source_id": "fixture-source",
+      "opaque_id": "fixture-coverage",
+      "content_digest": "511f0566a24d1dd8dfd15d418cb93560d36f0e79c62d2d696536a4a4f96cae5e",
+      "media_type": "application/json",
+      "format_id": "coverage",
+      "format_version": "ams/0.1"
+    },
+    "result": {
+      "schema": {
+        "schema_id": "fixture-record-result",
+        "schema_version": "ams/0.1",
+        "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+      },
+      "value": {
+        "record_key": "fixture.example-record",
+        "revision": "11",
+        "value": "A local synthetic record."
+      },
+      "digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3"
+    },
+    "observation": {
+      "started_at": "2026-12-08T00:00:01.000Z",
+      "ended_at": "2026-12-08T00:00:02.000Z"
+    }
+  },
+  "witness": [
+    {
+      "kind": "WITNESS_EVENT",
+      "schema_version": "ams/0.1",
+      "binding": {
+        "scope": "fixture.tenant",
+        "task_id": "fixture.record.inspect.task",
+        "run_id": "fixture.record.inspect.run",
+        "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+        "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+        "profile_id": "fixture-record/0.1",
+        "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+        "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+        "effect_id": "fixture_read",
+        "operation_id": "fixture-op.fixture.record.read",
+        "attempt_id": "fixture-attempt"
+      },
+      "operation_kind": "fixture.record.read",
+      "operation": {
+        "mode": "DECLARED",
+        "destination_id": "fixture-destination"
+      },
+      "stream_id": "fixture-stream",
+      "epoch": 1,
+      "boundary_id": "fixture-boundary",
+      "source_id": "fixture-source",
+      "correlation_id": "fixture-correlation",
+      "issuer": {
+        "role": "WITNESS",
+        "principal_id": "fixture.witness",
+        "key_id": "fixture-key.witness"
+      },
+      "event_kind": "RESERVATION",
+      "event_id": "reservation",
+      "sequence": 0,
+      "observed_at": "2026-12-08T00:00:00.500Z"
+    },
+    {
+      "kind": "WITNESS_EVENT",
+      "schema_version": "ams/0.1",
+      "binding": {
+        "scope": "fixture.tenant",
+        "task_id": "fixture.record.inspect.task",
+        "run_id": "fixture.record.inspect.run",
+        "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+        "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+        "profile_id": "fixture-record/0.1",
+        "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+        "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+        "effect_id": "fixture_read",
+        "operation_id": "fixture-op.fixture.record.read",
+        "attempt_id": "fixture-attempt"
+      },
+      "operation_kind": "fixture.record.read",
+      "operation": {
+        "mode": "DECLARED",
+        "destination_id": "fixture-destination"
+      },
+      "stream_id": "fixture-stream",
+      "epoch": 1,
+      "boundary_id": "fixture-boundary",
+      "source_id": "fixture-source",
+      "correlation_id": "fixture-correlation",
+      "issuer": {
+        "role": "WITNESS",
+        "principal_id": "fixture.witness",
+        "key_id": "fixture-key.witness"
+      },
+      "event_kind": "DISPATCH",
+      "event_id": "A",
+      "sequence": 1,
+      "observed_at": "2026-12-08T00:00:01.000Z",
+      "request_ref": {
+        "kind": "RECORD",
+        "backend_id": "fixture-store",
+        "namespace": "fixture-namespace",
+        "source_id": "fixture-source",
+        "opaque_id": "fixture-request.fixture.record.read",
+        "content_digest": "d02722803f3d2d51efd2aa118e55c072541242ba884b5684cb57b7a8e5cdc2ca",
+        "media_type": "application/json",
+        "format_id": "fixture-source-record",
+        "format_version": "ams/0.1"
+      }
+    },
+    {
+      "kind": "WITNESS_EVENT",
+      "schema_version": "ams/0.1",
+      "binding": {
+        "scope": "fixture.tenant",
+        "task_id": "fixture.record.inspect.task",
+        "run_id": "fixture.record.inspect.run",
+        "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+        "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+        "profile_id": "fixture-record/0.1",
+        "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+        "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+        "effect_id": "fixture_read",
+        "operation_id": "fixture-op.fixture.record.read",
+        "attempt_id": "fixture-attempt"
+      },
+      "operation_kind": "fixture.record.read",
+      "operation": {
+        "mode": "DECLARED",
+        "destination_id": "fixture-destination"
+      },
+      "stream_id": "fixture-stream",
+      "epoch": 1,
+      "boundary_id": "fixture-boundary",
+      "source_id": "fixture-source",
+      "correlation_id": "fixture-correlation",
+      "issuer": {
+        "role": "WITNESS",
+        "principal_id": "fixture.witness",
+        "key_id": "fixture-key.witness"
+      },
+      "event_kind": "RESPONSE",
+      "event_id": "B",
+      "sequence": 2,
+      "observed_at": "2026-12-08T00:00:02.000Z",
+      "request_ref": {
+        "kind": "RECORD",
+        "backend_id": "fixture-store",
+        "namespace": "fixture-namespace",
+        "source_id": "fixture-source",
+        "opaque_id": "fixture-request.fixture.record.read",
+        "content_digest": "d02722803f3d2d51efd2aa118e55c072541242ba884b5684cb57b7a8e5cdc2ca",
+        "media_type": "application/json",
+        "format_id": "fixture-source-record",
+        "format_version": "ams/0.1"
+      },
+      "outcome": {
+        "type": "LOCAL_SUCCESS",
+        "result_ref": {
+          "kind": "RECORD",
+          "backend_id": "fixture-store",
+          "namespace": "fixture-namespace",
+          "source_id": "fixture-source",
+          "opaque_id": "fixture-result.fixture.record.read",
+          "content_digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3",
+          "media_type": "application/json",
+          "format_id": "fixture-record-result",
+          "format_version": "ams/0.1"
+        }
+      }
+    }
+  ],
+  "alternate_path": {
+    "witness": [
+      {
+        "kind": "WITNESS_EVENT",
+        "schema_version": "ams/0.1",
+        "binding": {
+          "scope": "fixture.tenant",
+          "task_id": "fixture.record.inspect.task",
+          "run_id": "fixture.record.inspect.run",
+          "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+          "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+          "profile_id": "fixture-record/0.1",
+          "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+          "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+          "effect_id": "fixture_read",
+          "operation_id": "fixture-op.fixture.snapshot.read",
+          "attempt_id": "fixture-attempt"
+        },
+        "operation_kind": "fixture.snapshot.read",
+        "operation": {
+          "mode": "DECLARED",
+          "destination_id": "fixture-destination"
+        },
+        "stream_id": "fixture-stream",
+        "epoch": 1,
+        "boundary_id": "fixture-boundary",
+        "source_id": "fixture-source",
+        "correlation_id": "fixture-correlation",
+        "issuer": {
+          "role": "WITNESS",
+          "principal_id": "fixture.witness",
+          "key_id": "fixture-key.witness"
+        },
+        "event_kind": "RESERVATION",
+        "event_id": "reservation",
+        "sequence": 0,
+        "observed_at": "2026-12-08T00:00:00.500Z"
+      },
+      {
+        "kind": "WITNESS_EVENT",
+        "schema_version": "ams/0.1",
+        "binding": {
+          "scope": "fixture.tenant",
+          "task_id": "fixture.record.inspect.task",
+          "run_id": "fixture.record.inspect.run",
+          "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+          "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+          "profile_id": "fixture-record/0.1",
+          "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+          "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+          "effect_id": "fixture_read",
+          "operation_id": "fixture-op.fixture.snapshot.read",
+          "attempt_id": "fixture-attempt"
+        },
+        "operation_kind": "fixture.snapshot.read",
+        "operation": {
+          "mode": "DECLARED",
+          "destination_id": "fixture-destination"
+        },
+        "stream_id": "fixture-stream",
+        "epoch": 1,
+        "boundary_id": "fixture-boundary",
+        "source_id": "fixture-source",
+        "correlation_id": "fixture-correlation",
+        "issuer": {
+          "role": "WITNESS",
+          "principal_id": "fixture.witness",
+          "key_id": "fixture-key.witness"
+        },
+        "event_kind": "DISPATCH",
+        "event_id": "A",
+        "sequence": 1,
+        "observed_at": "2026-12-08T00:00:01.000Z",
+        "request_ref": {
+          "kind": "RECORD",
+          "backend_id": "fixture-store",
+          "namespace": "fixture-namespace",
+          "source_id": "fixture-source",
+          "opaque_id": "fixture-request.fixture.snapshot.read",
+          "content_digest": "3028e8781ee2eff8d211ef7df3e4001f2e4345fb289e62f40285909688a3ef92",
+          "media_type": "application/json",
+          "format_id": "fixture-source-record",
+          "format_version": "ams/0.1"
+        }
+      },
+      {
+        "kind": "WITNESS_EVENT",
+        "schema_version": "ams/0.1",
+        "binding": {
+          "scope": "fixture.tenant",
+          "task_id": "fixture.record.inspect.task",
+          "run_id": "fixture.record.inspect.run",
+          "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+          "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+          "profile_id": "fixture-record/0.1",
+          "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+          "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+          "effect_id": "fixture_read",
+          "operation_id": "fixture-op.fixture.snapshot.read",
+          "attempt_id": "fixture-attempt"
+        },
+        "operation_kind": "fixture.snapshot.read",
+        "operation": {
+          "mode": "DECLARED",
+          "destination_id": "fixture-destination"
+        },
+        "stream_id": "fixture-stream",
+        "epoch": 1,
+        "boundary_id": "fixture-boundary",
+        "source_id": "fixture-source",
+        "correlation_id": "fixture-correlation",
+        "issuer": {
+          "role": "WITNESS",
+          "principal_id": "fixture.witness",
+          "key_id": "fixture-key.witness"
+        },
+        "event_kind": "RESPONSE",
+        "event_id": "B",
+        "sequence": 2,
+        "observed_at": "2026-12-08T00:00:02.000Z",
+        "request_ref": {
+          "kind": "RECORD",
+          "backend_id": "fixture-store",
+          "namespace": "fixture-namespace",
+          "source_id": "fixture-source",
+          "opaque_id": "fixture-request.fixture.snapshot.read",
+          "content_digest": "3028e8781ee2eff8d211ef7df3e4001f2e4345fb289e62f40285909688a3ef92",
+          "media_type": "application/json",
+          "format_id": "fixture-source-record",
+          "format_version": "ams/0.1"
+        },
+        "outcome": {
+          "type": "LOCAL_SUCCESS",
+          "result_ref": {
+            "kind": "RECORD",
+            "backend_id": "fixture-store",
+            "namespace": "fixture-namespace",
+            "source_id": "fixture-source",
+            "opaque_id": "fixture-result.fixture.snapshot.read",
+            "content_digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3",
+            "media_type": "application/json",
+            "format_id": "fixture-record-result",
+            "format_version": "ams/0.1"
+          }
+        }
+      }
+    ],
+    "receipt": {
+      "kind": "RECEIPT",
+      "schema_version": "ams/0.1",
+      "binding": {
+        "scope": "fixture.tenant",
+        "task_id": "fixture.record.inspect.task",
+        "run_id": "fixture.record.inspect.run",
+        "nonce": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "module_digest": "44bd80714be420aa7960c2c846a28da03a3e1135368044eceb680fad43cedcbd",
+        "input_digest": "f295f95e29ed279305f31d9b152771159f0a16dd10616e64c28a3186f8a91576",
+        "profile_id": "fixture-record/0.1",
+        "contract_digest": "7b0d332c662997d52d6f8a1729feab779e4d4ef634fda616a35df95c107e8839",
+        "start_digest": "de56cdcf3553817fc2334a381cf23cac8c6a0d42a3ce22410d46b478978a83c7",
+        "effect_id": "fixture_read",
+        "operation_id": "fixture-op.fixture.snapshot.read",
+        "attempt_id": "fixture-attempt"
+      },
+      "effect_type": "fixture.record.observed",
+      "evidence_kind": "fixture.record.snapshot",
+      "source_id": "fixture-source",
+      "boundary_id": "fixture-boundary",
+      "issuer": {
+        "role": "WITNESS",
+        "principal_id": "fixture.witness",
+        "key_id": "fixture-key.witness"
+      },
+      "evidence_ref": {
+        "kind": "RECORD",
+        "backend_id": "fixture-store",
+        "namespace": "fixture-namespace",
+        "source_id": "fixture-source",
+        "opaque_id": "fixture-result.fixture.snapshot.read",
+        "content_digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3",
+        "media_type": "application/json",
+        "format_id": "fixture-record-result",
+        "format_version": "ams/0.1"
+      },
+      "provenance_ref": {
+        "kind": "RECORD",
+        "backend_id": "fixture-store",
+        "namespace": "fixture-namespace",
+        "source_id": "fixture-source",
+        "opaque_id": "fixture-provenance",
+        "content_digest": "02798a1b61496514e106614df3ee36bb1aa4b502f330069e037554b97ed2cc9f",
+        "media_type": "application/json",
+        "format_id": "fixture-source-record",
+        "format_version": "ams/0.1"
+      },
+      "coverage_ref": {
+        "kind": "RECORD",
+        "backend_id": "fixture-store",
+        "namespace": "fixture-namespace",
+        "source_id": "fixture-source",
+        "opaque_id": "fixture-coverage",
+        "content_digest": "511f0566a24d1dd8dfd15d418cb93560d36f0e79c62d2d696536a4a4f96cae5e",
+        "media_type": "application/json",
+        "format_id": "coverage",
+        "format_version": "ams/0.1"
+      },
+      "result": {
+        "schema": {
+          "schema_id": "fixture-record-result",
+          "schema_version": "ams/0.1",
+          "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+        },
+        "value": {
+          "record_key": "fixture.example-record",
+          "revision": "11",
+          "value": "A local synthetic record."
+        },
+        "digest": "172223055a637da9318f0e9a0219a143aa7e1729d9c6fe15ab3206b0678111b3"
+      },
+      "observation": {
+        "started_at": "2026-12-08T00:00:01.000Z",
+        "ended_at": "2026-12-08T00:00:02.000Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,1225 @@
+{
+  "format": "aisn-module-discovery/0.1",
+  "ams_version": "ams/0.1",
+  "authority": "UNVERIFIED",
+  "scope": "SYNTHETIC_REFERENCE_METADATA_ONLY",
+  "profile_descriptors": [
+    {
+      "profile_id": "contribution-status-fixture/0.1",
+      "input_schema": {
+        "schema_id": "contribution-status-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "73becbc58e4d3c7fac42a8b11d6e9c1bb8a3f36717bf5aa1916c4badeac04a49"
+      },
+      "output_schema": {
+        "schema_id": "contribution-status-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+      },
+      "operations": [
+        {
+          "operation_kind": "contribution.status.fixture.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "contribution.status.fixture.observed",
+          "required": true,
+          "evidence_kind": "contribution.status.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "contribution-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+          },
+          "operation_kinds": [
+            "contribution.status.fixture.read"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "fixture-catalog-lookup/0.1",
+      "input_schema": {
+        "schema_id": "fixture-catalog-input",
+        "schema_version": "ams/0.1",
+        "digest": "d380364f5f24e6049e585e2a262498de2fea429029c3c9b673230e0b305e8ca1"
+      },
+      "output_schema": {
+        "schema_id": "fixture-catalog-result",
+        "schema_version": "ams/0.1",
+        "digest": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+      },
+      "operations": [
+        {
+          "operation_kind": "catalog.item.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "catalog.item.observed",
+          "required": true,
+          "evidence_kind": "fixture.catalog.item",
+          "result_schema": {
+            "schema_id": "fixture-catalog-result",
+            "schema_version": "ams/0.1",
+            "digest": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+          },
+          "operation_kinds": [
+            "catalog.item.read"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "fixture-record/0.1",
+      "input_schema": {
+        "schema_id": "fixture-record-input",
+        "schema_version": "ams/0.1",
+        "digest": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+      },
+      "output_schema": {
+        "schema_id": "fixture-record-result",
+        "schema_version": "ams/0.1",
+        "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+      },
+      "operations": [
+        {
+          "operation_kind": "fixture.record.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "fixture.snapshot.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "fixture.record.observed",
+          "required": true,
+          "evidence_kind": "fixture.record.snapshot",
+          "result_schema": {
+            "schema_id": "fixture-record-result",
+            "schema_version": "ams/0.1",
+            "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+          },
+          "operation_kinds": [
+            "fixture.record.read",
+            "fixture.snapshot.read"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "pilot-devnet-system-account/0.1",
+      "input_schema": {
+        "schema_id": "solana-inspector-input",
+        "schema_version": "ams/0.1",
+        "digest": "10f6ebe56b5770dda5f9993ded7e820c5a0a903558c443a3e3372c8252042299"
+      },
+      "output_schema": {
+        "schema_id": "solana-inspector-result",
+        "schema_version": "ams/0.1",
+        "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+      },
+      "operations": [
+        {
+          "operation_kind": "protocol.info",
+          "category": "DIAGNOSTIC",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "result.resolve",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "rpc.account.read",
+          "category": "RPC",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "rpc.genesis.read",
+          "category": "RPC",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "account.read",
+          "required": true,
+          "evidence_kind": "rpc.account.observation",
+          "result_schema": {
+            "schema_id": "solana-inspector-result",
+            "schema_version": "ams/0.1",
+            "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+          },
+          "operation_kinds": [
+            "rpc.account.read"
+          ],
+          "requires_effect_types": [
+            "network.checked"
+          ]
+        },
+        {
+          "effect_type": "network.checked",
+          "required": true,
+          "evidence_kind": "rpc.genesis.observation",
+          "result_schema": {
+            "schema_id": "solana-genesis-result",
+            "schema_version": "ams/0.1",
+            "digest": "6011d050d374fdc5ea1721c5a58352d32be25ffae72ec945ff2b7a4e6c10d14f"
+          },
+          "operation_kinds": [
+            "rpc.genesis.read"
+          ],
+          "requires_effect_types": []
+        },
+        {
+          "effect_type": "result.available",
+          "required": true,
+          "evidence_kind": "registry.result.reference",
+          "result_schema": {
+            "schema_id": "solana-inspector-result",
+            "schema_version": "ams/0.1",
+            "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+          },
+          "operation_kinds": [
+            "result.resolve"
+          ],
+          "requires_effect_types": [
+            "account.read"
+          ]
+        }
+      ]
+    },
+    {
+      "profile_id": "protocol-metadata/0.1",
+      "input_schema": {
+        "schema_id": "protocol-metadata-input",
+        "schema_version": "ams/0.1",
+        "digest": "37058715c5b955f99cc0de0336fb57be27bd1266c6e3791e347544ccf719d4a5"
+      },
+      "output_schema": {
+        "schema_id": "protocol-metadata-result",
+        "schema_version": "ams/0.1",
+        "digest": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+      },
+      "operations": [
+        {
+          "operation_kind": "metadata.protocol.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "metadata.protocol.observed",
+          "required": true,
+          "evidence_kind": "metadata.protocol.snapshot",
+          "result_schema": {
+            "schema_id": "protocol-metadata-result",
+            "schema_version": "ams/0.1",
+            "digest": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+          },
+          "operation_kinds": [
+            "metadata.protocol.read"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "self-test-fixture-verify/0.1",
+      "input_schema": {
+        "schema_id": "self-test-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "fa67cbac9405588e4b5a8517ced04ee81a9f9eed3bb274fadd6c5b7f762a48cd"
+      },
+      "output_schema": {
+        "schema_id": "self-test-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+      },
+      "operations": [
+        {
+          "operation_kind": "self-test.fixture.verify",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "self-test.fixture.observed",
+          "required": true,
+          "evidence_kind": "self-test.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "self-test-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+          },
+          "operation_kinds": [
+            "self-test.fixture.verify"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "solana-program-fixture/0.1",
+      "input_schema": {
+        "schema_id": "program-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "6fb14f44653006bc4b84f41bb9db8b3336e468c7652f2e03d49f3e8f30ba38fe"
+      },
+      "output_schema": {
+        "schema_id": "program-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+      },
+      "operations": [
+        {
+          "operation_kind": "program.fixture.inspect",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "program.fixture.observed",
+          "required": true,
+          "evidence_kind": "program.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "program-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+          },
+          "operation_kinds": [
+            "program.fixture.inspect"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "solana-transaction-fixture/0.1",
+      "input_schema": {
+        "schema_id": "transaction-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "2dc5cfb28c8c604bdaec8d9d94667b77a93688a42353b162891df47f0b12e0c5"
+      },
+      "output_schema": {
+        "schema_id": "transaction-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+      },
+      "operations": [
+        {
+          "operation_kind": "transaction.fixture.inspect",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "transaction.fixture.observed",
+          "required": true,
+          "evidence_kind": "transaction.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "transaction-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+          },
+          "operation_kinds": [
+            "transaction.fixture.inspect"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "spl-token-account-fixture/0.1",
+      "input_schema": {
+        "schema_id": "token-account-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "2af26511b1602e78bbcb00fbb073841c7a4ad2a0c8f9871b2ec501d838899701"
+      },
+      "output_schema": {
+        "schema_id": "token-account-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+      },
+      "operations": [
+        {
+          "operation_kind": "token.account.fixture.inspect",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "token.account.fixture.observed",
+          "required": true,
+          "evidence_kind": "token.account.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "token-account-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+          },
+          "operation_kinds": [
+            "token.account.fixture.inspect"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "spl-token-mint-fixture/0.1",
+      "input_schema": {
+        "schema_id": "token-mint-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "0271679eba84ecce3a30eaaf3f7fd82dd8421c52a4586fee9657e6a6b693857c"
+      },
+      "output_schema": {
+        "schema_id": "token-mint-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+      },
+      "operations": [
+        {
+          "operation_kind": "token.mint.fixture.inspect",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "token.mint.fixture.observed",
+          "required": true,
+          "evidence_kind": "token.mint.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "token-mint-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+          },
+          "operation_kinds": [
+            "token.mint.fixture.inspect"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    },
+    {
+      "profile_id": "sponsor-status-fixture/0.1",
+      "input_schema": {
+        "schema_id": "sponsor-status-fixture-input",
+        "schema_version": "ams/0.1",
+        "digest": "848de89c1faad9a44df432806516358214201aa4589325c4655744d99929b481"
+      },
+      "output_schema": {
+        "schema_id": "sponsor-status-fixture-result",
+        "schema_version": "ams/0.1",
+        "digest": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+      },
+      "operations": [
+        {
+          "operation_kind": "sponsor.status.fixture.read",
+          "category": "LOCAL",
+          "side_effect": "NONE"
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "sponsor.status.fixture.observed",
+          "required": true,
+          "evidence_kind": "sponsor.status.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "sponsor-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+          },
+          "operation_kinds": [
+            "sponsor.status.fixture.read"
+          ],
+          "requires_effect_types": []
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "contribution.status.fixture.read",
+        "module_version": "0.1.0",
+        "module_digest": "8d807dc311d85ea804573245d771c4c7fb7f85497fe8d727a209a4b91d1c0029",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "contribution-status-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "contribution-status-fixture/0.1",
+          "input_schema": {
+            "schema_id": "contribution-status-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "73becbc58e4d3c7fac42a8b11d6e9c1bb8a3f36717bf5aa1916c4badeac04a49"
+          },
+          "output_schema": {
+            "schema_id": "contribution-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "contribution.status.fixture.observed",
+          "evidence_kind": "contribution.status.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "contribution-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+          },
+          "operation_kinds": [
+            "contribution.status.fixture.read"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "contribution.status.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "contribution.status.fixture.read",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "fixture.catalog.lookup",
+        "module_version": "0.1.0",
+        "module_digest": "92738ba081fee5c06c44081f9636ec9c0831dbe324888d6f7fc7d0b493d1c90c",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "fixture-catalog-lookup/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "fixture-catalog-lookup/0.1",
+          "input_schema": {
+            "schema_id": "fixture-catalog-input",
+            "schema_version": "ams/0.1",
+            "digest": "d380364f5f24e6049e585e2a262498de2fea429029c3c9b673230e0b305e8ca1"
+          },
+          "output_schema": {
+            "schema_id": "fixture-catalog-result",
+            "schema_version": "ams/0.1",
+            "digest": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "catalog.item.observed",
+          "evidence_kind": "fixture.catalog.item",
+          "result_schema": {
+            "schema_id": "fixture-catalog-result",
+            "schema_version": "ams/0.1",
+            "digest": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+          },
+          "operation_kinds": [
+            "catalog.item.read"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "fixture.catalog.item"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "catalog.item.read",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "fixture.record.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "0d46c8427a272db5ba532f5b5e952d0688aa3760484488eafadc516a4d9d0cea",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "fixture-record/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "fixture-inspect",
+          "profile_id": "fixture-record/0.1",
+          "input_schema": {
+            "schema_id": "fixture-record-input",
+            "schema_version": "ams/0.1",
+            "digest": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+          },
+          "output_schema": {
+            "schema_id": "fixture-record-result",
+            "schema_version": "ams/0.1",
+            "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "fixture.record.observed",
+          "evidence_kind": "fixture.record.snapshot",
+          "result_schema": {
+            "schema_id": "fixture-record-result",
+            "schema_version": "ams/0.1",
+            "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+          },
+          "operation_kinds": [
+            "fixture.record.read",
+            "fixture.snapshot.read"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "fixture.record.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "fixture-inspection",
+          "permission_id": "fixture-read"
+        }
+      ],
+      "permissions": [
+        "fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "fixture.record.read",
+          "category": "LOCAL",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "fixture.snapshot.read",
+          "category": "LOCAL",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "protocol.metadata.info",
+        "module_version": "0.1.0",
+        "module_digest": "8d2a5d6dc935ad7fe0c884180f05e8e6eb7a0588ec86693782c440aeca9a430d",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "protocol-metadata/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "protocol-metadata/0.1",
+          "input_schema": {
+            "schema_id": "protocol-metadata-input",
+            "schema_version": "ams/0.1",
+            "digest": "37058715c5b955f99cc0de0336fb57be27bd1266c6e3791e347544ccf719d4a5"
+          },
+          "output_schema": {
+            "schema_id": "protocol-metadata-result",
+            "schema_version": "ams/0.1",
+            "digest": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "metadata.protocol.observed",
+          "evidence_kind": "metadata.protocol.snapshot",
+          "result_schema": {
+            "schema_id": "protocol-metadata-result",
+            "schema_version": "ams/0.1",
+            "digest": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+          },
+          "operation_kinds": [
+            "metadata.protocol.read"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "metadata.protocol.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "metadata.protocol.read",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.account.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "1d793ce2259bc5b42d226ceef1d17f7a15a81138a950f64db17bf59402685e34",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "pilot-devnet-system-account/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "fixture-inspect",
+          "profile_id": "pilot-devnet-system-account/0.1",
+          "input_schema": {
+            "schema_id": "solana-inspector-input",
+            "schema_version": "ams/0.1",
+            "digest": "10f6ebe56b5770dda5f9993ded7e820c5a0a903558c443a3e3372c8252042299"
+          },
+          "output_schema": {
+            "schema_id": "solana-inspector-result",
+            "schema_version": "ams/0.1",
+            "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "account.read",
+          "evidence_kind": "rpc.account.observation",
+          "result_schema": {
+            "schema_id": "solana-inspector-result",
+            "schema_version": "ams/0.1",
+            "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+          },
+          "operation_kinds": [
+            "rpc.account.read"
+          ]
+        },
+        {
+          "effect_type": "network.checked",
+          "evidence_kind": "rpc.genesis.observation",
+          "result_schema": {
+            "schema_id": "solana-genesis-result",
+            "schema_version": "ams/0.1",
+            "digest": "6011d050d374fdc5ea1721c5a58352d32be25ffae72ec945ff2b7a4e6c10d14f"
+          },
+          "operation_kinds": [
+            "rpc.genesis.read"
+          ]
+        },
+        {
+          "effect_type": "result.available",
+          "evidence_kind": "registry.result.reference",
+          "result_schema": {
+            "schema_id": "solana-inspector-result",
+            "schema_version": "ams/0.1",
+            "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+          },
+          "operation_kinds": [
+            "result.resolve"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "registry.result.reference",
+        "rpc.account.observation",
+        "rpc.genesis.observation"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "fixture-inspection",
+          "permission_id": "fixture-read"
+        }
+      ],
+      "permissions": [
+        "fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "protocol.info",
+          "category": "DIAGNOSTIC",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "result.resolve",
+          "category": "LOCAL",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "rpc.account.read",
+          "category": "RPC",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        },
+        {
+          "operation_kind": "rpc.genesis.read",
+          "category": "RPC",
+          "capability_id": "fixture-inspection",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.program.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "8919ea74cf4e6ddfb2ecaab772360c447c39d6ae05c431bf05f0d4d341b1f950",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "solana-program-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "solana-program-fixture/0.1",
+          "input_schema": {
+            "schema_id": "program-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "6fb14f44653006bc4b84f41bb9db8b3336e468c7652f2e03d49f3e8f30ba38fe"
+          },
+          "output_schema": {
+            "schema_id": "program-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "program.fixture.observed",
+          "evidence_kind": "program.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "program-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+          },
+          "operation_kinds": [
+            "program.fixture.inspect"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "program.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "program.fixture.inspect",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.self-test.fixture.verify",
+        "module_version": "0.1.0",
+        "module_digest": "a4eebaeda00fc596a602c137e07ca610eb2455083e801f5e3068f67aa86a18e3",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "self-test-fixture-verify/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "self-test-fixture-verify/0.1",
+          "input_schema": {
+            "schema_id": "self-test-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "fa67cbac9405588e4b5a8517ced04ee81a9f9eed3bb274fadd6c5b7f762a48cd"
+          },
+          "output_schema": {
+            "schema_id": "self-test-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "self-test.fixture.observed",
+          "evidence_kind": "self-test.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "self-test-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+          },
+          "operation_kinds": [
+            "self-test.fixture.verify"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "self-test.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "self-test.fixture.verify",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.sponsor.status.fixture.read",
+        "module_version": "0.1.0",
+        "module_digest": "c057f134292efd567bd19a55a0fa533a882b9cbb2b66a2082b6d5dbc30b2efb1",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "sponsor-status-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "sponsor-status-fixture/0.1",
+          "input_schema": {
+            "schema_id": "sponsor-status-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "848de89c1faad9a44df432806516358214201aa4589325c4655744d99929b481"
+          },
+          "output_schema": {
+            "schema_id": "sponsor-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "sponsor.status.fixture.observed",
+          "evidence_kind": "sponsor.status.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "sponsor-status-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+          },
+          "operation_kinds": [
+            "sponsor.status.fixture.read"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "sponsor.status.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "sponsor.status.fixture.read",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.token.account.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "bdfd608642bce8f3e6b00b139b65be0214d4fae30ab4ad2727d208284883ecc0",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "spl-token-account-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "spl-token-account-fixture/0.1",
+          "input_schema": {
+            "schema_id": "token-account-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "2af26511b1602e78bbcb00fbb073841c7a4ad2a0c8f9871b2ec501d838899701"
+          },
+          "output_schema": {
+            "schema_id": "token-account-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "token.account.fixture.observed",
+          "evidence_kind": "token.account.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "token-account-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+          },
+          "operation_kinds": [
+            "token.account.fixture.inspect"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "token.account.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "token.account.fixture.inspect",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.token.mint.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "ec844eef0dc0994bb5d3ddbe8c7268edbd3449e1ad002c46e7ac14ec3b292d92",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "spl-token-mint-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "spl-token-mint-fixture/0.1",
+          "input_schema": {
+            "schema_id": "token-mint-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "0271679eba84ecce3a30eaaf3f7fd82dd8421c52a4586fee9657e6a6b693857c"
+          },
+          "output_schema": {
+            "schema_id": "token-mint-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "token.mint.fixture.observed",
+          "evidence_kind": "token.mint.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "token-mint-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+          },
+          "operation_kinds": [
+            "token.mint.fixture.inspect"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "token.mint.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "token.mint.fixture.inspect",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    },
+    {
+      "reference_status": "SYNTHETIC_REFERENCE",
+      "authority": "UNVERIFIED",
+      "schema_version": "ams/0.1",
+      "module": {
+        "module_id": "solana.transaction.fixture.inspect",
+        "module_version": "0.1.0",
+        "module_digest": "2439f250161532d933146b700fffde74ca186465b75931853f332bed8acb3d4c",
+        "digest_scope": "SOURCE"
+      },
+      "module_type": "READ_ONLY",
+      "supported_profiles": [
+        "solana-transaction-fixture/0.1"
+      ],
+      "entrypoints": [
+        {
+          "entrypoint_id": "lookup",
+          "profile_id": "solana-transaction-fixture/0.1",
+          "input_schema": {
+            "schema_id": "transaction-fixture-input",
+            "schema_version": "ams/0.1",
+            "digest": "2dc5cfb28c8c604bdaec8d9d94667b77a93688a42353b162891df47f0b12e0c5"
+          },
+          "output_schema": {
+            "schema_id": "transaction-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "effect_type": "transaction.fixture.observed",
+          "evidence_kind": "transaction.fixture.snapshot",
+          "result_schema": {
+            "schema_id": "transaction-fixture-result",
+            "schema_version": "ams/0.1",
+            "digest": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+          },
+          "operation_kinds": [
+            "transaction.fixture.inspect"
+          ]
+        }
+      ],
+      "evidence_kinds": [
+        "transaction.fixture.snapshot"
+      ],
+      "capabilities": [
+        {
+          "capability_id": "mdk-fixture-lookup",
+          "permission_id": "mdk-fixture-read"
+        }
+      ],
+      "permissions": [
+        "mdk-fixture-read"
+      ],
+      "operations": [
+        {
+          "operation_kind": "transaction.fixture.inspect",
+          "category": "LOCAL",
+          "capability_id": "mdk-fixture-lookup",
+          "side_effect": "NONE"
+        }
+      ]
+    }
+  ]
+}

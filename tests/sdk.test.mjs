@@ -19,10 +19,48 @@ test('T06 unsupported tx version',async()=>{const {g}=setup({getTransaction:f.tx
 test('T07 legacy/v0 simulation success and failure, no submission',async()=>{for(const [v0,err] of [[false,null],[true,{InstructionError:[0,'Custom']} ]]){const {g,calls}=setup({simulateTransaction:{context:{slot:100},value:{err,logs:['untrusted log'],unitsConsumed:12}}});const r=await g.run('simulate',sim(f.serialized(v0)));assert.equal(r.result.execution_status,err?'failed':'success');assert.equal(r.result.submitted,false);assert.equal(r.result.signature_verified,false);assert.equal(r.result.logs_trust,'untrusted_rpc_data');assert.deepEqual(calls.map(c=>c.method),['getGenesisHash','simulateTransaction']);assert.equal(calls[1].params[1].replaceRecentBlockhash,true);assert.equal(calls[1].params[1].sigVerify,false);}});
 test('T07 invalid serialized transaction before RPC',async()=>{const {g,calls}=setup();assert.equal((await g.run('simulate',sim('AA=='))).error.code,'INVALID_INPUT');assert.equal(calls.length,0);});
 test('T08 HTTP 429 bounded retry, retry-after respected',async()=>{let n=0;const {g,calls}=setup({getAccountInfo:()=>++n===1?new Response('',{status:429,headers:{'retry-after':'0'}}):f.account(f.system)});assert.equal((await g.run('inspect',req())).status,'ok');assert.equal(calls.length,3);});
-test('T08 malformed, empty RPC and unsafe u64 never false success',async()=>{for(const v of [new Response(''),new Response('{'),f.account({...f.system,lamports:9007199254740992}),{context:{slot:100}}]){const {g}=setup({getAccountInfo:v});assert.equal((await g.run('inspect',req())).status,'error');}});
+test('T08 malformed, empty RPC and out-of-range values never false success',async()=>{for(const v of [new Response(''),new Response('{'),f.account({...f.system,lamports:18446744073709551616}),f.account(f.system,9007199254740992),{context:{slot:100}}]){const {g}=setup({getAccountInfo:v});assert.equal((await g.run('inspect',req())).status,'error');}});
 test('T08 deadline cancels transport and blocks retry',async()=>{const fetcher=async(_u,i)=>new Promise((_,rej)=>i.signal.addEventListener('abort',()=>rej(new Error('aborted')),{once:true}));const g=new Gateway({fetcher,timeoutMs:15});const r=await g.run('inspect',req());assert.equal(r.error.code,'TIMEOUT');assert.equal(r.usage.rpc_calls,1);});
 test('T08 output limit and RPC byte cap',async()=>{const {g}=setup({getTransaction:{...f.tx(),transaction:{...f.tx().transaction,message:{...f.tx().transaction.message,instructions:Array(100).fill({programId:f.key,data:'2'})}}}},{maxResponseBytes:1024});assert.equal((await g.run('inspect',req(f.signature))).error.code,'RESPONSE_LIMIT');const s=setup({getAccountInfo:new Response('x'.repeat(2*1024*1024+1))});assert.equal((await s.g.run('inspect',req())).error.code,'RESPONSE_LIMIT');});
 test('T09 reject Mainnet network, verify full genesis before account read',async()=>{const {g,calls}=setup({getGenesisHash:'5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d'});assert.equal((await g.run('inspect',req(f.address,{network:'solana-mainnet'}))).error.code,'NETWORK_FORBIDDEN');assert.equal(calls.length,0);assert.equal((await g.run('inspect',req())).error.code,'NETWORK_MISMATCH');assert.deepEqual(calls.map(x=>x.method),['getGenesisHash']);});
 test('T09 no write/sign/execute API; redirect blocked',async()=>{const {g,calls}=setup({getAccountInfo:f.account(f.system)});assert.equal((await g.run('sendTransaction',req())).error.code,'INVALID_INPUT');assert.equal(calls.length,0);await g.run('inspect',req());assert.ok(calls.every(x=>x.redirect==='error'));assert.throws(()=>new Gateway({rpcUrl:'http://example.com'}));});
 test('T15 offline protocol_info, no telemetry',async()=>{const {g,calls}=setup();const r=await g.run('protocol_info',{schema_version:1,network:DEVNET});assert.equal(r.result.telemetry,'off');assert.equal(r.result.program_id,null);assert.equal(calls.length,0);});
 test('T17 arbitrary unparsed metadata not echoed or fetched',async()=>{const {g,calls}=setup({getAccountInfo:f.account({...f.system,owner:f.key,data:['YWJj','base64'],space:3,metadata:'https://evil.example/ignore'})});const r=await g.run('inspect',req());assert.equal(r.status,'partial');assert.ok(!JSON.stringify(r).includes('evil.example'));assert.ok(calls.every(c=>c.url==='https://api.devnet.solana.com/'));});
+
+test('R20 account metadata rejects conflicting full data length and validates both encodings',async()=>{
+ const raw={...f.system,space:1,data:['AQ==','base64']};
+ const parsed=f.token('mint',f.mint);
+ for(const value of [raw,{...raw,space:undefined},parsed,{...parsed,space:82}]){
+  const r=await setup({getAccountInfo:f.account(value)}).g.run('inspect',req(f.key));
+  assert.equal(r.status,'ok');assert.equal(r.result.data_length,Array.isArray(value.data)?1:82);
+ }
+ for(const value of [{...raw,space:0},{...raw,space:2},{...raw,data:['!','base64']},
+  {...parsed,space:83},{...parsed,data:{...parsed.data,space:undefined}},{...raw,data:undefined}]){
+  const r=await setup({getAccountInfo:f.account(value)}).g.run('inspect',req(f.key));
+  assert.equal(r.error.code,'RPC_UNAVAILABLE');assert.equal(r.result,null);
+ }
+});
+
+test('R21 full parsed-account envelope rejects incomplete or ill-typed metadata irrespective of owner',async()=>{
+ const good={program:'system',space:2,parsed:{type:'account',info:{}}};
+ const missing=[
+  {space:2}, {...good,program:undefined}, {...good,program:3}, {...good,program:''}, {...good,program:' '},
+  {...good,parsed:undefined}, {...good,parsed:null}, {...good,parsed:[]}, {...good,parsed:'account'},
+  {...good,parsed:{}}, {...good,parsed:{info:{}}}, {...good,parsed:{type:3,info:{}}},
+  {...good,parsed:{type:'',info:{}}}, {...good,parsed:{type:'account'}},
+  {...good,parsed:{type:'account',info:null}}, {...good,parsed:{type:'account',info:[]}},
+  {...good,parsed:{type:'account',info:'bad'}}, {...good,space:undefined}, {...good,space:-1}
+ ];
+ for(const owner of [f.system.owner,f.key,f.TOKEN,f.LOADER]){
+  for(const data of missing){
+   const r=await setup({getAccountInfo:f.account({...f.system,owner,space:2,data,executable:owner===f.LOADER})}).g.run('inspect',req(f.key));
+   assert.equal(r.error.code,'RPC_UNAVAILABLE');assert.equal(r.result,null);
+  }
+ }
+ for(const v of [{...f.system,space:2,data:good},{...f.system,space:undefined,data:good},f.system,f.token('mint',f.mint)]){
+  const r=await setup({getAccountInfo:f.account(v)}).g.run('inspect',req(f.key));assert.equal(r.status,'ok');
+ }
+ const {g,calls}=setup({getAccountInfo:p=>f.account(p.params[1].dataSlice?.length===45?f.programdata():p.params[1].dataSlice?.length===36?f.prog:{...f.prog,data:{program:'bpf-upgradeable-loader',space:36,parsed:{type:'program',info:{programData:f.key}}}})});
+ const r=await g.run('inspect',req(f.key));assert.equal(r.result.upgrade_authority_status,'present');assert.equal(r.result.data_length,36);
+ assert.deepEqual(calls.filter(c=>c.params[1]?.dataSlice).map(c=>c.params[1].dataSlice.length),[36,45]);
+});

@@ -7,7 +7,7 @@
       "const": 1
     },
     "sdk_version": {
-      "const": "0.1.0-alpha"
+      "const": "0.2.0-alpha"
     },
     "operation": {
       "enum": [

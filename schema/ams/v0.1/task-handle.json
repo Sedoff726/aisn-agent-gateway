@@ -1,0 +1,68 @@
+{
+  "$id": "urn:aisn:ams:0.1:task-handle",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "TASK_HANDLE"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "ams/0.1"
+    },
+    "registry": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "task_id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "run_id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "start_digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "opaque_locator": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "registry",
+    "scope",
+    "task_id",
+    "run_id",
+    "start_digest",
+    "opaque_locator"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    }
+  }
+}

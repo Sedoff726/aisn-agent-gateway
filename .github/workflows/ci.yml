@@ -23,7 +23,7 @@ jobs:
       # Fail the required check instead of skipping the job. No checkout on
       # quarantined branches, including a manually dispatched CI run.
       - name: Deny execution of quarantined contributions
-        if: ${{ startsWith(github.head_ref, 'aisn-contribution/') || startsWith(github.ref, 'refs/heads/aisn-contribution/') }}
+        if: ${{ startsWith(github.head_ref, 'aisn-contribution/') || startsWith(github.ref, 'refs/heads/aisn-contribution/') || github.event.pull_request.user.login == 'aisn-contribution-bridge[bot]' }}
         run: |
           echo 'Quarantined contribution: review on a separate maintainer branch.' >&2
           exit 1
@@ -61,3 +61,5 @@ jobs:
           node program/local-tests/wp04-bootstrap-wire.mjs
           node program/local-tests/wp04-agent-signed-wire.mjs
           node scripts/runtime-check.mjs
+      - name: Extended offline candidate checks
+        run: bash scripts/release-ci-offline.sh
