@@ -1,0 +1,17 @@
+{
+  "$id": "urn:aisn:ams:0.1:fixture-catalog-input",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "item_code": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    }
+  },
+  "required": [
+    "item_code"
+  ],
+  "additionalProperties": false
+}

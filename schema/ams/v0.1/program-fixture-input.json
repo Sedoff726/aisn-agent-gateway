@@ -1,0 +1,44 @@
+{
+  "$id": "urn:aisn:ams:0.1:program-fixture-input",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "address": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "programdata_address": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "commitment": {
+      "type": "string",
+      "const": "confirmed"
+    },
+    "fixture_digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "network",
+    "address",
+    "programdata_address",
+    "commitment",
+    "fixture_digest"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    }
+  }
+}

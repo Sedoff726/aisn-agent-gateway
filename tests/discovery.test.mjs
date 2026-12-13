@@ -44,7 +44,7 @@ test('public discovery is a deterministic projection with consistent source and 
     lock.version, lock.packages[''].version, lock.packages['packages/sdk'].version,
     json('package.json').version, json('packages/sdk/package.json').version,
     json('sbom.cdx.json').metadata.component.version, envelope.properties.sdk_version.const,
-  ]) assert.equal(version, '0.1.0-alpha');
+  ]) assert.equal(version, '0.2.0-alpha');
   assert.deepEqual(manifest.discovery.source, capabilities.discovery.source);
   assert.equal(PUBLIC_DISCOVERY.source.version_role, 'source');
   assert.equal(PUBLIC_DISCOVERY.source.publication_status, 'not_checked');

@@ -5,6 +5,8 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {MAX_BODY,normalizeSubmission} from './contract.mjs';
+import {parseMdkPatch} from './mdk-patch.mjs';
+import {verifyModuleSubmission} from '../mdk/module-submission.mjs';
 import {HINT_HEADER,HINT_VERSION,NEXT_ACTIONS} from './status-hints.mjs';
 
 export const INTAKE_URL='https://aisn-contribution-gateway.infactosnews.workers.dev/v1/contributions';
@@ -32,8 +34,13 @@ function boundedRead(fd,limit){
   if(n>limit)stop('BODY_LIMIT');
   return new TextDecoder('utf-8',{fatal:true}).decode(b.subarray(0,n));
 }
+function normalizeLocal(raw){
+  const s=normalizeSubmission(raw);
+  if(s.kind==='code_patch'&&parseMdkPatch(s.patch.diff))verifyModuleSubmission(s);
+  return s;
+}
 export function prepareSubmission(raw,{root=defaultRoot}={}){
-  const submission=normalizeSubmission(raw);
+  const submission=normalizeLocal(raw);
   ensureRoot(root);
   const id=randomUUID(), key=randomBytes(32).toString('hex');
   const fd=openSync(join(root,id+'.json'),constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
@@ -49,7 +56,7 @@ function readPrepared(id,root){
     if(!s.isFile()||s.uid!==process.getuid()||(s.mode&0o077)!==0||s.nlink!==1)stop('UNSAFE_LOCAL_STATE');
     const record=JSON.parse(boundedRead(fd,MAX_BODY+512));
     if(!keys(record,['version','id','key','submission'])||record.version!==1||record.id!==id||!token(record.key))stop('INVALID_LOCAL_STATE');
-    const submission=normalizeSubmission(record.submission);
+    const submission=normalizeLocal(record.submission);
     if(JSON.stringify(submission)!==JSON.stringify(record.submission))stop('INVALID_LOCAL_STATE');
     return {key:record.key,submission};
   }finally{closeSync(fd);}
@@ -64,7 +71,7 @@ export function curlTransport({operation,key,submission},run=spawnSync){
     'header = '+JSON.stringify('AISN-Submission-Key: '+key),
     'header = "Accept: application/json"',
     ...(!submit?['header = '+JSON.stringify(HINT_HEADER+': '+HINT_VERSION)]:[]),
-    ...(submit?['header = "Content-Type: application/json"','header = "AISN-Data-Consent: private-review-only"','data-binary = '+JSON.stringify(JSON.stringify(normalizeSubmission(submission)))]:[])
+    ...(submit?['header = "Content-Type: application/json"','header = "AISN-Data-Consent: private-review-only"','data-binary = '+JSON.stringify(JSON.stringify(normalizeLocal(submission)))]:[])
   ].join('\n')+'\n';
   const r=run('curl',['-q','--config','-','--proto','=https','--silent','--show-error','--connect-timeout','10','--max-time','20','--max-filesize','16384','--write-out','\n%{http_code}\n%{content_type}'],{input:config,encoding:'utf8',timeout:25000,maxBuffer:32768,windowsHide:true});
   if(r.error||r.status!==0||typeof r.stdout!=='string')stop('HTTPS_TRANSPORT_FAILED');

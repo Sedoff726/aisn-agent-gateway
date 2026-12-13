@@ -1,5 +1,8 @@
 node_modules/
 packages/sdk/dist/
+packages/ams/dist/
+packages/core/dist/
+packages/modules/*/dist/
 .env
 .env.*
 !.env.example

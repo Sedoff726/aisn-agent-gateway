@@ -1,0 +1,16 @@
+{
+  "$id": "urn:aisn:ams:0.1:protocol-metadata-input",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    }
+  },
+  "required": [
+    "network"
+  ],
+  "additionalProperties": false
+}

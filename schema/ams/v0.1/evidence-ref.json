@@ -1,0 +1,127 @@
+{
+  "$id": "urn:aisn:ams:0.1:evidence-ref",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/__schema0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "EVENT_RANGE"
+        },
+        "source_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "stream_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "epoch": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "first_sequence": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "last_sequence": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "$ref": "#/$defs/__schema2"
+        },
+        "resolver_ref": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace",
+        "kind",
+        "source_id",
+        "stream_id",
+        "epoch",
+        "first_sequence",
+        "last_sequence",
+        "count",
+        "resolver_ref"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "RECORD"
+        },
+        "source_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "opaque_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "content_digest": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "application/json",
+            "application/octet-stream"
+          ]
+        },
+        "format_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "format_version": {
+          "type": "string",
+          "const": "ams/0.1"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace",
+        "kind",
+        "source_id",
+        "opaque_id",
+        "content_digest",
+        "media_type",
+        "format_id",
+        "format_version"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "$id": "urn:aisn:ams:0.1:sponsor-status-fixture-result",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "wallet": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "request_id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "fixture_digest": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "reported_status": {
+      "type": "string",
+      "const": "finalized"
+    },
+    "reported_signature": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 88,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "reported_slot": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "response_echo_binding": {
+      "type": "string",
+      "const": "ABSENT"
+    },
+    "report_scope": {
+      "type": "string",
+      "const": "HOST_SELECTED_SYNTHETIC_REPLY"
+    },
+    "grant_verified": {
+      "type": "boolean",
+      "const": false
+    },
+    "finalized_rpc_verified": {
+      "type": "boolean",
+      "const": false
+    },
+    "action": {
+      "type": "string",
+      "const": "VERIFY_ONLY_DO_NOT_RESUBMIT"
+    },
+    "evidence_mode": {
+      "type": "string",
+      "const": "SYNTHETIC_HTTP_FIXTURE"
+    },
+    "simulated_http_calls": {
+      "type": "number",
+      "const": 1
+    },
+    "external_http_calls": {
+      "type": "number",
+      "const": 0
+    },
+    "external_rpc_calls": {
+      "type": "number",
+      "const": 0
+    }
+  },
+  "required": [
+    "network",
+    "wallet",
+    "request_id",
+    "fixture_digest",
+    "reported_status",
+    "reported_signature",
+    "reported_slot",
+    "response_echo_binding",
+    "report_scope",
+    "grant_verified",
+    "finalized_rpc_verified",
+    "action",
+    "evidence_mode",
+    "simulated_http_calls",
+    "external_http_calls",
+    "external_rpc_calls"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

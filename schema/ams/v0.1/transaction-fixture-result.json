@@ -1,0 +1,413 @@
+{
+  "$id": "urn:aisn:ams:0.1:transaction-fixture-result",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "network": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "signature": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "commitment": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "fixture_digest": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "slot": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "transaction_version": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "execution_status": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "transaction_error": {
+      "$ref": "#/$defs/__schema7"
+    },
+    "fee_lamports": {
+      "$ref": "#/$defs/__schema8"
+    },
+    "account_addresses": {
+      "$ref": "#/$defs/__schema9"
+    },
+    "account_signers": {
+      "$ref": "#/$defs/__schema11"
+    },
+    "account_writable": {
+      "$ref": "#/$defs/__schema13"
+    },
+    "account_sources": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "balance_delta_lamports": {
+      "$ref": "#/$defs/__schema17"
+    },
+    "instruction_program_ids": {
+      "$ref": "#/$defs/__schema19"
+    },
+    "instruction_details": {
+      "$ref": "#/$defs/__schema20"
+    },
+    "instruction_parsed_types": {
+      "$ref": "#/$defs/__schema22"
+    },
+    "instruction_discriminators": {
+      "$ref": "#/$defs/__schema24"
+    },
+    "inner_status": {
+      "$ref": "#/$defs/__schema26"
+    },
+    "inner_group_indices": {
+      "$ref": "#/$defs/__schema27"
+    },
+    "inner_instruction_parent_indices": {
+      "$ref": "#/$defs/__schema28"
+    },
+    "inner_instruction_program_ids": {
+      "$ref": "#/$defs/__schema29"
+    },
+    "inner_instruction_details": {
+      "$ref": "#/$defs/__schema30"
+    },
+    "inner_instruction_parsed_types": {
+      "$ref": "#/$defs/__schema31"
+    },
+    "inner_instruction_discriminators": {
+      "$ref": "#/$defs/__schema32"
+    },
+    "token_balance_status": {
+      "$ref": "#/$defs/__schema33"
+    },
+    "legacy_status": {
+      "$ref": "#/$defs/__schema34"
+    },
+    "legacy_warnings": {
+      "$ref": "#/$defs/__schema35"
+    },
+    "signature_verified": {
+      "$ref": "#/$defs/__schema37"
+    },
+    "evidence_mode": {
+      "$ref": "#/$defs/__schema38"
+    },
+    "simulated_rpc_calls": {
+      "$ref": "#/$defs/__schema39"
+    },
+    "external_rpc_calls": {
+      "$ref": "#/$defs/__schema40"
+    }
+  },
+  "required": [
+    "network",
+    "signature",
+    "commitment",
+    "fixture_digest",
+    "slot",
+    "transaction_version",
+    "execution_status",
+    "transaction_error",
+    "fee_lamports",
+    "account_addresses",
+    "account_signers",
+    "account_writable",
+    "account_sources",
+    "balance_delta_lamports",
+    "instruction_program_ids",
+    "instruction_details",
+    "instruction_parsed_types",
+    "instruction_discriminators",
+    "inner_status",
+    "inner_group_indices",
+    "inner_instruction_parent_indices",
+    "inner_instruction_program_ids",
+    "inner_instruction_details",
+    "inner_instruction_parsed_types",
+    "inner_instruction_discriminators",
+    "token_balance_status",
+    "legacy_status",
+    "legacy_warnings",
+    "signature_verified",
+    "evidence_mode",
+    "simulated_rpc_calls",
+    "external_rpc_calls"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "const": "solana-devnet"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 88,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "__schema2": {
+      "type": "string",
+      "const": "confirmed"
+    },
+    "__schema3": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema5": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "legacy"
+        },
+        {
+          "type": "number",
+          "const": 0
+        }
+      ]
+    },
+    "__schema6": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed"
+      ]
+    },
+    "__schema7": {
+      "anyOf": [
+        {
+          "type": "string",
+          "const": "TRANSACTION_ERROR"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema8": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})(?![\\s\\S])"
+    },
+    "__schema9": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema10"
+      }
+    },
+    "__schema10": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 44,
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]+(?![\\s\\S])"
+    },
+    "__schema11": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema12"
+      }
+    },
+    "__schema12": {
+      "type": "boolean"
+    },
+    "__schema13": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema14"
+      }
+    },
+    "__schema14": {
+      "type": "boolean"
+    },
+    "__schema15": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema16"
+      }
+    },
+    "__schema16": {
+      "type": "string",
+      "enum": [
+        "transaction",
+        "lookup_table"
+      ]
+    },
+    "__schema17": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema18"
+      }
+    },
+    "__schema18": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]{0,19})(?![\\s\\S])"
+    },
+    "__schema19": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema10"
+      }
+    },
+    "__schema20": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema21"
+      }
+    },
+    "__schema21": {
+      "type": "string",
+      "enum": [
+        "summary_only",
+        "unsupported"
+      ]
+    },
+    "__schema22": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema23"
+      }
+    },
+    "__schema23": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema24": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema25"
+      }
+    },
+    "__schema25": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:[0-9a-f]{2})*(?![\\s\\S])"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema26": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE"
+      ]
+    },
+    "__schema27": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "__schema28": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "__schema29": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema10"
+      }
+    },
+    "__schema30": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema21"
+      }
+    },
+    "__schema31": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema23"
+      }
+    },
+    "__schema32": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema25"
+      }
+    },
+    "__schema33": {
+      "type": "string",
+      "enum": [
+        "EMPTY_IN_FIXTURE",
+        "NOT_IMPLEMENTED"
+      ]
+    },
+    "__schema34": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "partial"
+      ]
+    },
+    "__schema35": {
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema36"
+      }
+    },
+    "__schema36": {
+      "type": "string",
+      "enum": [
+        "UNSUPPORTED_INSTRUCTION",
+        "INSTRUCTION_DETAILS_SUMMARY_ONLY",
+        "INNER_INSTRUCTIONS_UNAVAILABLE",
+        "TOKEN_BALANCE_CHANGES_NOT_IMPLEMENTED"
+      ]
+    },
+    "__schema37": {
+      "type": "boolean",
+      "const": false
+    },
+    "__schema38": {
+      "type": "string",
+      "const": "SYNTHETIC_RPC_FIXTURE"
+    },
+    "__schema39": {
+      "type": "number",
+      "const": 2
+    },
+    "__schema40": {
+      "type": "number",
+      "const": 0
+    }
+  }
+}

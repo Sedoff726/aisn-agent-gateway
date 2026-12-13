@@ -1,0 +1,285 @@
+{
+  "schema_version": "ams/0.1",
+  "records": [
+    {
+      "schema_id": "claim",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:claim",
+      "path": "claim.json",
+      "digest": "1a6cef6caa1fc3e4db98103219a0c3f8ca93bfd121b7a2579c8537fc2541a2f2"
+    },
+    {
+      "schema_id": "commit",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:commit",
+      "path": "commit.json",
+      "digest": "b13c63193fdc9d187b56f84f3998b87ddaf068b8d8e152b7bdbb8c873d8b7064"
+    },
+    {
+      "schema_id": "contribution-status-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:contribution-status-fixture-input",
+      "path": "contribution-status-fixture-input.json",
+      "digest": "73becbc58e4d3c7fac42a8b11d6e9c1bb8a3f36717bf5aa1916c4badeac04a49"
+    },
+    {
+      "schema_id": "contribution-status-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:contribution-status-fixture-result",
+      "path": "contribution-status-fixture-result.json",
+      "digest": "af7528ec353f3ec24bc964825c1cca1c142a372cbe0e56145195205b213f751f"
+    },
+    {
+      "schema_id": "coverage",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:coverage",
+      "path": "coverage.json",
+      "digest": "e5b8aa0cff0b5742c6ee562e8774f361eb9244c5bae7062fb449fb04834ff898"
+    },
+    {
+      "schema_id": "evidence-ref",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:evidence-ref",
+      "path": "evidence-ref.json",
+      "digest": "8cddee0d675cd6a2aecbe8337524634fdb5e6db8117cb0e44441e58e1b96238a"
+    },
+    {
+      "schema_id": "fixture-catalog-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:fixture-catalog-input",
+      "path": "fixture-catalog-input.json",
+      "digest": "d380364f5f24e6049e585e2a262498de2fea429029c3c9b673230e0b305e8ca1"
+    },
+    {
+      "schema_id": "fixture-catalog-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:fixture-catalog-result",
+      "path": "fixture-catalog-result.json",
+      "digest": "432d929ed2da00929c1c6fc6b8c2b0edecb65501f475bd6c319c241bfe18c7da"
+    },
+    {
+      "schema_id": "fixture-record-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:fixture-record-input",
+      "path": "fixture-record-input.json",
+      "digest": "46999ebcf99e4bf0e2fc1fd90a0eff4d6dfd6a0642d9c3ec1fbcfd67fd8578f6"
+    },
+    {
+      "schema_id": "fixture-record-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:fixture-record-result",
+      "path": "fixture-record-result.json",
+      "digest": "361b7018ea4253f4e9aa914d5bf5dec63bb6fcecd8d731445008ffe690e17438"
+    },
+    {
+      "schema_id": "module-manifest",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:module-manifest",
+      "path": "module-manifest.json",
+      "digest": "1ccd89025357e07b46e9fcb5186b7f38202d6b6695072b9850df03913dab26da"
+    },
+    {
+      "schema_id": "notice",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:notice",
+      "path": "notice.json",
+      "digest": "58e200f1e3d56cdd7bfa0daba44a79b9f6b3ba128a6bedec364c2a302856d134"
+    },
+    {
+      "schema_id": "program-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:program-fixture-input",
+      "path": "program-fixture-input.json",
+      "digest": "6fb14f44653006bc4b84f41bb9db8b3336e468c7652f2e03d49f3e8f30ba38fe"
+    },
+    {
+      "schema_id": "program-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:program-fixture-result",
+      "path": "program-fixture-result.json",
+      "digest": "427f75b2d9113a5f39a4b8d6e3eb8836653caf0c6c67bb6b8df1da6dcf2444d8"
+    },
+    {
+      "schema_id": "protocol-metadata-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:protocol-metadata-input",
+      "path": "protocol-metadata-input.json",
+      "digest": "37058715c5b955f99cc0de0336fb57be27bd1266c6e3791e347544ccf719d4a5"
+    },
+    {
+      "schema_id": "protocol-metadata-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:protocol-metadata-result",
+      "path": "protocol-metadata-result.json",
+      "digest": "0907e70b2fa14fa77f4535c871be67ffd3a4e28bcf69656959bb7303971c1303"
+    },
+    {
+      "schema_id": "receipt",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:receipt",
+      "path": "receipt.json",
+      "digest": "0908098cfcfc0e305969831b0182422cc03c7d4b5bd80b3b4ef69f165c806bf3"
+    },
+    {
+      "schema_id": "schema-ref",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:schema-ref",
+      "path": "schema-ref.json",
+      "digest": "57b14105e984a0813db40956bc7a57d06cdfce69ee0ec2b84c9ef96cdad3f9bb"
+    },
+    {
+      "schema_id": "self-test-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:self-test-fixture-input",
+      "path": "self-test-fixture-input.json",
+      "digest": "fa67cbac9405588e4b5a8517ced04ee81a9f9eed3bb274fadd6c5b7f762a48cd"
+    },
+    {
+      "schema_id": "self-test-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:self-test-fixture-result",
+      "path": "self-test-fixture-result.json",
+      "digest": "cdc3e1dc3c0252cc7f4b9246ccd950d04b247d7d0bc385a3a845edcb04b6f2dd"
+    },
+    {
+      "schema_id": "signed-envelope",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:signed-envelope",
+      "path": "signed-envelope.json",
+      "digest": "e6173bc392cf6c40271758428a3f8cace0fedf9928d9b96c821d974a6addb25f"
+    },
+    {
+      "schema_id": "solana-genesis-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:solana-genesis-result",
+      "path": "solana-genesis-result.json",
+      "digest": "6011d050d374fdc5ea1721c5a58352d32be25ffae72ec945ff2b7a4e6c10d14f"
+    },
+    {
+      "schema_id": "solana-inspector-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:solana-inspector-input",
+      "path": "solana-inspector-input.json",
+      "digest": "10f6ebe56b5770dda5f9993ded7e820c5a0a903558c443a3e3372c8252042299"
+    },
+    {
+      "schema_id": "solana-inspector-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:solana-inspector-result",
+      "path": "solana-inspector-result.json",
+      "digest": "b9a8a91d23fed28b6e85016d277b820218d90dfd6a04cd1d42aa8a2d72baebae"
+    },
+    {
+      "schema_id": "sponsor-status-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:sponsor-status-fixture-input",
+      "path": "sponsor-status-fixture-input.json",
+      "digest": "848de89c1faad9a44df432806516358214201aa4589325c4655744d99929b481"
+    },
+    {
+      "schema_id": "sponsor-status-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:sponsor-status-fixture-result",
+      "path": "sponsor-status-fixture-result.json",
+      "digest": "1ff7d85f673fe9a1263da09901dc436823f272322e394a4db9443e65236cce12"
+    },
+    {
+      "schema_id": "start",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:start",
+      "path": "start.json",
+      "digest": "ff24f1b30aa7ce01587a051112b0ad35b22e1c135d7ea3c3ceb4629836bf9901"
+    },
+    {
+      "schema_id": "task-binding",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:task-binding",
+      "path": "task-binding.json",
+      "digest": "da0de151d186523c746292a6642da17af2eec79614ef66ffd4c1ecd2d731b28e"
+    },
+    {
+      "schema_id": "task-contract",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:task-contract",
+      "path": "task-contract.json",
+      "digest": "b0184f16541c664eda6690734740e90a9aa53b1a2158e5221b7e5aa5b5622dc8"
+    },
+    {
+      "schema_id": "task-handle",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:task-handle",
+      "path": "task-handle.json",
+      "digest": "b257e374276aa35a0ac3522b843757205cbe44d1026340c3a8c42dcd88d96f9a"
+    },
+    {
+      "schema_id": "task-resolution",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:task-resolution",
+      "path": "task-resolution.json",
+      "digest": "70e303332b44592ff7fb906b2aa2df7126340917dbf8d0b68022bd4c36296eff"
+    },
+    {
+      "schema_id": "token-account-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:token-account-fixture-input",
+      "path": "token-account-fixture-input.json",
+      "digest": "2af26511b1602e78bbcb00fbb073841c7a4ad2a0c8f9871b2ec501d838899701"
+    },
+    {
+      "schema_id": "token-account-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:token-account-fixture-result",
+      "path": "token-account-fixture-result.json",
+      "digest": "4f946253e6d24c7032936f218628c6c8bc198cf5ba396e0be5a827d5423908ac"
+    },
+    {
+      "schema_id": "token-mint-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:token-mint-fixture-input",
+      "path": "token-mint-fixture-input.json",
+      "digest": "0271679eba84ecce3a30eaaf3f7fd82dd8421c52a4586fee9657e6a6b693857c"
+    },
+    {
+      "schema_id": "token-mint-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:token-mint-fixture-result",
+      "path": "token-mint-fixture-result.json",
+      "digest": "330803823944558dea887ff33f26018cb04c1bb6d0814dfe33b79f549e81e8ca"
+    },
+    {
+      "schema_id": "transaction-fixture-input",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:transaction-fixture-input",
+      "path": "transaction-fixture-input.json",
+      "digest": "2dc5cfb28c8c604bdaec8d9d94667b77a93688a42353b162891df47f0b12e0c5"
+    },
+    {
+      "schema_id": "transaction-fixture-result",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:transaction-fixture-result",
+      "path": "transaction-fixture-result.json",
+      "digest": "65942dbc54c871c1cfcfb36bc14eb152f1828524eecac3ec950640720bf92983"
+    },
+    {
+      "schema_id": "trust-profile",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:trust-profile",
+      "path": "trust-profile.json",
+      "digest": "8f0873154b1294b051abb40eb762113d825d481882f27a09694d8f31476dfc29"
+    },
+    {
+      "schema_id": "verdict",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:verdict",
+      "path": "verdict.json",
+      "digest": "911ed97bb68004b7ee93f709022d572db2dd08a81e13c5ff21cbe6f21990bc3f"
+    },
+    {
+      "schema_id": "witness-event",
+      "schema_version": "ams/0.1",
+      "uri": "urn:aisn:ams:0.1:witness-event",
+      "path": "witness-event.json",
+      "digest": "2d73927508b293ad3edbe7b67d3e347734d5947b7af357c74a480a6bfb4c027c"
+    }
+  ]
+}

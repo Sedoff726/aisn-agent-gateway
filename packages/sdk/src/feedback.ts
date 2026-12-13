@@ -9,7 +9,7 @@ export function prepareFeedback(d:Dict,version:string,invalid:(message:string)=>
  const reject=()=>invalid('Feedback requires bounded, redacted plain text and supported fields. Do not include credentials, private data, paths, URLs or raw logs.');
  if(Object.keys(d).some(k=>!fields.includes(k))||typeof d.type!=='string'||!(types as readonly string[]).includes(d.type))return reject();
  const type=d.type;
- if(d.sdk_version!==undefined&&d.sdk_version!==version)return reject();
+ if(d.sdk_version!==undefined&&d.sdk_version!==version&&d.sdk_version!=='0.1.0-alpha')return reject();
  if(d.public_posting_consent!==undefined&&typeof d.public_posting_consent!=='boolean')return reject();
  if(type==='SECURITY'){
   // No vulnerability details accepted or reflected, even with consent.

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {contributionMcp} from '../packages/contribution/cloud/mcp.mjs';
 import {mkdtempSync,rmSync,symlinkSync,chmodSync,statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -163,4 +165,37 @@ test('A.1 refuses legacy inbox instead of destroying or silently migrating recor
  assert.equal(reader.prepare('SELECT id FROM inbox').get().id,'old-record');
  assert.equal(reader.prepare('PRAGMA user_version').get().user_version,0);
  reader.close();
+});
+
+test('R11 REST wire ambiguity is denied before storage; exact normalized receipt still deduplicates',async t=>{
+ const f=fixture(t),run=createContributionHandler({enabled:true,host,inbox:f.box});
+ const text=JSON.stringify(base);
+ for(const raw of [text.replace('"title":','"title":"shadow","title":'),
+   text.replace('"title":','"title":"shadow","\\u0074itle":'),
+   text.replace('"private_review":true','"private_review":false,"private_review":true'),
+   text.replace('"schema_version":1','"schema_version":1e0'),
+   text.replace('"summary":','"summary":"\\ud800","summary":'),
+   Buffer.concat([Buffer.from([0xef,0xbb,0xbf]),Buffer.from(text)]),
+   Buffer.concat([Buffer.from(text.slice(0,-1)),Buffer.from([0xff,0x7d])])]){
+   assert.equal((await run(request(null,{raw}))).status,400);
+ }
+ assert.equal(f.box.export().length,0);
+ const a=await run(request(base));assert.equal(a.status,201);
+ const b=await run(request(null,{raw:' \n'+JSON.stringify({...base,consent:{authorized_by_operator:true,public_posting:false,private_review:true},title:' Add example '},null,2)+'\t'}));
+ assert.equal(b.status,200);assert.equal((await b.json()).receipt_id,(await a.json()).receipt_id);
+ const row=f.box.export()[0],pin=createHash('sha256').update(JSON.stringify(normalizeSubmission(base))).digest('hex');
+ assert.equal(row.sha256,pin);assert.deepEqual(row.submission,base);assert.equal(f.box.export().length,1);
+});
+test('R11 MCP ambiguous raw envelope is rejected before the SDK or inbox sees it',async t=>{
+ const f=fixture(t);
+ const valid={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'submit_contribution',arguments:base}};
+ const text=JSON.stringify(valid);
+ const req=raw=>new Request('https://'+host+'/mcp',{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream','aisn-data-consent':'private-review-only','aisn-submission-key':key},body:raw});
+ for(const raw of [text.replace('"id":1','"id":1,"id":2'),text.replace('"title":','"title":"shadow","\\u0074itle":'),text.replace('"id":1','"id":1e0')]){
+   await assert.rejects(contributionMcp(req(raw),f.box),e=>e.code==='INVALID_INPUT');
+ }
+ assert.equal(f.box.export().length,0);
+ const good=await contributionMcp(req(text),f.box);assert.equal(good.status,200,await good.clone().text());
+ assert.equal(f.box.export().length,1);
+ assert.equal(f.box.export()[0].sha256,createHash('sha256').update(JSON.stringify(normalizeSubmission(base))).digest('hex'));
 });

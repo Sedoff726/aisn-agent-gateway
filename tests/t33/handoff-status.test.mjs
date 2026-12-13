@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const s=JSON.parse(readFileSync(new URL("../../docs/t33/B6_QUALIFICATION_STATUS.json",import.meta.url),"utf8"));
+test("B6 records owner evidence and distinguishes integration, authority and qualification",()=>{
+ assert.equal(s.schema,"aisn-t33b-handoff-status-v1");
+ assert.equal(s.source,"OWNER_CONSOLE_REPORTED_SYNTHETIC_LAB");
+ assert.equal(s.candidate,"EVIDENCE_HANDOFF_ONLY");
+ assert.equal(s.integrated.normal.anchors,13);
+ assert.deepEqual(s.integrated.normal.comparisons,["MATCH","MATCH"]);
+ assert.equal(s.integrated.conflict.anchors,8);
+ assert.deepEqual(s.integrated.conflict.comparisons,["CONFLICT"]);
+ assert.notEqual(s.integrated.normal.checkpoint,s.integrated.conflict.checkpoint);
+ for(const x of [s.integrated.normal.checkpoint,s.integrated.conflict.checkpoint])assert.match(x,/^[a-f0-9]{64}$/);
+ assert.equal(s.integrated.checkpoint_state,"CURRENT");
+ assert.equal(s.integrated.authority,"UNVERIFIED");
+ assert.equal(s.stages["B5a"],"PROBE_PASS");
+ assert.equal(s.stages["B5b"],"TESTS_PASS");
+ assert.equal(s.integrated.role_count,6);
+});
+test("B6 handoff cannot represent an accepted protected release or silently close known gaps",()=>{
+ assert.deepEqual(Object.keys(s.qualification).sort(),Array.from({length:14},(_,i)=>"Q"+String(i+1).padStart(2,"0")));
+ for(const [q,x] of Object.entries(s.qualification))assert.equal(x,q==="Q12"?"BLOCKED":"PARTIAL");
+ assert.equal(s.host_inventory.status,"BLOCKED_PARENT_POLICY");
+ assert.deepEqual(s.host_inventory.disabled_at_parent,["cpu","io","memory","pids"]);
+ assert.deepEqual(s.host_inventory.missing_controllers,[]);
+ assert.equal(s.host_inventory.delegated_subtree,"NOT_ESTABLISHED");
+ assert.equal(s.host_inventory.rootfs_isolation,"NOT_RUN");
+ assert.equal(s.host_inventory.resource_stress,"NOT_RUN");
+ assert.equal(s.host_inventory.host_policy_changes,0);
+ assert.equal(s.full_qualification,"NOT_RUN");
+ assert.equal(s.protected_gate,"BLOCKED_OR_INCOMPLETE");
+ assert.ok(s.open_defects.some(d=>d.id==="B5b-F01"&&d.state==="OPEN"));
+ assert.equal(s.production_operations,0);
+ for(const field of ["production_release_authorized","t4_authority_authorized","portability_qualified"])assert.equal(s[field],false);
+});

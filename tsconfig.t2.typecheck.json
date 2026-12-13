@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "#aisn/ams": ["./packages/ams/src/index.ts"],
+      "#aisn/ams-object-boundary": ["./packages/ams/src/object-boundary.ts"],
+      "#aisn/core": ["./packages/core/src/index.ts"],
+      "#aisn/sdk": ["./packages/sdk/src/index.ts"]
+    }
+  },
+  "include": ["packages/core/src/**/*.ts", "packages/modules/*/src/**/*.ts"]
+}

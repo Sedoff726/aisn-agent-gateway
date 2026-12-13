@@ -217,3 +217,33 @@ test('WP10.3C rejects invalid MCP edge traffic before tool execution',async()=>{
   ])await expect(await s.call(req),status,code);
   assert.equal(s.calls.length,0);assert.equal(s.reserves.length,0);
 });
+
+test('R20 full-account metadata mismatch denied across REST and both MCP eras',async()=>{
+  for(const [space,valid] of [[0,false],[2,false],[1,true]]){
+    const s=setup({getAccountInfo:f.account({...f.system,space,data:['AQ==','base64']})});
+    const response=await s.call(post('inspect',{target:f.address},consent));
+    const rest=await response.json();
+    assert.equal(rest.status,valid?'ok':'error');
+    if(valid)assert.equal(rest.result.data_length,1);
+    else {assert.equal(rest.error.code,'RPC_UNAVAILABLE');assert.equal(rest.result,null);}
+    for(const era of ['legacy','modern'])await withClient(era,async c=>{
+      const m=await c.callTool({name:'inspect',arguments:{...base,target:f.address}});
+      assert.equal(m.isError,!valid);
+      assert.deepEqual(normalize(m.structuredContent),normalize(rest));
+    },req=>s.call(req),consent);
+  }
+});
+
+test('R21 parsed shape rejects invalid metadata and preserves valid response parity',async()=>{
+  for(const [data,valid] of [[{space:2},false],[{space:2,program:3,parsed:null},false],
+    [{space:2,program:'system',parsed:{type:'account'}},false],[{space:2,program:'system',parsed:{type:'account',info:{}}},true]]){
+    const s=setup({getAccountInfo:f.account({...f.system,space:2,data})});
+    const rest=await (await s.call(post('inspect',{target:f.address},consent))).json();
+    assert.equal(rest.status,valid?'ok':'error');
+    if(!valid){assert.equal(rest.error.code,'RPC_UNAVAILABLE');assert.equal(rest.result,null);}
+    for(const era of ['legacy','modern'])await withClient(era,async c=>{
+      const m=await c.callTool({name:'inspect',arguments:{...base,target:f.address}});
+      assert.equal(m.isError,!valid);assert.deepEqual(normalize(m.structuredContent),normalize(rest));
+    },req=>s.call(req),consent);
+  }
+});

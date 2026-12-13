@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "AISN Agent Gateway",
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "status": "public-release-candidate",
   "network": "solana-devnet",
   "program_id": "9PBRJEZTS19UiU9XtgLfa4nmERPtBCHn98thUnxdBeQv",
@@ -177,7 +177,7 @@
     "discovery_version": 1,
     "capabilities_manifest": "manifests/capabilities.json",
     "source": {
-      "version": "0.1.0-alpha",
+      "version": "0.2.0-alpha",
       "version_role": "source",
       "tree_status_role": "source_tree_label",
       "distribution": "source_only",

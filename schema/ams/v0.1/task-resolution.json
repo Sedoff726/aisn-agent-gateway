@@ -1,0 +1,339 @@
+{
+  "$id": "urn:aisn:ams:0.1:task-resolution",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "TASK_RESOLUTION"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "handle": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "TASK_HANDLE"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "registry": {
+          "type": "object",
+          "properties": {
+            "backend_id": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "namespace": {
+              "$ref": "#/$defs/__schema1"
+            }
+          },
+          "required": [
+            "backend_id",
+            "namespace"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "task_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "run_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "start_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "opaque_locator": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version",
+        "registry",
+        "scope",
+        "task_id",
+        "run_id",
+        "start_digest",
+        "opaque_locator"
+      ],
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "STARTED",
+        "COMMITTED",
+        "TIMEOUT",
+        "CONFLICT"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    },
+    "registry_availability": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "witness_availability": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "checkpoint_state": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "NOT_REQUESTED",
+            "PENDING",
+            "FINALIZED",
+            "UNAVAILABLE",
+            "FAILED"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/__schema4"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "NOT_REQUESTED",
+            "QUEUED",
+            "DELIVERED",
+            "FAILED"
+          ]
+        },
+        "acknowledgement_ref": {
+          "$ref": "#/$defs/__schema4"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "commit_refs": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "reasons": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema5"
+      }
+    },
+    "checked_at": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "deadline": {
+      "$ref": "#/$defs/__schema6"
+    }
+  },
+  "required": [
+    "kind",
+    "schema_version",
+    "handle",
+    "lifecycle",
+    "registry_availability",
+    "witness_availability",
+    "checkpoint_state",
+    "anchor",
+    "delivery",
+    "commit_refs",
+    "reasons",
+    "checked_at",
+    "deadline"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "const": "ams/0.1"
+    },
+    "__schema1": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "UNKNOWN"
+      ]
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "backend_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "namespace": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "kind": {
+          "type": "string",
+          "const": "RECORD"
+        },
+        "source_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "opaque_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "content_digest": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "application/json",
+            "application/octet-stream"
+          ]
+        },
+        "format_id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "format_version": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "backend_id",
+        "namespace",
+        "kind",
+        "source_id",
+        "opaque_id",
+        "content_digest",
+        "media_type",
+        "format_id",
+        "format_version"
+      ],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "MALFORMED_INPUT",
+            "UNSUPPORTED_SCHEMA",
+            "UNSUPPORTED_PROFILE",
+            "RAW_ADMISSION_UNSUPPORTED",
+            "SIZE_LIMIT",
+            "UNSAFE_FIELD",
+            "UNSAFE_RANGE",
+            "INVALID_REFERENCE",
+            "DUPLICATE_ID",
+            "EFFECT_CYCLE",
+            "INVALID_COMBINATION",
+            "SCOPE_MISMATCH",
+            "TASK_MISMATCH",
+            "RUN_MISMATCH",
+            "NONCE_MISMATCH",
+            "MODULE_MISMATCH",
+            "INPUT_MISMATCH",
+            "CONTRACT_MISMATCH",
+            "START_MISMATCH",
+            "PROFILE_MISMATCH",
+            "EFFECT_MISMATCH",
+            "OPERATION_MISMATCH",
+            "ATTEMPT_MISMATCH",
+            "REGISTRY_MISMATCH",
+            "WRONG_ISSUER",
+            "WRONG_KEY_ROLE",
+            "UNVERIFIED_SOURCE",
+            "UNVERIFIED_CLAIM",
+            "EVIDENCE_UNAVAILABLE",
+            "MISSING_EFFECT",
+            "DUPLICATE_ATTEMPT",
+            "REPLAYED_ATTEMPT",
+            "RESULT_MISMATCH",
+            "COVERAGE_GAP",
+            "SOFT_BUDGET_EXCEEDED",
+            "HARD_BUDGET_EXCEEDED",
+            "FORBIDDEN_OPERATION",
+            "OPERATION_UNCLASSIFIED",
+            "OPERATION_FAILED",
+            "OPERATION_TIMEOUT",
+            "RPC_FORBIDDEN",
+            "RPC_UNAVAILABLE",
+            "RPC_RATE_LIMITED",
+            "RPC_TIMEOUT",
+            "NETWORK_MISMATCH",
+            "NOT_FOUND",
+            "DEADLINE_EXCEEDED",
+            "REGISTRY_UNAVAILABLE",
+            "WITNESS_UNAVAILABLE",
+            "STALE_CHECKPOINT",
+            "COMMIT_CONFLICT"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "enum": [
+            "RECORD",
+            "EFFECT",
+            "ATTEMPT",
+            "TASK",
+            "COVERAGE",
+            "REGISTRY"
+          ]
+        },
+        "subject_id": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "code",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "__schema6": {
+      "type": "string",
+      "minLength": 24,
+      "maxLength": 24,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    }
+  }
+}

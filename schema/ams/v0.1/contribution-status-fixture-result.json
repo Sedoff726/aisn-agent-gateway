@@ -1,0 +1,165 @@
+{
+  "$id": "urn:aisn:ams:0.1:contribution-status-fixture-result",
+  "$comment": "ams/0.1 structural schema. See docs/ams/SPEC.md for semantic validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "receipt_id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "fixture_digest": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "report_schema_version": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "review_status": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "reported_updated_at": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "reported_published": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "reported_applied": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "reported_next_action": {
+      "$ref": "#/$defs/__schema7"
+    },
+    "publication_authorized": {
+      "$ref": "#/$defs/__schema8"
+    },
+    "publication_verified": {
+      "$ref": "#/$defs/__schema9"
+    },
+    "remote_authenticated": {
+      "$ref": "#/$defs/__schema10"
+    },
+    "hint_authority": {
+      "$ref": "#/$defs/__schema11"
+    },
+    "evidence_mode": {
+      "$ref": "#/$defs/__schema12"
+    },
+    "simulated_http_calls": {
+      "$ref": "#/$defs/__schema13"
+    },
+    "external_http_calls": {
+      "$ref": "#/$defs/__schema14"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "fixture_digest",
+    "report_schema_version",
+    "review_status",
+    "reported_updated_at",
+    "reported_published",
+    "reported_applied",
+    "reported_next_action",
+    "publication_authorized",
+    "publication_verified",
+    "remote_authenticated",
+    "hint_authority",
+    "evidence_mode",
+    "simulated_http_calls",
+    "external_http_calls"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "__schema2": {
+      "type": "number",
+      "const": 1
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "received",
+        "quarantined",
+        "reviewing",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "__schema4": {
+      "type": "string",
+      "minLength": 24,
+      "maxLength": 24,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "__schema5": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "__schema6": {
+      "type": "boolean",
+      "const": false
+    },
+    "__schema7": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "await_owner_review",
+            "no_further_action",
+            "publication_unavailable",
+            "review_optional_publication_consent",
+            "await_owner_plan",
+            "review_and_confirm_plan",
+            "await_owner_dispatch",
+            "publication_consent_withdrawn",
+            "publication_outcome_unknown",
+            "draft_verified"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema8": {
+      "type": "boolean",
+      "const": false
+    },
+    "__schema9": {
+      "type": "boolean",
+      "const": false
+    },
+    "__schema10": {
+      "type": "boolean",
+      "const": false
+    },
+    "__schema11": {
+      "type": "string",
+      "const": "ADVISORY_ONLY"
+    },
+    "__schema12": {
+      "type": "string",
+      "const": "SYNTHETIC_HTTP_FIXTURE"
+    },
+    "__schema13": {
+      "type": "number",
+      "const": 1
+    },
+    "__schema14": {
+      "type": "number",
+      "const": 0
+    }
+  }
+}

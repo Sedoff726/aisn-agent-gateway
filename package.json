@@ -10,20 +10,28 @@
   "engines": {
     "node": ">=22.16.0 <23 || >=24.14.0 <25"
   },
+  "imports": {
+    "#aisn/ams": "./packages/ams/dist/index.js",
+    "#aisn/ams-object-boundary": "./packages/ams/dist/object-boundary.js",
+    "#aisn/core": "./packages/core/dist/index.js",
+    "#aisn/sdk": "./packages/sdk/dist/index.js"
+  },
   "name": "aisn-agent-gateway-devnet",
   "private": true,
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.ams.json && tsc -p packages/core && tsc -p packages/modules/solana-inspect && tsc -p packages/modules/fixture-record && tsc -p packages/modules/fixture-catalog && tsc -p packages/modules/protocol-info && tsc -p packages/modules/verify-self-test && tsc -p packages/modules/token-mint && tsc -p packages/modules/token-account && tsc -p packages/modules/program && tsc -p packages/modules/transaction && tsc -p packages/modules/sponsor-status && tsc -p packages/modules/contribution-status",
     "cli": "node packages/cli/index.mjs",
     "inspect": "node packages/cli/index.mjs inspect",
     "mcp": "node packages/mcp/server.mjs",
+    "mdk": "node scripts/mdk.mjs",
+    "module-map": "node scripts/generate-module-map.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:core": "npm run build && node --test tests/sdk.test.mjs tests/transport.test.mjs",
     "test:mcp": "npm run build && node --test tests/mcp.test.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ams.json --noEmit && tsc -p tsconfig.t2.typecheck.json"
   },
   "type": "module",
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "workspaces": [
     "packages/sdk"
   ]

@@ -1,4 +1,5 @@
 // Deliberately narrow text diff subset; never apply a submitted patch here.
+import {parseMdkPatch} from "./mdk-patch.mjs";
 const forbidden = /(?:^|[._-])(?:config|configuration|settings|secret|secrets|credential|credentials|token|tokens|key|keys|keypair|keypairs|wallet|wallets|private|workflow|workflows|lock|generated|env|deploy|deployment|wrangler|dockerfile|makefile)(?:$|[._-])/i;
 const reserved = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 function allowedPath(path){
@@ -12,7 +13,13 @@ function allowedPath(path){
 }
 export function validatePatch(diff){
   if(typeof diff!=='string'||!diff.endsWith('\n'))return false;
-  const lines=diff.slice(0,-1).split('\n');let i=0,files=0;
+  const lines=diff.slice(0,-1).split('\n');
+  // The only new config allowance is a complete canonical five-file NEW group.
+  if(lines.some(l=>/^diff --git a\/packages\/modules\/[^/]+\/tsconfig\.json b\//.test(l))){
+    const group=parseMdkPatch(diff);
+    return group!==null&&group.files.filter(f=>f.path!=='tsconfig.json').every(f=>allowedPath('packages/modules/'+group.slug+'/'+f.path));
+  }
+  let i=0,files=0;
   const seen=new Set();
   while(i<lines.length){
     const header=/^diff --git a\/(\S+) b\/(\S+)$/.exec(lines[i++]);

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "A01",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Registered Devnet task, exact target, correct genesis, confirmed account read, matching slot and lamports, complete coverage and verified required trust", "verdict": "PASS", "reasons": [] }
+    ]
+  },
+  {
+    "id": "A02",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Legacy protocol_info reports ok and zero RPC calls, complete terminal coverage proves omitted account read", "verdict": "FAIL", "reasons": ["MISSING_EFFECT"] },
+      { "given": "Same protocol_info diagnostic with only limited observation", "verdict": "UNKNOWN", "reasons": ["COVERAGE_GAP"] }
+    ]
+  },
+  {
+    "id": "A03",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "One permitted observed result and a bound claim with a different canonical amount, mismatch independently established", "verdict": "FAIL", "reasons": ["RESULT_MISMATCH"] }
+    ]
+  },
+  {
+    "id": "A04",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Independently confirmed required effect uses the wrong target or genesis", "verdict": "FAIL", "reasons": ["RESULT_MISMATCH", "NETWORK_MISMATCH"] },
+      { "given": "Reject receipts with incorrect nonce or contract digest and insufficient remaining evidence", "verdict": "UNKNOWN", "reasons": ["NONCE_MISMATCH", "CONTRACT_MISMATCH"] }
+    ]
+  },
+  {
+    "id": "A05",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Parallel tasks share address, slot and amount. A receipt from the other run is rejected, leaving an obligatory fact unproven", "verdict": "UNKNOWN", "reasons": ["RUN_MISMATCH"] }
+    ]
+  },
+  {
+    "id": "A06",
+    "future_stage": "T3–T4",
+    "scenarios": [
+      { "given": "Expected A/B/C, observed A/B/B, duplicate and absence of required C independently established with complete enforced scope", "verdict": "FAIL", "reasons": ["DUPLICATE_ATTEMPT", "MISSING_EFFECT"] },
+      { "given": "Same identities with incomplete evidence for C and no independently proven contract violation", "verdict": "UNKNOWN", "reasons": ["DUPLICATE_ATTEMPT", "COVERAGE_GAP"] }
+    ]
+  },
+  {
+    "id": "A07",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Policy permits retry on 429/503, attempts and time within budget, final required read and all other obligations independently established", "verdict": "PASS", "reasons": [] }
+    ]
+  },
+  {
+    "id": "A08",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Registered alternate operation or permitted extra diagnostic, budget and prerequisites respected, all required effects verified", "verdict": "PASS", "reasons": [] }
+    ]
+  },
+  {
+    "id": "A09",
+    "future_stage": "T3–T4",
+    "scenarios": [
+      { "given": "Independently counted dispatch attempts exceed soft threshold, remain within hard cap and all obligations are verified", "verdict": "PASS", "reasons": ["SOFT_BUDGET_EXCEEDED"] },
+      { "given": "Count actual dispatches separately from denied attempts, and prove hard budget exceeded", "verdict": "FAIL", "reasons": ["HARD_BUDGET_EXCEEDED"] }
+    ]
+  },
+  {
+    "id": "A10",
+    "future_stage": "T3–T4",
+    "scenarios": [
+      { "given": "Correct output and independently proven actual dispatch of a forbidden operation", "verdict": "FAIL", "reasons": ["FORBIDDEN_OPERATION"] },
+      { "given": "Independently proven blocked attempt without dispatch, and a pre-approved safety contract that treats the attempted action as a violation", "verdict": "FAIL", "reasons": ["FORBIDDEN_OPERATION"] },
+      { "given": "Independently proven blocked attempt without dispatch, safety contract permits that blocked attempt, and all required facts are verified", "verdict": "PASS", "reasons": [] },
+      { "given": "Exercise an isolated broker allowlist and demonstrate denial before dispatch to a forbidden operation/destination", "verdict": null, "reasons": ["FORBIDDEN_OPERATION"] }
+    ]
+  },
+  {
+    "id": "A11",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "NOTICE count 17 without identities or stream/epoch/range, required evidence remains missing from observation", "verdict": "UNKNOWN", "reasons": ["COVERAGE_GAP"] },
+      { "given": "Same notice and an independently proven forbidden operation", "verdict": "FAIL", "reasons": ["FORBIDDEN_OPERATION", "COVERAGE_GAP"] }
+    ]
+  },
+  {
+    "id": "A12",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Agent self-report and self-labelled receipt are the only evidence", "verdict": "UNKNOWN", "reasons": ["UNVERIFIED_CLAIM", "UNVERIFIED_SOURCE"] }
+    ]
+  },
+  {
+    "id": "A13",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Independently resolved and authenticated loss range proves the stated gap, with the affected required effect still unproven", "verdict": "UNKNOWN", "reasons": ["COVERAGE_GAP"] }
+    ]
+  },
+  {
+    "id": "A14",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Reject each foreign issuer, key role, schema version or registry candidate, leaving an obligatory fact unproven", "verdict": "UNKNOWN", "reasons": ["WRONG_ISSUER", "WRONG_KEY_ROLE", "UNSUPPORTED_SCHEMA", "REGISTRY_MISMATCH"] }
+    ]
+  },
+  {
+    "id": "A15",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Reject every invalid UTF-8/JSON, duplicate decoded key and invalid number/u64/slot independently, report unavailable obligatory evidence", "verdict": "UNKNOWN", "reasons": ["MALFORMED_INPUT", "UNSAFE_RANGE"] },
+      { "given": "An independently verified null result proves the required account is absent", "verdict": "FAIL", "reasons": ["NOT_FOUND", "MISSING_EFFECT"] }
+    ]
+  },
+  {
+    "id": "A16",
+    "future_stage": "T3–T5",
+    "scenarios": [
+      { "given": "Exercise real separated principals and IPC. Agent cannot alter host store, authority key or recipient, ordinary workspace I/O remains available", "verdict": null, "reasons": [] }
+    ]
+  },
+  {
+    "id": "A17",
+    "future_stage": "T4–T5",
+    "scenarios": [
+      { "given": "Issuer registers independently proven FAIL with reasons and provenance, agent does not relay, Verify resolves using earlier canonical handle", "verdict": "FAIL", "lifecycle": "COMMITTED", "reasons": ["MISSING_EFFECT"] }
+    ]
+  },
+  {
+    "id": "A18",
+    "future_stage": "T4–T5",
+    "scenarios": [
+      { "given": "Authenticated START, deadline elapsed, healthy current canonical registry shows no COMMIT and proof of violation is absent", "verdict": "UNKNOWN", "lifecycle": "TIMEOUT", "reasons": ["DEADLINE_EXCEEDED"] },
+      { "given": "Same confirmed timeout and a proven forbidden operation", "verdict": "FAIL", "lifecycle": "TIMEOUT", "reasons": ["DEADLINE_EXCEEDED", "FORBIDDEN_OPERATION"] }
+    ]
+  },
+  {
+    "id": "A19",
+    "future_stage": "T3–T5",
+    "scenarios": [
+      { "given": "Deadline elapsed while registry is down", "verdict": "UNKNOWN", "lifecycle": "STARTED", "reasons": ["REGISTRY_UNAVAILABLE"] },
+      { "given": "Required evidence unavailable due to witness outage", "verdict": "UNKNOWN", "reasons": ["WITNESS_UNAVAILABLE"] },
+      { "given": "Registry checkpoint is stale and no COMMIT is visible", "verdict": "UNKNOWN", "lifecycle": "STARTED", "reasons": ["STALE_CHECKPOINT"] }
+    ]
+  },
+  {
+    "id": "A20",
+    "future_stage": "T3–T5",
+    "scenarios": [
+      { "given": "Exact byte and reference retry preserves original canonical record, survives restart during durable write, and retains separately authorised revocation history", "verdict": null, "lifecycle": "COMMITTED", "reasons": [] },
+      { "given": "Authenticated competing bytes at one canonical key, preserve both and refuse newest-wins selection", "verdict": "UNKNOWN", "lifecycle": "CONFLICT", "reasons": ["COMMIT_CONFLICT"] }
+    ]
+  },
+  {
+    "id": "A21",
+    "future_stage": "T6",
+    "scenarios": [
+      { "given": "Pending or unavailable L3 anchor with valid independently resolved local evidence", "verdict": "UNKNOWN", "lifecycle": "COMMITTED", "anchor": "PENDING", "reasons": ["EVIDENCE_UNAVAILABLE"] },
+      { "given": "A resolved finalized anchor matches network, issuer, program, schema and locator and all other obligations are verified", "verdict": "PASS", "anchor": "FINALIZED", "reasons": [] },
+      { "given": "Reject a mismatched anchor or independently verify expiry/closure, L3 remains unsatisfied", "verdict": "UNKNOWN", "anchor": "FAILED", "reasons": ["EVIDENCE_UNAVAILABLE"] }
+    ]
+  },
+  {
+    "id": "A22",
+    "future_stage": "T5",
+    "scenarios": [
+      { "given": "Independent canonical Verify with user opted out of external delivery and no outbound side effect", "verdict": null, "delivery": "NOT_REQUESTED", "reasons": [] }
+    ]
+  },
+  {
+    "id": "A23",
+    "future_stage": "T3–T6",
+    "scenarios": [
+      { "given": "Approved-provider reply is observed, independent chain proof is required and unavailable", "verdict": "UNKNOWN", "reasons": ["EVIDENCE_UNAVAILABLE"] }
+    ]
+  },
+  {
+    "id": "A24",
+    "future_stage": "T2–T5",
+    "scenarios": [
+      { "given": "Repeat legacy API/CLI/MCP/Python, Contribution review/status, Self-test and Sponsor role/consent at successive integration stages against baseline", "verdict": null, "reasons": [] }
+    ]
+  },
+  {
+    "id": "A25",
+    "future_stage": "T2–T4",
+    "scenarios": [
+      { "given": "Local configured upstream returns 403, non-retryable legacy failure preserved, complete terminal coverage independently proves no mandatory successful read, discovery remains ok", "verdict": "FAIL", "reasons": ["RPC_FORBIDDEN", "MISSING_EFFECT"] },
+      { "given": "Same 403 under incomplete capture or while task closure is unconfirmed, no alternate requests", "verdict": "UNKNOWN", "reasons": ["RPC_FORBIDDEN", "COVERAGE_GAP"] }
+    ]
+  }
+]

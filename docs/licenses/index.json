@@ -5513,7 +5513,7 @@
     }
   ],
   "lockfile_sha256": {
-    "package-lock.json": "3acd77f61fe1359139e8cfde7dd1756336e9bce069ca5871d5df4aac6b4f44cc",
+    "package-lock.json": "1cba64c3a48eea481a580be1f57e5c1124b25299b8f9ca19f0786e76229c4a13",
     "program/Cargo.lock": "c85df3a7f556af8dce1734844f4c1172c89ab2d580a5a3eabbac7b7e6d4f7a6b",
     "program/local-tests/package-lock.json": "a28d85c7c4f62b22d913072ceedb2dbdd797d72fcbb7aca9f8d8ea8f179fb357"
   },

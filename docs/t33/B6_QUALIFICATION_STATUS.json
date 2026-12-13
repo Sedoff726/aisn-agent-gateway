@@ -1,0 +1,89 @@
+{
+  "schema": "aisn-t33b-handoff-status-v1",
+  "as_of": "2026-12-10",
+  "baseline": {
+    "head": "e869612b2b7aef39f859da01816db0c25ec81a0a",
+    "composite": "5ac78272a42a9d79a74d27255dc6ae948975cb57",
+    "changed_paths": 95
+  },
+  "source": "OWNER_CONSOLE_REPORTED_SYNTHETIC_LAB",
+  "candidate": "EVIDENCE_HANDOFF_ONLY",
+  "stages": {
+    "B2.1": "PROBE_PASS_WITH_L4_BLOCKED",
+    "B3.1": "TESTS_PASS",
+    "B3.2": "TESTS_PASS",
+    "B3.3a": "PROBE_PASS",
+    "B3.3b": "TESTS_PASS",
+    "B4a": "TESTS_PASS",
+    "B4b": "PROBE_PASS",
+    "B5a": "PROBE_PASS",
+    "B5b": "TESTS_PASS"
+  },
+  "integrated": {
+    "normal": {
+      "anchors": 13,
+      "comparisons": [
+        "MATCH",
+        "MATCH"
+      ],
+      "checkpoint": "2a4c2762cd04766a0dd9e48a6d82ecd6d7ad1f26aecd5c27dd204e95618e9809"
+    },
+    "conflict": {
+      "anchors": 8,
+      "comparisons": [
+        "CONFLICT"
+      ],
+      "checkpoint": "948cc1930c1a0aaa1459df80d4edaec2c8b35f2659ae70d8f5d08406581f7d0e"
+    },
+    "checkpoint_state": "CURRENT",
+    "authority": "UNVERIFIED",
+    "core_admission": "PASS",
+    "actual_http": "PASS",
+    "role_count": 6,
+    "cleanup_ok": true,
+    "host_routes_unchanged": true
+  },
+  "host_inventory": {
+    "status": "BLOCKED_PARENT_POLICY",
+    "disabled_at_parent": [
+      "cpu",
+      "io",
+      "memory",
+      "pids"
+    ],
+    "missing_controllers": [],
+    "delegated_subtree": "NOT_ESTABLISHED",
+    "rootfs_isolation": "NOT_RUN",
+    "resource_stress": "NOT_RUN",
+    "host_policy_changes": 0
+  },
+  "qualification": {
+    "Q01": "PARTIAL",
+    "Q02": "PARTIAL",
+    "Q03": "PARTIAL",
+    "Q04": "PARTIAL",
+    "Q05": "PARTIAL",
+    "Q06": "PARTIAL",
+    "Q07": "PARTIAL",
+    "Q08": "PARTIAL",
+    "Q09": "PARTIAL",
+    "Q10": "PARTIAL",
+    "Q11": "PARTIAL",
+    "Q12": "BLOCKED",
+    "Q13": "PARTIAL",
+    "Q14": "PARTIAL"
+  },
+  "full_qualification": "NOT_RUN",
+  "protected_gate": "BLOCKED_OR_INCOMPLETE",
+  "open_defects": [
+    {
+      "id": "B5b-F01",
+      "state": "OPEN",
+      "scope": "late observation after terminal REVOKE; holder rejects anchor; no incorrect checkpoint"
+    }
+  ],
+  "production_operations": 0,
+  "production_release_authorized": false,
+  "t4_authority_authorized": false,
+  "portability_qualified": false
+}
