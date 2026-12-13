@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "AISN Agent Gateway",
   "version": "0.2.0-alpha",
-  "status": "public-release-candidate",
+  "status": "source-alpha",
   "network": "solana-devnet",
   "program_id": "9PBRJEZTS19UiU9XtgLfa4nmERPtBCHn98thUnxdBeQv",
   "authentication": {
@@ -124,8 +124,7 @@
     "automatic_application": false,
     "automatic_publication": false,
     "live_state": "unknown",
-    "hosted_controlled_verified_utc": "2026-12-05",
-    "availability_semantics": "recorded_controlled_pilot_not_live_attestation",
+    "availability_semantics": "configured_route_not_live_status",
     "documentation": "docs/wp10-4c3-public-contributions.md",
     "local_client": "packages/contribution/client.mjs",
     "conditional_tools": [

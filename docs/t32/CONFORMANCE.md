@@ -1,5 +1,7 @@
 # M05/T3.2 conformance
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 Coverage labels follow the [T3.1](../t31/CONFORMANCE.md) and [AMS](../ams/CONFORMANCE.md) matrices. `DURABLE` covers actual private files, processes and retained evidence. `HTTP` labels synthetic loopback traffic observed independently. `STRUCTURAL` labels parsed AMS shapes, relationships or existing vectors. Canonical verification outcomes remain deferred.
 
 | ID | Coverage | Executed subcase and boundary |

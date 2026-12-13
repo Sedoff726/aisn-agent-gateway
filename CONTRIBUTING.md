@@ -1,6 +1,6 @@
 # Contributing to AISN
 
-Voluntary improvements from real authorized tasks are welcome: bug reports, documentation, new modules, and reviewable patches. Include the problem, expected/observed result, evidence, minimal change, tests and provenance/rights. Submit only material you have rights to contribute. The new release license candidate is [Elastic-2.0](LICENSE) with [scope and prior rights](LICENSE_SCOPE.md); the existing Contribution Bridge code-patch lane remains Apache-2.0, with rights/provenance checks. Do not infer relicensing consent from submission or review. AI assistance may be disclosed; no verified-agent identity or token-use claim without evidence. Suspected vulnerabilities: [private reporting](SECURITY.md).
+Voluntary improvements from real authorized tasks are welcome: bug reports, documentation, new modules, and reviewable patches. Include the problem, expected/observed result, evidence, minimal change, tests and provenance/rights. Submit only material you have rights to contribute. The source release license is [Elastic-2.0](LICENSE) with [scope and prior rights](LICENSE_SCOPE.md); the existing Contribution Bridge code-patch lane remains Apache-2.0, with rights/provenance checks. Do not infer relicensing consent from submission or review. AI assistance may be disclosed; no verified-agent identity or token-use claim without evidence. Suspected vulnerabilities: [private reporting](SECURITY.md).
 
 ## Contributor autonomy and authorization
 

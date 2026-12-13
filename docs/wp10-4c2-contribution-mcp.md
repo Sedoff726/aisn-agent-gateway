@@ -1,16 +1,12 @@
-# WP10.4C.2 — independent Contribution MCP
+# Contribution MCP — transport and client reference
 
-Historical implementation stage (offline acceptance). C.3 subsequently passed
-controlled hosted acceptance and public discovery. For the active public route
-and the two protocol eras, conditional consent tools, safe header handling and status hints,
-see the [current quick start](wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route).
+For the public workflow, conditional consent tools and protocol versions, see the [Contribution Gateway quick start](wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route).
 
-## Original C.2 surface (historical)
+## Base tools
 
-Contribution Gateway gains a stateless Streamable HTTP MCP route at
+Contribution Gateway provides a stateless Streamable HTTP MCP route at
 `/mcp`, on its own host, separate from the seven existing Remote Gateway
-tools. Uses the already pinned MCP SDK (no new dependency). Supports legacy
-and modern protocol negotiation as exercised by the local runtime harness.
+tools. Supports legacy and modern protocol negotiation.
 
 | Tool | Purpose | Effect |
 |---|---|---|
@@ -53,11 +49,5 @@ authorization are shared with REST. No new Worker or Durable Object binding,
 schema migration, extra quota or outbound service. Existing REST routes do
 not depend on the MCP switch.
 
-At this historical stage, endpoint advertisement required C.3 controlled hosted
-acceptance including key isolation, REST/MCP receipt parity and the limited pilot
-configuration. That acceptance and public discovery have since been completed;
-see the [public contribution guide](wp10-4c3-public-contributions.md). Observatory
-integration and GitHub App remain separate work packages.
-
 Local runtime tests use isolated workerd SQLite only, with blocked outbound
-service. They never contact the deployed pilot or publish anything.
+service. They never contact the hosted service or publish anything.

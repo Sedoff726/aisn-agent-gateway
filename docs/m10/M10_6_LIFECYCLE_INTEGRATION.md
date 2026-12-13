@@ -2,9 +2,9 @@
 
 This integration harness joins implemented M10.1–M10.5 paths. It is not
 a generic external-code runner, a new production endpoint, or protected
-qualification. The existing public Alpha remains unchanged.
+qualification. It does not modify hosted services.
 
-From a trusted built AISN Next checkout with locked dependencies:
+From a trusted built AISN checkout with locked dependencies:
 
     node scripts/m10-integration.mjs --check
     node scripts/m10-integration.mjs --run

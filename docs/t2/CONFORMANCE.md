@@ -1,5 +1,7 @@
 # M03/T2 local conformance
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 Run `npm run build && node --test tests/core-inspector.test.mjs` to execute T2-01 through T2-13. `npm test` also includes the accepted M02 suite. The 25 IDs use the existing AMS outcome vectors. T2 evidence is fixture-layer only.
 
 | ID | Coverage | Check and remaining boundary |

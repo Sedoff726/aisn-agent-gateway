@@ -1,5 +1,7 @@
 # M04/T3.1 conformance
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 The scenario IDs follow the implementation blueprint and [M02 conformance](../ams/CONFORMANCE.md). `HTTP` labels independently tested loopback observations. `LOCAL` labels executed application, IPC or regression cases. `VECTOR` labels an existing AMS structural check. The tests produce execution diagnostics and `UNVERIFIED` candidates. Canonical verdicts and protected evidence remain future work.
 
 | ID | Coverage | Executed behavior and remaining check |

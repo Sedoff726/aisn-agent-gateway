@@ -1,4 +1,4 @@
-# WP04 Bootstrap — local operator CLI (candidate)
+# Local wallet and funding setup
 
 Run from the installed repository on Linux/WSL. No new npm dependencies: wallet creation uses Node's Ed25519 crypto. Node 22.16+ (22.x) or 24.14+ (24.x) is the accepted baseline. The launcher is not globally installed and needs no root. The full Gateway still requires its existing build and MCP dependencies; bootstrap itself does not need Solana CLI, Rust or Web3.js. Other OS/runtime compatibility is not accepted yet.
 

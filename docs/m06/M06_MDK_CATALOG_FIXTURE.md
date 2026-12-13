@@ -1,6 +1,6 @@
-# M06.3a — MDK reference fixture and additive AMS profile
+# MDK catalog reference fixture and AMS profile
 
-Private candidate. M06.2 owner WSL acceptance reported `M06.2 TESTS PASS; protected qualification NOT_RUN; authority UNVERIFIED`. This slice proves actual independent module/profile onboarding before adding scaffold automation in M06.3b.
+This fixture demonstrates independent module/profile onboarding. It is local and synthetic.
 
 ## Reference module
 

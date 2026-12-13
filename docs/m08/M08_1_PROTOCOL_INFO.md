@@ -1,7 +1,6 @@
 # M08.1 — Offline protocol metadata adapter
 
-Private candidate, based on accepted M06.5. The first existing legacy operation now runs
-via AMS and the approved local Core registry: `protocol.metadata.info`, profile
+The existing legacy operation runs locally via AMS and the approved local Core registry: `protocol.metadata.info`, profile
 `protocol-metadata/0.1`, input `{"network":"solana-devnet"}`.
 
 The adapter calls the actual SDK `Gateway.run("protocol_info", ...)` with a fixed unconfigured
@@ -30,4 +29,4 @@ authorization. Reproduce from checkout root using existing pinned dependencies:
     node scripts/reference-vertical.mjs --run
     node --test tests/protocol-info-module.test.mjs
 
-Next: separately scoped fixture-only `verify_self_test`; no live RPC or write privileges.
+See [module integration](M08_6_INTEGRATION.md) for other local reference profiles.

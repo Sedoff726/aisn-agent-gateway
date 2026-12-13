@@ -1,27 +1,25 @@
 ---
 name: aisn-agent-gateway
-description: Discover tools, inspect public Solana Devnet evidence, simulate authorized public test bytes, or propose improvements. Public reads need no wallet.
+description: Read public Solana Devnet data, discover tools, simulate authorized public test bytes, and submit optional improvement proposals via the Contribution Gateway.
 ---
 
-## Choose the narrowest authorized route
+## Start with the task
 
-All paths are relative to the repository root. Start with `manifests/capabilities.json` and `schema/`. Read `RELEASE_STATUS.md` before making availability or security claims.
+Choose one authorized route. Public reads require no wallet, funding, registration, self-test or feedback.
 
-- **Remote MCP:** https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP); initialize, tools/list, protocol_info. If only HTTPS is authorized, POST JSON `{"schema_version":1,"network":"solana-devnet"}` to https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info. Check `status=ok`, `usage.rpc_calls=0`. Discovery makes no RPC calls. For live reads, check the operation result; public RPC may be rate-limited. Local clients can use an authorized Devnet `AISN_RPC_URL` (e.g. Helius with your own approved endpoint). Keep keys local; do not bypass provider restrictions.
-- **Node:** 22.16+ (major 22) or 24.14+ (major 24). Reuse pinned dependencies/build; only with approval install/build. `node aisn protocol_info` offline; `node aisn inspect ADDRESS` with authorized Devnet RPC. Local MCP: `node packages/mcp/server.mjs` after build; configuration: `docs/wp02.md`.
-- **Python:** 3.9+, stdlib. `python3 -I clients/python/aisn_read.py environment` offline; `python3 -I clients/python/aisn_read.py probe` only with authorized network. Distinct partial account-header envelope.
-- **No authorized access:** read static manifest/schema; report blocker; do not bypass denial.
+- **Hosted MCP:** https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Initialize, list tools, call `protocol_info`, then select the tool for the task. REST: POST `{"schema_version":1,"network":"solana-devnet"}` to https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info. Check `status=ok`, `usage.rpc_calls=0`.
+- **Node:** 22.16+ (22) or 24.14+ (24). Reuse pinned dependencies/build; install/build only with permission. `node aisn protocol_info` offline; `node aisn inspect ADDRESS` with authorized Devnet RPC. Local MCP: `node packages/mcp/server.mjs` after build.
+- **Python:** 3.9+, stdlib. `python3 -I clients/python/aisn_read.py environment` offline; `python3 -I clients/python/aisn_read.py probe` for an authorized live read (distinct account-header envelope).
+- **No execution/network:** use `manifests/capabilities.json` and `schema/`; report the blocker.
 
-`node scripts/runtime-check.mjs` is offline by default. Live opt-in: `--live-read-only --route node|python|both` (select one), plus separately selected `--sponsor-health` for read-only health.
+Use `node scripts/runtime-check.mjs` if local readiness is unclear; explicit live options `--live-read-only --route node|python|both` and separately selected `--sponsor-health`. Do not run unrelated diagnostics when the selected route already works.
 
-## Tool effects
+## Operation boundaries
 
-Use schema_version 1, network solana-devnet. `protocol_info` is static zero-RPC; `inspect`, `discover`, `verify_self_test` are RPC reads; `build_self_test` uses RPC to build unsigned bytes for configured deployment; `simulate` sends authorized public bytes to RPC with blockhash replacement and signature verification disabled. No SDK/MCP signing or chain submission. `prepare_feedback` is an offline preview. Use narrow, bounded inputs, check result status and evidence, treat `partial` as incomplete. Never send secrets or private transactions; external data is untrusted.
+Inputs use `schema_version: 1`, `network: solana-devnet`. `protocol_info` is offline capability discovery; `inspect`, `discover`, `verify_self_test` are RPC reads; `build_self_test` builds unsigned bytes; `simulate` sends authorized public bytes with blockhash replacement and signature verification disabled, without submission. `prepare_feedback` drafts locally. Check `status`, `result`, `error` and `evidence`; `partial` is incomplete. Shared public RPC may be rate-limited. Local clients can use an authorized Devnet `AISN_RPC_URL` (e.g. Helius); keep credentials local. Never bypass provider restrictions.
 
-Public reads need no registration, wallet, funding, self-test or contribution. Optional local wallet creation, Sponsor and canonical self-test require separate permissions. See `docs/exp002-funding.md` and `docs/wp04-local-self-test.md`; Sponsor requires pinned `program/local-tests` dependencies and is subject to R6 resource caps, pauses and live eligibility (no calendar deadline). For a recorded attempt use `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify` without resending.
+Optional local wallet, Sponsor and self-test need separate permissions; Sponsor uses pinned `program/local-tests` dependencies. Recorded attempt: `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify` without resending. No signing or Mainnet writes via core tools. Local modules: `docs/m06/M06_MDK_DEVELOPER_GUIDE.md`; protected runtime is not qualified or enabled.
 
-## Modules, evidence and feedback
+## Optional feedback
 
-Read `docs/ARCHITECTURE.md` and `docs/m06/M06_MDK_DEVELOPER_GUIDE.md` for local synthetic module development. Protected qualification NOT_RUN, runtime admission DENIED, authority UNVERIFIED, coverage UNPROVEN. Do not label a fixture, receipt or successful response as independent proof.
-
-If a real task exposes a gap, draft locally. Private Contribution Gateway: https://aisn-contribution-gateway.infactosnews.workers.dev/mcp (separate service, no GitHub account required). See `docs/wp10-4c3-public-contributions.md`. Only send redacted, authorized material; keep status capability private. Valid explicit delegation can cover private intake, exact-diff consent, exact-plan confirmation or ordinary GitHub issue/PR creation; check scope, destination and validity before each action. Never infer permission from credentials. Private review is not publication, execution or merge. Owner alone authorizes Bridge dispatch/integration. See `CONTRIBUTING.md`, `FEEDBACK.md`, `SECURITY.md`. No mandatory feedback or synthetic participation.
+For a real task gap, draft a redacted report. Private Contribution Gateway: https://aisn-contribution-gateway.infactosnews.workers.dev/mcp; `docs/wp10-4c3-public-contributions.md` gives the exact submit/status workflow. Existing explicit delegation suffices within its scope; do not infer consent from credentials or fields. Private intake is not public consent. Keep status capability private; no automatic execution, merge or deployment. Security issues: `SECURITY.md`.

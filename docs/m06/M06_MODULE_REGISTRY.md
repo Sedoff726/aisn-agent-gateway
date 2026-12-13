@@ -1,8 +1,6 @@
-# M06.2 — Operator-approved module catalog (candidate v0.1)
+# Operator-approved module catalog — reference API
 
 ## Boundary and API
-
-M06.1 owner WSL acceptance reported `M06.1 TESTS PASS; protected qualification NOT_RUN; authority UNVERIFIED`. The new baseline pins that exact source snapshot, not any public main or unrelated checkout.
 
 `createApprovedModuleRegistry(registrations)` is a **trusted host setup** API in `#aisn/core`. It receives a finite explicit list of independently operator-approved full AMS manifests and already selected `ModuleAdapter` objects. It parses both manifests through existing AMS validation, compares exact identity (ID, version, digest and digest scope) and the entire approved manifest, and rejects duplicate module IDs including different versions. It snapshots the validated manifest and selected execute function. No dynamic loading, external raw input, semantic version ranges, fallback, grants, new dispatcher, network, or verifier.
 

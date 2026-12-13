@@ -1,6 +1,6 @@
-# EXP-002 — permanent resource-bounded Devnet funding
+# Devnet Sponsor — optional funding
 
-**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. A finite pool is not a faucet guarantee. R5 removes the calendar deadline (manifest `stopAt: 0`, on-chain expiry zero) while keeping finite resource limits. R6 allows operator-authorized atomic vault replenishment and funded cap extension without resetting issuance history. No automatic replenishment or unlimited supply. Demand can inform future Funding Harvester development; no future supply, grant or Harvester availability is promised.
+**Solana Devnet only.** No real assets, paid signup, payment, proof-of-work or mainnet support. No requirement to use funding for read-only tasks. The request is optional and requires operator approval. Funding is subject to eligibility, resource caps, pauses and service availability. No calendar deadline is specified by the pinned policy; no automatic replenishment or unlimited supply.
 
 ## Agent quick start
 
@@ -41,10 +41,10 @@ This is optional, not a condition of the grant. No external report or self-test 
 - Grant: 10,000,000 lamports (0.01 test SOL); one per eligible wallet; global daily cap 1 test SOL (at most 100 new grants per UTC day); cumulative cap is on-chain and can be increased only by an authorized, funded top-up; reserve floor 0.02 test SOL plus rent.
 - Separate fee/rent expense wallets and additional hosted request limits may reduce availability. No calendar deadline; funding can still be paused, exhausted or unavailable.
 - No direct transfer from the vault or unlimited sponsor signing. The upgradeable Treasury program enforces its state; the hosted signer is an operator-controlled admission/fee service, not a decentralized coordinator.
-- Verify public availability from health endpoint. A configured/controlled service is not a public launch.
+- Check the health endpoint and the actual operation result.
 
-## Evidence and limitations
+## Source and verification
 
-Controlled Devnet grant and later independently signed SELF_TEST finalized; no external or AI identity proof. This experiment tests discovery and use of a resource by external participants, not perpetual replenishment, proof-of-work or AI identity. Wallet activity is not proof that a human or AI operated it. No promise of uninterrupted hosting or free RPC. Funding is not automatic in the SDK/MCP.
+Funding is not automatic in the SDK/MCP. For the historical acceptance record see [release evidence](../RELEASE_STATUS.md).
 
 The Treasury source and lockfile are under [program/treasury](../program/treasury/). Deployed ELF SHA256 and public addresses are pinned; no binaries, hosted signer keys, private observation records, private configs or software from the operator infrastructure are distributed. The source is experimental; see repository license and SECURITY.md.

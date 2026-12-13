@@ -1,16 +1,12 @@
-# OBS-01B/T1 — server-side telemetry envelope (candidate)
-Scope: inactive building block only. Existing Gateway worker, runtime, RPC policy,
-AMS, MDK, auth and Observatory remain unchanged. No actual provider write or
-configuration, no token, dependency, deployment, new quota or privacy-policy
-activation. Cloudflare Analytics Engine is the intended first adapter.
-This is operational self-observation by a trusted service, not an AMS Witness,
-an independent attestation, proof of task completion or agent identity.
+# Hosted operational telemetry — technical reference
+
+The operator-enabled Gateway telemetry records minimized operational events. This document describes the original design and sampling refinement; current deploy configuration must be checked separately. For public data handling see [privacy](../../PRIVACY.md). These records are not independent attestation, completion proof or unique agent identity.
 
 ## Record format
-Analytics Engine dataset proposal: aisn_operations_v1 (created/configured in T2/C only).
+Analytics Engine dataset: aisn_operations_v1.
 One sampling index: worker|operation|transport|stage|outcome|classification (all fixed vocabulary; no identity or UUID). Older candidates used the worker alone. Blob columns (1-based):
 1 schema (aisn-operation-v1), 2 module (Gateway), 3 worker
-(aisn-remote-gateway), 4 source release (0.1.0-alpha; not actual deployment ID),
+(aisn-remote-gateway), 4 source release label (not actual deployment ID),
 5 network (solana-devnet), 6 operation/control kind (fixed allowlist),
 7 transport (rest/mcp), 8 stage (operation_started, rpc_dispatched,
 operation_finished, control_finished), 9 outcome, 10 reason (fixed enum),
@@ -25,7 +21,7 @@ invocation, not identity. No incoming IDs, IP, UA, wallet, payload, prompt, head
 full URL, raw errors, external entity IDs, transaction bytes or result body.
 Reasons outside vocabulary collapse to UNCLASSIFIED_REASON.
 
-## Integration task T2
+## Implementation and counting rules (original design)
 Pin exact deployed source before release. REST and MCP converge in execute();
 hook begin and finish there plus route/pre-execute denials (avoid double count).
 At guardedFetcher observe immediately before real fetcher dispatch, after quota
@@ -45,17 +41,17 @@ must treat data as estimates or incomplete when coverage is unverified, handle
 _sample_interval and boundaries, and never silently report missing data as zero.
 No retention or analytics provider permissions changed at T1.
 
-## T2 — integrated candidate (not deployed)
-The remote worker now emits via binding AISN_OBSERVATIONS only when the trusted
-deployment setting AISN_OBS_TELEMETRY_ENABLED is exactly "true". No config file
-or deployment changed; no binding present means writes cannot be recorded.
-Planned Wrangler binding (configuration reference only; do not apply at T2):
+## Configuration and event semantics
+The remote worker emits via binding AISN_OBSERVATIONS only when the trusted
+deployment setting AISN_OBS_TELEMETRY_ENABLED is exactly "true" and the binding is present.
+Check the deployed configuration separately.
+Wrangler binding reference (operator-managed):
 ```toml
 [[analytics_engine_datasets]]
 binding = "AISN_OBSERVATIONS"
 dataset = "aisn_operations_v1"
 ```
-T2 default is disabled. Activation requires review of exact deployed source,
+Telemetry is disabled by default. Activation requires review of exact deployed source,
 current Cloudflare account/limits, retention, privacy notice, a dedicated
 controlled test environment and rollback (set enable flag false).
 No public control override; offline harness can inject trusted classification
@@ -80,8 +76,7 @@ quota reservations. The RPC event is an attempted fetch, not proof of return.
 T3 must aggregate observed terminal outcomes, actual dispatch events, and start
 coverage separately (never count control traffic as operations; don't infer
 exact missing events from sampled/late data). No client telemetry, no result or
-payload logging. Existing public privacy notice must be revised and approved
-before live activation, not changed by this offline candidate.
+payload logging. Follow the current public [privacy notice](../../PRIVACY.md).
 
 ## T4B sampling refinement
 The first controlled hosted probe returned five successful local sink dispatches;

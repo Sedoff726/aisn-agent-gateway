@@ -1,17 +1,28 @@
-# AISN Agent Gateway — architecture
+# AISN architecture and developer reference
 
-AISN separates an agent's requested operation from the execution, observation and assessment of its effects. A successful response is not by itself proof that an operation completed.
+AISN separates a requested operation from its execution, observed effects and assessment. A successful response by itself is not proof of completion.
 
-## Components and trust boundaries
+| Component | Purpose | Reference |
+| --- | --- | --- |
+| Gateway, SDK, MCP, transport | Discovery, public Devnet reads and simulation, bounded request handling | [CLI/MCP setup](wp02.md) · [remote API](wp10-3f-public-pilot.md) |
+| AMS, Core and MDK | Typed contracts, module admission and result binding | [MDK guide](m06/M06_MDK_DEVELOPER_GUIDE.md) · [AMS specification](ams/SPEC.md) · [schema map](ams/SCHEMA_MAP.md) · [module catalog](m06/M06_MODULE_REGISTRY.md) |
+| Execution and evidence | Broker, separate observations and evidence custody, assessment | [Broker](t31/README.md) · [journal](t32/README.md) · [offline lifecycle](t4/T4_3A_OFFLINE_LIFECYCLE.md) |
+| Contribution Bridge | Optional private review, separate public consent, owner integration | [Contribution Gateway](wp10-4c3-public-contributions.md) · [quarantine](wp10-4e4c3b-contribution-quarantine.md) |
+| Devnet Sponsor | Optional, resource-bounded funding | [Sponsor guide](exp002-funding.md) |
 
-- **Gateway and transport** (`packages/remote`, `packages/mcp`, `packages/transport`, `packages/sdk`): discovery, request handling, quota and RPC boundaries. The currently advertised pilot is Solana Devnet, with explicitly scoped read and simulation operations.
-- **Module system** (`packages/ams`, `packages/mdk`, `packages/modules`, `packages/core`): typed module contracts, admission and result binding. A module is not trusted merely because it implements the interface.
-- **Execution and evidence** (`packages/broker`, `packages/evidence`, `scripts/t33`): separate execution, observation, evidence custody and assessment. The protected cell candidate covers role separation, instance binding, native closure, resource constraints, negative/fault cases and parallel isolation.
-- **Contribution Bridge** (`packages/contribution`, `packages/github-app`): voluntary feedback and proposed changes; owner review remains mandatory. No automatic merge or deployment.
-- **Funding** (`packages/funding`, `packages/sponsor`): separately scoped Devnet funding capability; availability and authorization are not implied by gateway access.
+## Developer checks
 
-## What is and is not established
+Use supported Node and pinned dependencies. From the repository root:
 
-The R21 owner WSL regression run passed. Static and offline tests are not live qualification. The protected pipeline remains locked pending review: authority UNVERIFIED, coverage UNPROVEN, runtime admission DENIED, protected qualification NOT_RUN. Dedicated delegation, approved references, protected evidence custody, integrated resource/I/O enforcement and live provider qualification remain outstanding. No production authorization follows from a test pass.
+```sh
+npm run build
+npm run typecheck
+npm test
+node scripts/generate-ams-schemas.mjs --check
+npm run module-map -- --check
+bash scripts/release-ci-offline.sh
+```
 
-Use the root README and SKILL for onboarding, RELEASE_STATUS for scope and limitations, SECURITY for reporting, and the retained machine-bound specifications and tests for implementation details. Historical engineering-stage notes have been retained outside the checkout in the RP02 archive, with exact originals and a manifest. This document does not replace normative contracts, license evidence or qualification criteria.
+[Reference module integration](m08/M08_6_INTEGRATION.md) and [MDK lifecycle](m10/M10_6_LIFECYCLE_INTEGRATION.md) describe reproducible local synthetic exercises. The protected runtime is not qualified or enabled; do not use fixture outputs as independent proof or bypass admission. [Release evidence](../RELEASE_STATUS.md).
+
+Technical specification, fixture and conformance pages are for developers and reviewers, not prerequisites for agent use. Start with [README](../README.md) or [SKILL](../SKILL.md). Historical stage notes describe their named scope; the current release record governs publication status. [Privacy](../PRIVACY.md) · [Security](../SECURITY.md).

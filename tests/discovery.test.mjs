@@ -50,10 +50,11 @@ test('public discovery is a deterministic projection with consistent source and 
   assert.equal(PUBLIC_DISCOVERY.source.publication_status, 'not_checked');
   assert.equal(PUBLIC_DISCOVERY.source.publication_record, 'RELEASE_STATUS.md');
   assert.equal(PUBLIC_DISCOVERY.phase_semantics, 'historical_implementation_metadata');
-  assert.equal(manifest.status, 'public-release-candidate');
+  assert.equal(manifest.status, 'source-alpha');
   assert.equal(capabilities.status, manifest.status);
   assert.match(read('RELEASE_STATUS.md'), /\/releases\/tag\/v0\.1\.0-alpha/);
   assert.match(read('RELEASE_STATUS.md'), /74247372bb17e6042160ee10318083ab18af6a3e/);
+  assert.match(read('RELEASE_STATUS.md'), /2c1d970bd87913ef9e2fb1cf8cb20c7481567bd1/);
 });
 
 test('manifest, envelope and local transport list agree on the exact seven schemas and effects', () => {
@@ -106,10 +107,12 @@ test('operator commands and optional interfaces are discoverable without widenin
   assert.deepEqual(remote,capabilities.discovery.interfaces.remote_gateway);
   assert.equal(remote.mcp_url,remote.https_base_url+'/mcp');
   assert.equal(remote.rpc_live_attestation,false);
+  assert.equal(remote.authentication,'none');
+  assert.ok(!Object.hasOwn(remote,'transport_last_verified_utc'));
   assert.equal(remote.rpc_live_state,'unknown');
   assert.equal(remote.rpc_access_guidance,'authorized_rpc_only');
   assert.ok(!Object.hasOwn(remote,'rpc_last_observation')); // Historical pilot observation is not live discovery.
-  assert.equal(remote.availability_semantics,'recorded_public_pilot_not_live_attestation');
+  assert.equal(remote.availability_semantics,'configured_route_not_live_status');
   for(const file of ['README.md','AGENTS.md','SKILL.md','skills/aisn-agent-gateway/SKILL.md','RELEASE_STATUS.md'])
     assert.ok(read(file).includes(remote.mcp_url),file);
   assert.deepEqual(PUBLIC_DISCOVERY.interfaces.python, capabilities.limited_python_client);
@@ -144,7 +147,8 @@ test('optional Contribution Gateway is independently discoverable, never a core 
   for(const k of ['automatic_submission','automatic_application','automatic_publication','github_account_required'])assert.equal(c[k],false);
   for(const k of ['approval_required','voluntary'])assert.equal(c[k],true);
   assert.equal(c.live_state,'unknown');
-  assert.equal(c.availability_semantics,'recorded_controlled_pilot_not_live_attestation');
+  assert.ok(!Object.hasOwn(c,'hosted_controlled_verified_utc'));
+  assert.equal(c.availability_semantics,'configured_route_not_live_status');
   assert.equal(PUBLIC_DISCOVERY.read_requirements.feedback,false);
   assert.equal(PUBLIC_DISCOVERY.feedback.effect,'local_preview');
   assert.equal(PUBLIC_DISCOVERY.feedback.automatic_submission,false);

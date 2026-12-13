@@ -1,6 +1,6 @@
 # M10.2 — portable MDK source package
 
-AISN Next candidate. This is the first offline interchange format for a module
+This is the offline interchange format for a module
 authored by an agent or operator. It does not import, build, install, run, register,
 sign, send, publish or approve any module. Local use does not depend on export.
 
@@ -64,14 +64,6 @@ claim; a malicious author can create a consistent hostile package. Output
 explicitly retains NOT_REVIEWED, NOT_RUN, NOT_GRANTED, NOT_PREPARED and
 UNVERIFIED. Treat contents as untrusted text.
 
-## Next integration
+## Optional private review
 
-M10.3 must implement a separate reviewed proposal intake and bridge mapping.
-The existing Bridge accepts narrowly bounded Apache-2.0 text patches and
-does not allow the starter's tsconfig.json path. Do not bypass these rules
-or send the whole package as a free-text proposal. A separate compatible
-format/adapter and reviewer approval are needed; private submission and
-public consent remain distinct. Later signed artifacts and qualified admission
-must bind the exact accepted bytes. No license, worker, remote MCP, payment,
-quota, telemetry or public listing changes in M10.2. M07 remains deferred.
-Protected qualification NOT_RUN; authority UNVERIFIED.
+Use the [MDK Contribution Bridge workflow](M10_3_CONTRIBUTION_BRIDGE.md) to prepare a compatible exact proposal offline. Private submission, public consent, owner publication and runtime admission are distinct. Package validation does not qualify execution.

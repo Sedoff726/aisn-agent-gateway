@@ -1,10 +1,10 @@
-# AISN Module Development Kit (MDK) — M06.3b
+# AISN Module Development Kit (MDK) — developer guide
 
-Private candidate; M06.3a owner WSL acceptance reported `M06.3a TESTS PASS; protected qualification NOT_RUN; authority UNVERIFIED`. The complete local vertical slice now has a third independent reference profile, the explicit host registry and a reproducible starter workflow. It is not a loader, marketplace, approval system or arbitrary agent sandbox.
+Create and validate a local module with the MDK. This guide uses a synthetic reference workflow, not an arbitrary external-code loader or protected runtime.
 
 ## Quickstart: create a local synthetic module
 
-Use the locked root dependencies and supported Node runtime. Work in a **disposable development copy** of the repository; the accepted AISN Next patch guard rejects unapproved source additions by design. Run from that copy's root:
+Use the locked root dependencies and supported Node runtime. Work in a **disposable development copy** of the repository. Run from that copy's root:
 
 ```bash
 npm run build
@@ -46,7 +46,7 @@ node scripts/generate-ams-schemas.mjs --check
 npm run typecheck
 ```
 
-Scaffold conformance creates a uniquely named disposable starter, tests invalid/traversal names, existing and symbolic targets, deterministic metadata, no adapter build/import at check time, source-pin mismatch, successful independent build and explicit local registry/run. It deletes only its own test directory in `finally`; no source/core/schema changes. M06.4 will add deterministic repository map/catalog export and read-only drift check; no network discovery, dependency installation or CI publication in this stage. Protected qualification and resource stress remain NOT_RUN.
+Scaffold conformance creates a uniquely named disposable starter, tests invalid/traversal names, existing and symbolic targets, deterministic metadata, no adapter build/import at check time, source-pin mismatch, successful independent build and explicit local registry/run. It deletes only its own test directory in `finally`; no source/core/schema changes. Use the [repository map](M06_REPOSITORY_MAP.md) to check deterministic catalog exports. These tests are local fixtures, not protected runtime qualification.
 
 
 ## Optional local usage measurement (M10.1)
@@ -76,7 +76,7 @@ An accepted Bridge proposal is private review only. The offline
 built bytes, source, receipt, six review evidence records and separate
 reviewer/owner signatures. Local free use is unchanged. No external
 module is admitted to managed execution, publication or registry by
-this candidate; protected qualification remains NOT_RUN.
+the local review workflow; protected runtime is not qualified.
 
 ## Managed trust policy (M10.5)
 

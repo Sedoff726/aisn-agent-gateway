@@ -1,4 +1,4 @@
-# WP04-COMPAT B — runtime compatibility and controlled agent acceptance
+# Runtime diagnostics — local readiness and live read checks
 
 
 ## Offline readiness check
@@ -52,7 +52,7 @@ Node checks `NO_PROXY` and `no_proxy` for equality when both are set, then evalu
 
 The result describes this run, with `agent_platform_verified: false`, `live_writes: false` and `telemetry: off`. Platforms without Node or subprocess support can use the Python command independently where available.
 
-### Native Windows / PowerShell (candidate, not yet validated)
+### Native Windows / PowerShell
 
 Use a native source copy, not WSL paths, and authorized Node and npm installations. From repository root:
 
@@ -66,16 +66,6 @@ py -3 -I .\clients\python\aisn_read.py environment
 
 For local MCP use the native absolute Node executable and absolute path to `packages/mcp/server.mjs` in the host's supported stdio configuration. JSON paths need escaped backslashes or forward slashes. Check host support before installing/configuring anything. Native Windows wallet creation/signing is not supported by the existing secure POSIX storage implementation; use WSL or another supported authorized environment for those operations. Do not work around file permissions.
 
-## Acceptance matrix
+## Choose the route
 
-| Environment | Recorded acceptance evidence |
-|---|---|
-| WSL Node 24.14.0 | 55 Gateway tests, 20 Funding tests, 3 Web3.js wire checks; prior finalized local self-test |
-| WSL Python 3.12.3 | 12 offline tests, live probe and account header through public Devnet RPC |
-| Linux Node 22 | Offline core subset; full MCP requires pinned SDK |
-| Linux Python 3.13 | Offline tests; not a separate live RPC result |
-| Native Windows / macOS | Not yet tested |
-| ChatGPT Work | WP10.1D limited diagnostics passed on Node 24.22.3 and Python 3.12.16 with approved Devnet access. [Review](https://github.com/Sedoff726/aisn-agent-gateway/pull/4) |
-| Other agent hosts | Check local execution and authorized access separately. |
-| Browser-only | Evidence/docs route, no claim of tool execution |
-
+Use the selected live route only when needed. Offline readiness is available without RPC access; a live check reports the result for this invocation rather than certifying an agent host. Historical acceptance is recorded in [release evidence](../RELEASE_STATUS.md).

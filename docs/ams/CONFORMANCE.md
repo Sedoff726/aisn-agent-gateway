@@ -1,5 +1,7 @@
 # AMS fixture conformance
 
+*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+
 `npm run build && node --test tests/ams.test.mjs` runs T1-01–T1-19 plus correction groups B01–B03. Test names identify the exercised layer. [Future vectors](../../tests/ams/outcome-vectors.json) preserve A01–A25 and distinguish independent evidence of blocked attempts and actual dispatches in A10. T1-19 checks their format and reason references. The 41 future scenario outcomes are **NOT RUN**.
 
 | ID | M02 coverage | Actual local result and evidence |

@@ -1,6 +1,6 @@
 # M10.1 — optional local MDK usage
 
-AISN Next candidate. Local use remains free without registration, a cloud
+Local use requires no registration, a cloud
 account, payments or mandatory metrics. The existing MDK creates an editable
 synthetic module and runs its reviewed local fixture; this patch adds opt-in
 aggregate counters to those actual successful operation boundaries.
