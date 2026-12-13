@@ -107,7 +107,8 @@ test('operator commands and optional interfaces are discoverable without widenin
   assert.equal(remote.mcp_url,remote.https_base_url+'/mcp');
   assert.equal(remote.rpc_live_attestation,false);
   assert.equal(remote.rpc_live_state,'unknown');
-  assert.equal(remote.rpc_last_observation,'provider_http_403');
+  assert.equal(remote.rpc_access_guidance,'authorized_rpc_only');
+  assert.ok(!Object.hasOwn(remote,'rpc_last_observation')); // Historical pilot observation is not live discovery.
   assert.equal(remote.availability_semantics,'recorded_public_pilot_not_live_attestation');
   for(const file of ['README.md','AGENTS.md','SKILL.md','skills/aisn-agent-gateway/SKILL.md','RELEASE_STATUS.md'])
     assert.ok(read(file).includes(remote.mcp_url),file);

@@ -12,7 +12,7 @@ The product source version identifies this candidate only. Protocol/schema versi
 | RP05 / RP06 owner WSL | Owner-reported regression and unsigned combined draft PASS; exact source export verified before CI preparation | Not independent attestation; protected qualification NOT_RUN |
 | RP07 / RP08 owner WSL | Owner-reported local CI and reconciliation checks PASS; RP08 exact source export verified | No final GitHub CI, protected qualification or new deployment |
 | Devnet program | Historical finalized SDK 6.0.0 upgrade, reproducible SBF builds and on-chain ELF comparison, internal canonical self-test | Not new deployment or independent agent use; details in [deployment manifest](manifests/deployment.devnet.json) |
-| Remote Gateway | Controlled 2026-12-05 transport, seven-tool discovery and zero-RPC protocol_info accepted | Hosted Devnet RPC success unverified; observed provider HTTP 403 at getGenesisHash |
+| Remote Gateway | Controlled 2026-12-05 transport, seven-tool discovery and zero-RPC protocol_info accepted | Historical transport acceptance, not current RPC health; check live operation results and provider limits. Historical RPC observation is recorded in the public pilot guide. |
 | Sponsor | Historical controlled finalized funding and canonical self-test | Static live state unknown; R6 pinned policy v2 has no calendar deadline; resource caps, pauses and service availability apply; no promise of new grants; [funding manifest](manifests/funding.exp002.devnet.json) |
 | Contribution Gateway / Bridge | Controlled 2026-12-05 private intake/status, consent, idempotency, operator quarantine and two-Worker checks | Publication disabled during acceptance; no verified live draft creation, external adoption or current availability claim |
 

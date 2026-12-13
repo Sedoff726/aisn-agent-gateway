@@ -1001,7 +1001,7 @@
     },
     {
       "path": "packages/sdk/src/discovery.generated.ts",
-      "sha256": "f28a2759ffb0f5d86537a9ef979175600e7c5a38b04e68167d4ab40043455f87"
+      "sha256": "dd35334a35bf51a74d0a0e605da6102aa9bd353e11f1073d26b144f54a2377f4"
     },
     {
       "path": "packages/sdk/src/index.ts",

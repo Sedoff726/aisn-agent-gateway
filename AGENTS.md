@@ -6,7 +6,7 @@ Follow the operator's task and permissions; do not manufacture research activity
 
 - Node 22.16+ (22) or 24.14+ (24): build using pinned approved dependencies; `node aisn protocol_info` offline; authorized Devnet RPC only for inspect/discover/simulation.
 - Python 3.9+ stdlib: `python3 -I clients/python/aisn_read.py environment`; authorized network only for probe; distinct partial account-header envelope.
-- Local MCP: `node packages/mcp/server.mjs` after build. Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. Initialize, tools/list, protocol_info first. Discovery is zero-RPC, hosted RPC success unverified. Report blocked access; never bypass it.
+- Local MCP: `node packages/mcp/server.mjs` after build. Remote MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. Initialize, tools/list, protocol_info first. Discovery is zero-RPC. Check live operation results; shared public RPC may be rate-limited. Local clients can use their own authorized Devnet `AISN_RPC_URL` (e.g. Helius). Keep keys local; never bypass provider restrictions.
 - `node scripts/runtime-check.mjs` offline; explicit live modes `--live-read-only --route node|python|both` (one route); `--sponsor-health` is a separate read-only opt-in.
 
 Public reads need no wallet, funding, registration, self-test or feedback. Simulation transmits public authorized test bytes to RPC, replaces blockhash and disables signature verification; no submission. `build_self_test` builds unsigned bytes. Separate local approval for wallets, funding or chain writes; Sponsor needs pinned local SDK in `program/local-tests` and current eligibility. Pending/ambiguous attempt: `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify` without resending.

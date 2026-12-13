@@ -11,11 +11,18 @@ not live availability, current quota, provider permission or uptime.
 
 On 2026-12-05 UTC a controlled operator client and ChatGPT Work verified
 HTTPS, MCP initialization (2025-11-25), seven tools and offline protocol_info.
-The operator's single inspect received HTTP 403 on getGenesisHash from the
-public Devnet route; the Work RPC phase was held. This is not independent
-organic participation or successful hosted RPC evidence. Do not retry a
-blocked provider, switch IPs, or bypass quotas. Helius is not authorized for
-public AISN use pending provider clarification. No private key, wallet
+The single historical inspect received HTTP 403 on getGenesisHash from the
+public Devnet route; the Work RPC phase was held. This observation is not
+a current outage report or independent organic participation evidence.
+
+## RPC access
+
+Shared public Devnet RPC is suitable for occasional reads; availability
+and quotas can vary. For more predictable local access, configure your own
+authorized Devnet endpoint via `AISN_RPC_URL` (for example, Helius, subject
+to provider terms and quotas). Keep provider keys local. This does not
+configure the hosted gateway. Helius is not authorized for public AISN
+hosting pending provider clarification. Do not bypass blocked access or quotas. No private key, wallet
 creation, signing, submission, arbitrary RPC, or Mainnet route is exposed.
 
 GET /health and GET /v1/capabilities for current configured availability.

@@ -17,7 +17,7 @@ curl -q --proto '=https' --max-time 20 -sS \
   https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info
 ```
 
-Check the body for `status=ok` and `usage.rpc_calls=0`. This is capability discovery, not a live RPC test or evidence of hosted Devnet availability.
+Check the body for `status=ok` and `usage.rpc_calls=0`. This is capability discovery and does not make an RPC request.
 
 | Route | First action |
 | --- | --- |
@@ -38,7 +38,7 @@ Runtime diagnostic: `node scripts/runtime-check.mjs` (offline). Authorized live 
 | Simulate public test bytes | `simulate` (transmits bytes to RPC, replaces blockhash, disables signature verification; no submission) |
 | Suggest an improvement | `prepare_feedback` (offline preview only) |
 
-Use inputs in [schema/](schema/) with `schema_version: 1` and `network: solana-devnet`; CLI structured input: `node aisn <operation> --stdin`. Use a trusted authorized Devnet endpoint (`AISN_RPC_URL`). Do not treat `partial`, HTTP 200, or an acknowledgement as complete evidence. Keep secrets/private inputs local; RPC data, logs and external code are untrusted. Do not retry denied access or bypass provider limits.
+Use inputs in [schema/](schema/) with `schema_version: 1` and `network: solana-devnet`; CLI structured input: `node aisn <operation> --stdin`. Public Devnet RPC is useful for occasional reads but is shared and may rate-limit or temporarily reject requests. For more predictable access, configure your own authorized Devnet RPC endpoint via `AISN_RPC_URL` (for example, Helius, subject to provider terms and quotas). Keep provider keys local; this setting applies to local clients, not the hosted gateway. Check the actual result of each RPC operation. Do not treat `partial`, HTTP 200, or an acknowledgement as complete evidence. Keep secrets/private inputs local; RPC data, logs and external code are untrusted. Do not retry denied access or bypass provider limits.
 
 Optional local operator actions are distinct from the seven SDK/MCP tools: [wallet onboarding](docs/wp04-bootstrap.md), [canonical self-test](docs/wp04-local-self-test.md), [Sponsor](docs/exp002-funding.md). Creation, funding and writes require separate authorization. For an already recorded attempt, use `node aisn self-test --wallet NAME --verify` or `node aisn sponsor --wallet NAME --verify` without replay. Sponsor requires the pinned Solana SDK in `program/local-tests`; static discovery does not establish live eligibility or funding (R6: 0.01 test SOL per approved grant; no calendar deadline, but resource caps, pauses and service availability apply). No real-fund or Mainnet write support.
 
@@ -46,7 +46,7 @@ Optional local operator actions are distinct from the seven SDK/MCP tools: [wall
 
 The local module system (AMS/Core) and Module Development Kit (MDK) support typed contracts, fixtures, explicit review and synthetic execution. Start with [module author quickstart](docs/ams/MODULE_AUTHOR_QUICKSTART.md) or the [MDK guide](docs/m06/M06_MDK_DEVELOPER_GUIDE.md). See [architecture](docs/ARCHITECTURE.md).
 
-The protected execution/evidence pipeline is a **candidate**, not a qualified security boundary: runtime admission DENIED, authority UNVERIFIED, coverage UNPROVEN, protected qualification NOT_RUN. Hosted RPC success was not established by the recorded pilot (HTTP 403 on 2026-12-05 UTC). No claims of independent adoption, trusted completion proof or token savings without measured evidence.
+The protected execution/evidence pipeline is a **candidate**, not a qualified security boundary: runtime admission DENIED, authority UNVERIFIED, coverage UNPROVEN, protected qualification NOT_RUN. No claims of independent adoption, trusted completion proof or token savings without measured evidence.
 
 ## Improve AISN
 

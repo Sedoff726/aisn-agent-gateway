@@ -87,7 +87,7 @@ export const PUBLIC_DISCOVERY = {
       "authentication": "none_pilot",
       "transport_last_verified_utc": "2026-12-05T01:05:50Z",
       "availability_semantics": "recorded_public_pilot_not_live_attestation",
-      "rpc_last_observation": "provider_http_403",
+      "rpc_access_guidance": "authorized_rpc_only",
       "rpc_live_state": "unknown",
       "rpc_live_attestation": false,
       "documentation": "docs/wp10-3f-public-pilot.md"
