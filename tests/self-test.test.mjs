@@ -14,3 +14,40 @@ test('WP03B builder rejects malicious fields, network mismatch, non-executable p
 test('WP03B verifier checks finalized commitment and canonical event',async()=>{const {g,calls}=setup({getTransaction:record()});const r=await g.run('verify_self_test',{...base,signature,expected_signer:key,expected_challenge:challenge});assert.equal(r.status,'ok');assert.equal(r.result.challenge,challenge);assert.equal(r.result.agent_identity_verified,false);assert.equal(r.evidence.commitment,'finalized');assert.equal(calls[1].params[1].commitment,'finalized');});
 test('WP03B verifier fails closed for mismatched or spoofed evidence',async()=>{for(const mutate of [r=>r.meta.err={InstructionError:[0,'InvalidInstructionData']},r=>r.transaction.message.instructions[0].programId=address,r=>r.transaction.message.accountKeys[0].signer=false,r=>r.meta.logMessages.unshift('Program '+address+' invoke [1]'),r=>r.meta.logMessages[1]+=' fake',r=>r.meta.logMessages.pop(),r=>r.meta.innerInstructions=[{index:0,instructions:[]}],r=>r.meta.postBalances[1]++,r=>r.transaction.signatures[0]='wrong',r=>r.transaction.message.instructions.push(r.transaction.message.instructions[0]),r=>r.version=0]){const rec=record();mutate(rec);const {g}=setup({getTransaction:rec});assert.equal((await g.run('verify_self_test',{...base,signature})).error.code,'SELF_TEST_NOT_VERIFIED');}});
 test('WP03B verifier rejects absent transaction or unexpected challenge',async()=>{assert.equal((await setup({getTransaction:null}).g.run('verify_self_test',{...base,signature})).error.code,'NOT_FOUND');assert.equal((await setup({getTransaction:record()}).g.run('verify_self_test',{...base,signature,expected_challenge:'cd'.repeat(16)})).error.code,'SELF_TEST_NOT_VERIFIED');});
+
+test('R23-B canonical legacy proof rejects contradictory explicit key sources',async()=>{
+ for(const [index,source] of [[0,'lookupTable'],[1,'lookupTable'],[0,null],[1,'unknown']]){
+  const rec=record();rec.transaction.message.accountKeys[index].source=source;
+  const r=await setup({getTransaction:rec}).g.run('verify_self_test',{...base,signature});
+  assert.equal(r.status,'error');assert.equal(r.error.code,'SELF_TEST_NOT_VERIFIED');assert.equal(r.result,null);
+ }
+ const rec=record();for(const k of rec.transaction.message.accountKeys)k.source='transaction';
+ assert.equal((await setup({getTransaction:rec}).g.run('verify_self_test',{...base,signature})).status,'ok');
+});
+
+test('build_self_test rejects local input errors before genesis and retains deployment precedence',async()=>{
+  for(const [programId,input,code] of [
+    [program,{fee_payer:program},'INVALID_INPUT'],
+    [undefined,{fee_payer:program},'DEPLOYMENT_NOT_CONFIGURED'],
+    [program,{fee_payer:'0'},'INVALID_INPUT'],
+    [program,{fee_payer:key,extra:true},'INVALID_INPUT'],
+    [program,{fee_payer:key,network:'solana-mainnet'},'NETWORK_FORBIDDEN'],
+  ]){
+    const spy=mock();
+    const g=new Gateway({programId,fetcher:spy.fetcher});
+    const r=await g.run('build_self_test',{...base,...input});
+    assert.equal(r.status,'error');
+    assert.equal(r.error.code,code);
+    if(programId && input.fee_payer===program)
+      assert.equal(r.error.message,'Fee payer cannot equal program ID.');
+    assert.equal(r.result,null);
+    assert.equal(r.usage.rpc_calls,0);
+    assert.deepEqual(r.evidence.rpc_methods,[]);
+    assert.deepEqual(r.evidence.slots,[]);
+    assert.deepEqual(spy.calls,[]);
+  }
+  const {g,calls}=setup({getGenesisHash:'wrong-genesis'});
+  const mismatch=await g.run('build_self_test',{...base,fee_payer:key});
+  assert.equal(mismatch.error.code,'NETWORK_MISMATCH');
+  assert.deepEqual(calls.map(x=>x.method),['getGenesisHash']);
+});

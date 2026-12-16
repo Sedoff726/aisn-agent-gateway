@@ -30,6 +30,10 @@ function configuredRpc(env){
   // Explicit Helius Devnet credential. Public fallback uses a separate fixed route.
   return typeof raw==='string'&&/^https:\/\/devnet\.helius-rpc\.com\/\?api-key=[A-Za-z0-9_-]{1,256}$/.test(raw)?raw:null;
 }
+function configuredAnkr(env){
+  const key=env?.AISN_REMOTE_ANKR_RPC_KEY;
+  return typeof key==='string'&&/^[A-Za-z0-9_-]{1,256}$/.test(key)?'https://rpc.ankr.com/solana_devnet/'+key:null;
+}
 function validateTarget(request,env){
   const host=configuredHost(env);
   if(!host||!manifestOK)deny(503,'CONFIG_UNAVAILABLE');
@@ -118,7 +122,7 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,tele
       else if(path==='/health')control='health';
       else if(path==='/v1/capabilities')control='capabilities';
       else if(match)begin(match[1]);
-      let effectiveReserve=reserve,expiresAt=Infinity,dispatch=null,publicLease=null;
+      let effectiveReserve=reserve,expiresAt=Infinity,dispatch=null,publicLease=null,ankrLease=null;
       const withinQuota=async(fn)=>{
         let timer;
         try{return await Promise.race([fn(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Quota deadline')),2000);})]);}
@@ -129,13 +133,14 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,tele
         const lease=await withinQuota(()=>admit(env));
         if(lease===false)deny(429,'QUOTA_EXHAUSTED');
         if(!lease||!Number.isSafeInteger(lease.expiresAt)||lease.expiresAt<=Date.now()||(typeof lease.reserve!=='function'||typeof lease.dispatch!=='function'))deny(503,'QUOTA_UNAVAILABLE');
-        effectiveReserve=lease.reserve;expiresAt=lease.expiresAt;dispatch=lease.dispatch;publicLease=lease.publicLease;
+        effectiveReserve=lease.reserve;expiresAt=lease.expiresAt;dispatch=lease.dispatch;publicLease=lease.publicLease;ankrLease=lease.ankrLease;
       }
-      const endpoint=configuredRpc(env),mode=env?.AISN_REMOTE_RPC_MODE??'helius';
+      const endpoint=configuredRpc(env),ankrEndpoint=configuredAnkr(env),mode=env?.AISN_REMOTE_RPC_MODE??'helius';
       const enabled=env?.AISN_REMOTE_RPC_ENABLED==='true'&&effectiveReserve!==null;
       const heliusReady=enabled&&endpoint!==null&&(admit===null||env?.AISN_REMOTE_PROVIDER_APPROVED==='true');
       const publicReady=enabled&&typeof publicLease==='function'&&quotaConfig(env,'public')!==null;
-      const selected=mode==='helius'?(heliusReady?'helius':null):mode==='public-devnet'?(publicReady?'public-devnet':null):mode==='auto'?(heliusReady?'helius':publicReady?'public-devnet':null):null;
+      const ankrReady=enabled&&ankrEndpoint!==null&&typeof ankrLease==='function'&&quotaConfig(env,'ankr')!==null;
+      const selected=mode==='ankr'?(ankrReady?'ankr':null):mode==='helius'?(heliusReady?'helius':null):mode==='public-devnet'?(publicReady?'public-devnet':null):mode==='auto'?(heliusReady?'helius':publicReady?'public-devnet':null):null;
       const rpcReady=selected!==null;
       const requireConsent=name=>{
         if(SENSITIVE.has(name)&&request.headers.get('aisn-data-consent')!=='public-test-only')deny(403,'DATA_CONSENT_REQUIRED');
@@ -147,10 +152,10 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,tele
         if(OFFLINE.has(name))return invoke(createGatewayFromManifest(manifest,{rpcUrl:'https://disabled.invalid/',fetcher:unavailableFetch,maxCalls:MAX_RPC,retries:0,timeoutMs:15000,maxResponseBytes:MAX_RESULT}),name,args);
         if(!rpcReady)deny(503,'RPC_DISABLED');
         const run=async(provider)=>{
-          const pub=provider==='public-devnet';
+          const pub=provider==='public-devnet',ankr=provider==='ankr';
           let routeReserve=effectiveReserve,routeDispatch=dispatch,routeExpiry=expiresAt;
-          if(pub){
-            const own=await withinQuota(publicLease);
+          if(pub||ankr){
+            const own=await withinQuota(pub?publicLease:ankrLease);
             if(own===false)deny(429,'QUOTA_EXHAUSTED');
             if(!own||!Number.isSafeInteger(own.expiresAt)||own.expiresAt<=Date.now()||typeof own.reserve!=='function'||typeof own.dispatch!=='function')deny(503,'QUOTA_UNAVAILABLE');
             routeReserve=own.reserve;routeDispatch=own.dispatch;routeExpiry=Math.min(expiresAt,own.expiresAt);
@@ -164,12 +169,13 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,tele
             try{const allowed=await routeDispatch();if(allowed!==true)dispatchFailure='QUOTA_EXHAUSTED';return allowed;}
             catch{dispatchFailure='QUOTA_UNAVAILABLE';throw Error('Quota unavailable');}
           };
-          const url=pub?PUBLIC_ENDPOINT:endpoint;
+          const url=pub?PUBLIC_ENDPOINT:ankr?ankrEndpoint:endpoint;
           const gateway=createGatewayFromManifest(manifest,{rpcUrl:url,fetcher:guardedFetcher(url,rpcFetch,routeExpiry,checkedDispatch,()=>{initialUnavailable=true;},method=>operation?.dispatch(provider,method)),maxCalls:MAX_RPC,retries:0,timeoutMs:15000,maxResponseBytes:MAX_RESULT});
           const result=await invoke(gateway,name,args);
           if(dispatchFailure)deny(dispatchFailure==='QUOTA_EXHAUSTED'?429:503,dispatchFailure);
           const key=endpoint?new URL(endpoint).searchParams.get('api-key'):null;
-          if(key&&JSON.stringify(result).includes(key))deny(503,'RPC_UNAVAILABLE');
+          const serialized=JSON.stringify(result);
+          if((key&&serialized.includes(key))||(ankrEndpoint&&serialized.includes(env.AISN_REMOTE_ANKR_RPC_KEY)))deny(503,'RPC_UNAVAILABLE');
           return {result,initialUnavailable};
         };
         const first=await run(selected);

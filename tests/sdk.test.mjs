@@ -64,3 +64,26 @@ test('R21 full parsed-account envelope rejects incomplete or ill-typed metadata 
  const r=await g.run('inspect',req(f.key));assert.equal(r.result.upgrade_authority_status,'present');assert.equal(r.result.data_length,36);
  assert.deepEqual(calls.filter(c=>c.params[1]?.dataSlice).map(c=>c.params[1].dataSlice.length),[36,45]);
 });
+
+test('R23-B W13-03 transaction key source is explicit or legacy-inferred, never silently normalized',async()=>{
+ for(const c of f.r23bTxCases()){
+  const {g,calls}=setup({getTransaction:c.value}),r=await g.run('inspect',req(f.signature));
+  assert.equal(r.status,c.status,c.label);assert.equal(r.usage.rpc_calls,2,c.label);
+  assert.deepEqual(calls.map(x=>x.method),['getGenesisHash','getTransaction'],c.label);
+  if(c.status==='error'){assert.equal(r.error.code,'RPC_UNAVAILABLE',c.label);assert.equal(r.result,null,c.label);}
+  else{
+   assert.deepEqual(r.result.accounts.map(k=>k.source),c.sources,c.label);
+   assert.deepEqual(r.warnings,c.warning?[c.warning]:[],c.label);
+   assert.equal(r.result.execution_status,c.execution??'success',c.label);
+  }
+ }
+});
+test('R23-B W13-06 parsed owner, parser, executable and supported lengths agree',async()=>{
+ for(const c of f.r23bAccountCases()){
+  const {g,calls}=setup({getAccountInfo:f.account(c.value)}),r=await g.run('inspect',req(f.key));
+  assert.equal(r.status,c.status,c.label);assert.equal(r.usage.rpc_calls,2,c.label);
+  assert.deepEqual(calls.map(x=>x.method),['getGenesisHash','getAccountInfo'],c.label);
+  if(c.status==='error'){assert.equal(r.error.code,'RPC_UNAVAILABLE',c.label);assert.equal(r.result,null,c.label);}
+  else{assert.equal(r.result.type,c.type,c.label);assert.equal(r.result.data_length,c.value.space,c.label);}
+ }
+});

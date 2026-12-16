@@ -1,6 +1,7 @@
 // One durable budget per deployment/environment. No caller identifiers or payloads.
 export const BUDGET_NAME='aisn-remote-budget-v1';
 export const PUBLIC_BUDGET_NAME='aisn-remote-public-devnet-v1';
+export const ANKR_BUDGET_NAME='aisn-remote-ankr-devnet-v1';
 const KEY='budget-v1',LEASE_MS=40000,MINUTE=60000,HOUR=3600000,DAY=86400000,MONTH=31*DAY;
 const WINDOWS={minute:[10000,MINUTE],hour:[300000,HOUR],day:[HOUR,DAY],month:[DAY,MONTH]};
 // Free plan hard ceiling; operator must lower it for already consumed/shared usage.
@@ -9,15 +10,18 @@ const RPC_CALLS=4,UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-
 const positive=(v,max=1000000000)=>typeof v==='string'&&/^[1-9][0-9]{0,9}$/.test(v)&&Number(v)<=max?Number(v):null;
 export function quotaConfig(env,scope='helius'){
   if(env?.AISN_REMOTE_ADMISSION_ENABLED!=='true')return null;
-  if(!['helius','public'].includes(scope))return null;
-  const pub=scope==='public',prefix=pub?'AISN_REMOTE_PUBLIC_':'AISN_REMOTE_';
-  if(pub&&(env.AISN_REMOTE_PUBLIC_ENABLED!=='true'||env.AISN_REMOTE_PUBLIC_APPROVED!=='true'))return null;
-  const c={limits:{},weight:positive(env[prefix+'RPC_UNIT_WEIGHT'],pub?1:250000000),
-    concurrent:positive(env[prefix+'MAX_CONCURRENT'],pub?8:128),
-    dispatch:positive(env[prefix+(pub?'RPC_DISPATCH_PER_3_SECONDS':'RPC_DISPATCH_PER_2_SECONDS')],pub?4:MAX_DISPATCH),paceWindow:pub?3000:2000};
+  if(!['helius','public','ankr'].includes(scope))return null;
+  const pub=scope==='public',ankr=scope==='ankr',dedicated=pub||ankr;
+  const prefix=pub?'AISN_REMOTE_PUBLIC_':ankr?'AISN_REMOTE_ANKR_':'AISN_REMOTE_';
+  if(dedicated&&(env[prefix+'ENABLED']!=='true'||env[prefix+'APPROVED']!=='true'))return null;
+  // Ankr units are reserved RPC calls, NOT provider billing credits. Explicit
+  // conservative pilot ceiling; the operator must set lower verified limits.
+  const c={limits:{},weight:positive(env[prefix+'RPC_UNIT_WEIGHT'],dedicated?1:250000000),
+    concurrent:positive(env[prefix+'MAX_CONCURRENT'],dedicated?8:128),
+    dispatch:positive(env[prefix+(dedicated?'RPC_DISPATCH_PER_3_SECONDS':'RPC_DISPATCH_PER_2_SECONDS')],dedicated?4:MAX_DISPATCH),paceWindow:dedicated?3000:2000};
   for(const [name,label] of [['minute','MINUTE'],['hour','HOUR'],['day','DAY'],['month','31_DAYS']]){
-    c.limits[name]={req:positive(env[prefix+'REQUESTS_PER_'+label],pub?10000:1000000000),
-      rpc:positive(env[prefix+'RPC_UNITS_PER_'+label],pub?20000:MAX_EXTERNAL_CREDITS)};
+    c.limits[name]={req:positive(env[prefix+'REQUESTS_PER_'+label],dedicated?10000:1000000000),
+      rpc:positive(env[prefix+'RPC_UNITS_PER_'+label],dedicated?20000:MAX_EXTERNAL_CREDITS)};
   }
   if(c.weight===null||c.concurrent===null||c.dispatch===null)return null;
   let prev={req:0,rpc:0};
@@ -58,9 +62,9 @@ export class QuotaController{
   constructor(storage,env,{clock=Date.now}={}){this.storage=storage;this.env=env;this.clock=clock;}
   async fetch(request){
     try{
-      const u=new URL(request.url),pub=u.pathname.startsWith('/public/'),action=pub?u.pathname.slice(7):u.pathname;
+      const u=new URL(request.url),pub=u.pathname.startsWith('/public/'),ankr=u.pathname.startsWith('/ankr/'),action=pub?u.pathname.slice(7):ankr?u.pathname.slice(5):u.pathname;
       if(u.origin!=='https://quota.invalid'||u.search||request.method!=='POST'||!['/admit','/rpc','/dispatch'].includes(action))return reply(503);
-      const c=quotaConfig(this.env,pub?'public':'helius'),key=pub?'public-budget-v1':KEY;
+      const c=quotaConfig(this.env,pub?'public':ankr?'ankr':'helius'),key=pub?'public-budget-v1':ankr?'ankr-budget-v1':KEY;
       if(!c)return reply(503);
       const body=await request.text();
       if(body.length>256)return reply(503);
@@ -97,9 +101,9 @@ export function makeAdmission(env,scope='helius'){
   return async()=>{
     if(!quotaConfig(env,scope)||!env.GATEWAY_QUOTA)throw Error('Quota unavailable');
     const id=crypto.randomUUID(),ns=env.GATEWAY_QUOTA;
-    const pub=scope==='public',stub=ns.get(ns.idFromName(pub?PUBLIC_BUDGET_NAME:BUDGET_NAME));
+    const pub=scope==='public',ankr=scope==='ankr',stub=ns.get(ns.idFromName(pub?PUBLIC_BUDGET_NAME:ankr?ANKR_BUDGET_NAME:BUDGET_NAME));
     const call=async(path)=>{
-      const r=await stub.fetch('https://quota.invalid/'+(pub?'public/':'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});
+      const r=await stub.fetch('https://quota.invalid/'+(pub?'public/':ankr?'ankr/':'')+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});
       if(r.status===429)return false;
       if(r.status!==200)throw Error('Quota unavailable');
       const body=await r.json();
@@ -108,7 +112,7 @@ export function makeAdmission(env,scope='helius'){
     };
     const expiry=await call('admit');
     if(expiry===false)return false;
-    return {expiresAt:expiry,publicLease:pub?null:makeAdmission(env,'public'),reserve:async n=>{
+    return {expiresAt:expiry,publicLease:scope==='helius'?makeAdmission(env,'public'):null,ankrLease:scope==='helius'?makeAdmission(env,'ankr'):null,reserve:async n=>{
       if(n!==RPC_CALLS||expiry-Date.now()<16000)return false;
       const reserved=await call('rpc');
       if(reserved===false)return false;

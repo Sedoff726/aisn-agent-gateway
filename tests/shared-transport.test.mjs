@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import feedbackDomain from '../schema/prepare_feedback.input.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Client, StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
@@ -53,7 +55,16 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
   assert.deepEqual(a,local.listTools());
   for(const [i,name] of names.entries()){
     const schema=JSON.parse(readFileSync(new URL(`../schema/${name}.input.json`,import.meta.url),'utf8'));
+    if(name==='prepare_feedback'){
+      assert.deepEqual(feedbackDomain,schema);
+      assert.ok(Array.isArray(schema.allOf));
+      delete schema.allOf;
+    }
     assert.deepEqual(a[i].inputSchema,schema);
+    assert.equal(a[i].inputSchema.type,'object');
+    for(const key of ['allOf','anyOf','oneOf','not','if','then','else'])
+      assert.equal(Object.hasOwn(a[i].inputSchema,key),false,name+' root '+key);
+    assert.equal(a[i].annotations.openWorldHint,!['protocol_info','prepare_feedback'].includes(name));
     assert.deepEqual({...b[i],description:a[i].description},a[i]);
     assert.equal(a[i].annotations.readOnlyHint,true);
     assert.equal(a[i].annotations.destructiveHint,false);
@@ -62,6 +73,16 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
   assert.match(b.find(t=>t.name==='simulate').description,/HTTPS/);
   assert.match(b.find(t=>t.name==='protocol_info').description,/No RPC/);
   for(const name of ['inspect','discover','build_self_test','verify_self_test'])assert.match(b.find(t=>t.name===name).description,/Gateway-configured Devnet RPC/);
+  const cli=spawnSync(process.execPath,['aisn','tools'],{encoding:'utf8',timeout:5000});
+  assert.equal(cli.status,0);
+  assert.deepEqual(JSON.parse(cli.stdout),a);
+  const preview=tools=>tools.find(t=>t.name==='prepare_feedback');
+  for(const tools of [a,b]){
+    assert.match(preview(tools).description,/SECURITY.*even null.*operation, goal_summary, expected and actual/);
+  }
+  preview(a).inputSchema.properties.type.enum.pop();
+  assert.deepEqual(preview(listTools()).inputSchema,preview(b).inputSchema);
+  assert.deepEqual(preview(b).inputSchema.properties,feedbackDomain.properties);
   a[0].inputSchema.properties.network.const='mainnet';
   a[0].annotations.readOnlyHint=false;
   a.pop();
