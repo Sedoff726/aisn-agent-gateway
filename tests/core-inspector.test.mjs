@@ -121,11 +121,25 @@ test("T2-03 source, destination, policy and target scope prevent out-of-policy f
   assert.equal(dispatches(wrongPin).length, 0);
   assert.ok(denied(wrongPin).length > 0);
 
-  const executable = { ...legacy.system, owner: legacy.LOADER,
+  // R23-B rejects invalid full Loader-v3 account metadata before any
+  // optional program-data lookup. Keep this negative case independent of
+  // the route-denial case below so neither protection can mask the other.
+  const malformedExecutable = { ...legacy.system, owner: legacy.LOADER,
     executable: true, data: { space: 0, program: "bpf-upgradeable-loader", parsed: { type: "program", info: {} } } };
+  const malformed = await rpcRun(issued, [genesisStep(), accountStep(2, malformedExecutable)]);
+  rejected(malformed, "RPC_UNAVAILABLE");
+  assert.deepEqual(malformed.legacy, { code: "RPC_UNAVAILABLE", retryable: false });
+  assert.deepEqual(dispatches(malformed).map((event) => event.operation_kind), ["rpc.genesis.read", "rpc.account.read"]);
+  assert.ok(!denied(malformed).some((event) => event.operation_kind === "fixture.unexpected-operation"));
+
+  // Valid full parsed executable metadata reaches the original scope guard.
+  // The attempted base64 program lookup is outside the approved fixture route.
+  const executable = { ...legacy.system, owner: legacy.LOADER, space: 36,
+    executable: true, data: { space: 36, program: "bpf-upgradeable-loader",
+      parsed: { type: "program", info: { programData: legacy.key } } } };
   const guarded = await rpcRun(issued, [genesisStep(), accountStep(2, executable)]);
   rejected(guarded, "UNSUPPORTED_PROFILE", "UNSUPPORTED");
-  assert.deepEqual(rpcDispatches(guarded).map((event) => event.operation_kind), ["rpc.genesis.read", "rpc.account.read"]);
+  assert.deepEqual(dispatches(guarded).map((event) => event.operation_kind), ["rpc.genesis.read", "rpc.account.read"]);
   assert.ok(denied(guarded).some((event) => event.operation_kind === "fixture.unexpected-operation"));
 });
 

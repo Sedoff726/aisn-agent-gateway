@@ -134,11 +134,35 @@ function fullAccountLength(a:Dict):number {
  obj(parsed.info);
  const length=nat(data.space);
  if(a.space!==undefined&&nat(a.space)!==length)return malformed();
+ // These are consistency checks on provider metadata, not decoded bytes.
+ // Known parsers may not describe an account owned by a different program.
+ const owner=pubkey(a.owner), executable=bool(a.executable), program=data.program, type=parsed.type;
+ const parserOwner=program==='system'||program==='nonce'?SYSTEM:program==='spl-token'?TOKEN:program==='spl-token-2022'?TOKEN22:program==='bpf-upgradeable-loader'?UPGRADABLE:null;
+ if(parserOwner!==null&&parserOwner!==owner)return malformed();
+ if(owner===SYSTEM){
+  // Keep the existing system/account compatibility shape; native nonce parser
+  // is also valid. Neither form proves the provider's claimed data length.
+  if(executable||!((program==='system'&&type==='account')||(program==='nonce'&&type==='initialized'&&length>0)))return malformed();
+ }else if(owner===TOKEN||owner===TOKEN22){
+  if(executable||parserOwner!==owner||length===0)return malformed();
+  // SPL Token base layouts are fixed. Token-2022 extension data begins
+  // after the 165-byte account base and an account type byte. Multisig is fixed.
+  const base=type==='mint'?82:type==='account'?165:type==='multisig'?355:null;
+  if(base!==null&&length!==base&&(owner!==TOKEN22||type==='multisig'||length<166||length===355))return malformed();
+ }else if(owner===UPGRADABLE){
+  if(parserOwner!==owner||(type==='program')!==executable||(executable&&length!==36))return malformed();
+ }
  return length;
 }
 async function inspectAddress(address:string,s:Session):Promise<Dict>{const a=await s.account(address);if(!a)throw new Fault('NOT_FOUND','Account not found at requested commitment.');const owner=pubkey(a.owner),executable=bool(a.executable);const length=fullAccountLength(a);const base:Dict={address,owner,lamports:amount(a.lamports),executable,data_length:length};if(executable)return {...base,...await programInfo(address,a,s)};if(owner===TOKEN||owner===TOKEN22)return {...base,...tokenInfo(a,s),token_program:owner===TOKEN?'spl-token':'spl-token-2022'};if(owner===SYSTEM)return {...base,type:'system_account'};s.warn('UNSUPPORTED_ACCOUNT_TYPE');return {...base,type:'unknown_account'};}
 function instruction(x:unknown,s:Session):Dict{const i=obj(x);const p=pubkey(i.programId);if(i.parsed&&[SYSTEM,TOKEN,TOKEN22].includes(p)){const parsed=obj(i.parsed);return {program_id:p,parsed_type:text(parsed.type,64),detail_status:'summary_only'};}s.warn('UNSUPPORTED_INSTRUCTION');let discriminator:string|null=null;if(typeof i.data==='string'&&i.data.length<=88){try{discriminator=Array.from(decode58(i.data).slice(0,8),v=>v.toString(16).padStart(2,'0')).join('');}catch{/* no raw data */}}return {program_id:p,discriminator,detail_status:'unsupported'};}
-async function inspectTx(signature:string,s:Session):Promise<Dict>{const raw=await s.rpc('getTransaction',[signature,{encoding:'jsonParsed',commitment:'confirmed',maxSupportedTransactionVersion:0}]);if(raw===null)throw new Fault('NOT_FOUND','Transaction unavailable at requested commitment.');const r=obj(raw);const slot=s.slot(r.slot);if(r.version!=='legacy'&&r.version!==0)throw new Fault('UNSUPPORTED_TX_VERSION','Unsupported transaction version.');const tx=obj(r.transaction);if(arr(tx.signatures)[0]!==signature)return malformed();const msg=obj(tx.message);const keys=arr(msg.accountKeys).map(x=>{const k=obj(x);return {address:pubkey(k.pubkey),signer:bool(k.signer),writable:bool(k.writable),source:k.source==='lookupTable'?'lookup_table':'transaction'};});const instructions=arr(msg.instructions).map(i=>instruction(i,s));if(instructions.some(i=>i.detail_status==='summary_only'))s.warn('INSTRUCTION_DETAILS_SUMMARY_ONLY');const base:Dict={type:'transaction',signature,slot,version:r.version,accounts:keys,instructions};if(r.meta===null){s.warn('TRANSACTION_META_UNAVAILABLE');return base;}const meta=obj(r.meta),failed=txFailed(meta);const pre=arr(meta.preBalances),post=arr(meta.postBalances);if(pre.length!==keys.length||post.length!==keys.length)return malformed();const balances=keys.map((k,i)=>({address:k.address,delta_lamports:(BigInt(amount(post[i]))-BigInt(amount(pre[i]))).toString()}));const inner=meta.innerInstructions===null||meta.innerInstructions===undefined?null:arr(meta.innerInstructions).map(x=>{const o=obj(x);return {index:nat(o.index),instructions:arr(o.instructions).map(i=>instruction(i,s))};});if(inner===null)s.warn('INNER_INSTRUCTIONS_UNAVAILABLE');if((Array.isArray(meta.preTokenBalances)&&meta.preTokenBalances.length)||(Array.isArray(meta.postTokenBalances)&&meta.postTokenBalances.length))s.warn('TOKEN_BALANCE_CHANGES_NOT_IMPLEMENTED');return {...base,execution_status:failed?'failed':'success',transaction_error:failed?'TRANSACTION_ERROR':null,fee_lamports:amount(meta.fee),balance_changes:balances,inner_instructions:inner};}
+function accountSource(k:Dict,version:'legacy'|0,s:Session):'transaction'|'lookup_table' {
+ if(!Object.hasOwn(k,'source')&&version==='legacy'){s.warn('LEGACY_ACCOUNT_SOURCE_INFERRED');return 'transaction';}
+ if(k.source==='transaction')return 'transaction';
+ if(k.source==='lookupTable'&&version===0&&k.signer===false)return 'lookup_table';
+ return malformed();
+}
+async function inspectTx(signature:string,s:Session):Promise<Dict>{const raw=await s.rpc('getTransaction',[signature,{encoding:'jsonParsed',commitment:'confirmed',maxSupportedTransactionVersion:0}]);if(raw===null)throw new Fault('NOT_FOUND','Transaction unavailable at requested commitment.');const r=obj(raw);const slot=s.slot(r.slot);const version=r.version;if(version!=='legacy'&&version!==0)throw new Fault('UNSUPPORTED_TX_VERSION','Unsupported transaction version.');const tx=obj(r.transaction);if(arr(tx.signatures)[0]!==signature)return malformed();const msg=obj(tx.message);const keys=arr(msg.accountKeys).map(x=>{const k=obj(x);return {address:pubkey(k.pubkey),signer:bool(k.signer),writable:bool(k.writable),source:accountSource(k,version,s)};});const instructions=arr(msg.instructions).map(i=>instruction(i,s));if(instructions.some(i=>i.detail_status==='summary_only'))s.warn('INSTRUCTION_DETAILS_SUMMARY_ONLY');const base:Dict={type:'transaction',signature,slot,version:r.version,accounts:keys,instructions};if(r.meta===null){s.warn('TRANSACTION_META_UNAVAILABLE');return base;}const meta=obj(r.meta),failed=txFailed(meta);const pre=arr(meta.preBalances),post=arr(meta.postBalances);if(pre.length!==keys.length||post.length!==keys.length)return malformed();const balances=keys.map((k,i)=>({address:k.address,delta_lamports:(BigInt(amount(post[i]))-BigInt(amount(pre[i]))).toString()}));const inner=meta.innerInstructions===null||meta.innerInstructions===undefined?null:arr(meta.innerInstructions).map(x=>{const o=obj(x);return {index:nat(o.index),instructions:arr(o.instructions).map(i=>instruction(i,s))};});if(inner===null)s.warn('INNER_INSTRUCTIONS_UNAVAILABLE');if((Array.isArray(meta.preTokenBalances)&&meta.preTokenBalances.length)||(Array.isArray(meta.postTokenBalances)&&meta.postTokenBalances.length))s.warn('TOKEN_BALANCE_CHANGES_NOT_IMPLEMENTED');return {...base,execution_status:failed?'failed':'success',transaction_error:failed?'TRANSACTION_ERROR':null,fee_lamports:amount(meta.fee),balance_changes:balances,inner_instructions:inner};}
 function validateTx(x:unknown):string{if(typeof x!=='string'||x.length>1644)return invalid('Expected bounded serialized base64 transaction.');const b=bytes64(x);if(b.length<1||b.length>1232)return invalid('Invalid transaction size.');let n=0,p=0,shift=0;for(;;){const v=b[p++];if(v===undefined||p>3)return invalid('Invalid signature vector.');n|=(v&127)<<shift;if(!(v&128)){if(p>1&&(v&127)===0)return invalid('Noncanonical signature vector.');break;}shift+=7;}if(n>19)return invalid('Too many signatures.');const m=p+n*64;const first=b[m];if(first===undefined)return invalid('Missing transaction message.');if((first&128)!==0&&first!==128)throw new Fault('UNSUPPORTED_TX_VERSION','Only legacy/v0 simulation is supported.');const header=m+((first&128)!==0?1:0);if(b.length<header+36||b[header]!==n)return invalid('Invalid transaction message header.');return x;}
 
 // Canonical EXP-001 legacy wire format: one fee payer/signer, one program, one instruction.
@@ -163,6 +187,7 @@ async function verifySelfTest(signature:string,program:string,s:Session,expected
  const t=obj(r.transaction),signatures=arr(t.signatures),msg=obj(t.message),keys=arr(msg.accountKeys),ixs=arr(msg.instructions);
  if(signatures.length!==1||signatures[0]!==signature||keys.length!==2||ixs.length!==1)return failProof();
  const payer=obj(keys[0]),prg=obj(keys[1]),ix=obj(ixs[0]);const signer=pubkey(payer.pubkey);
+ if([payer,prg].some(k=>Object.hasOwn(k,'source')&&k.source!=='transaction'))return failProof();
  if(signer===program||payer.signer!==true||payer.writable!==true||prg.pubkey!==program||prg.signer!==false||prg.writable!==false||ix.programId!==program)return failProof();
  const accounts=arr(ix.accounts);if(accounts.length!==1||accounts[0]!==signer||typeof ix.data!=='string')return failProof();
  const data=decode58(ix.data);if(data.length!==18||data[0]!==0||data[1]!==1)return failProof();const challenge=hex(data.slice(2));
@@ -202,6 +227,7 @@ export class Gateway {
  const signer=d.expected_signer===undefined?undefined:target(d.expected_signer,'address').value;
  const challenge=d.expected_challenge;if(challenge!==undefined&&(typeof challenge!=='string'||!/^[0-9a-f]{32}$/.test(challenge)))return invalid('Expected lowercase 16-byte hex challenge.');
  if(!this.programId)throw new Fault('DEPLOYMENT_NOT_CONFIGURED','No verified Devnet deployment configured.');
+ if(operation==='build_self_test'&&t.value===this.programId)return invalid('Fee payer cannot equal program ID.');
  await s.check();commitment=operation==='build_self_test'?'confirmed':'finalized';
  result=operation==='build_self_test'?await buildSelfTest(t.value,this.programId,s):await verifySelfTest(t.value,this.programId,s,signer,challenge as string|undefined);
  }

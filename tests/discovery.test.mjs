@@ -57,6 +57,15 @@ test('public discovery is a deterministic projection with consistent source and 
   assert.match(read('RELEASE_STATUS.md'), /2c1d970bd87913ef9e2fb1cf8cb20c7481567bd1/);
 });
 
+function advertisedInput(name, file) {
+  const schema = json(file);
+  if (name === 'prepare_feedback') {
+    assert.ok(Array.isArray(schema.allOf));
+    delete schema.allOf;
+  }
+  return schema;
+}
+
 test('manifest, envelope and local transport list agree on the exact seven schemas and effects', () => {
   const tools = listTools();
   for (const list of [
@@ -69,7 +78,7 @@ test('manifest, envelope and local transport list agree on the exact seven schem
     const descriptor = PUBLIC_DISCOVERY.tools[i];
     assert.equal(declared.input_schema, 'schema/' + tool.name + '.input.json');
     assert.equal(declared.output_schema, PUBLIC_DISCOVERY.response_envelope);
-    assert.deepEqual(tool.inputSchema, json(declared.input_schema));
+    assert.deepEqual(tool.inputSchema, advertisedInput(tool.name, declared.input_schema));
     assert.equal(tool.inputSchema.additionalProperties, false);
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.annotations.destructiveHint, false);
@@ -329,7 +338,7 @@ test('offline SDK, launcher and real MCP stdio agree without local-tests or wall
     await client.connect(transport);
     const {tools} = await client.listTools();
     assert.deepEqual(tools.map(tool => tool.name), operations);
-    for (const tool of tools) assert.deepEqual(tool.inputSchema, json('schema/' + tool.name + '.input.json'));
+    for (const tool of tools) assert.deepEqual(tool.inputSchema, advertisedInput(tool.name, 'schema/' + tool.name + '.input.json'));
     const mcp = await client.callTool({name:'protocol_info', arguments:request});
     assert.equal(mcp.isError, false);
     assert.deepEqual(JSON.parse(mcp.content[0].text), mcp.structuredContent);

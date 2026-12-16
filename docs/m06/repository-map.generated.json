@@ -207,7 +207,7 @@
       "tests": [
         {
           "path": "tests/core-inspector.test.mjs",
-          "sha256": "78d44839e40cf1a889803e63095badd1f6027ff9636e7c03822b35a650230abe"
+          "sha256": "929c49bb9767618d21504fe6907746252a346184777ddd288afdaca28a6fc236"
         },
         {
           "path": "tests/module-registry.test.mjs",
@@ -343,7 +343,7 @@
       "tests": [
         {
           "path": "tests/core-inspector.test.mjs",
-          "sha256": "78d44839e40cf1a889803e63095badd1f6027ff9636e7c03822b35a650230abe"
+          "sha256": "929c49bb9767618d21504fe6907746252a346184777ddd288afdaca28a6fc236"
         },
         {
           "path": "tests/module-registry.test.mjs",
@@ -427,7 +427,7 @@
         },
         {
           "path": "tests/sdk.test.mjs",
-          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+          "sha256": "0621c98fdacd6f85524be7fd2dd45a4ad7ccc27220748de493362ee4e68a86cd"
         }
       ],
       "documentation": [
@@ -499,7 +499,7 @@
         },
         {
           "path": "tests/self-test.test.mjs",
-          "sha256": "acab1fabd95ae1e3ba06a2bb5781bbed23aabdda14ebcf01d189261a9b2c4b0a"
+          "sha256": "8d14403a4718fa20e10219555bb67fab8aa7bca10c130733bc4f525268efa742"
         }
       ],
       "documentation": [
@@ -651,7 +651,7 @@
         },
         {
           "path": "tests/sdk.test.mjs",
-          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+          "sha256": "0621c98fdacd6f85524be7fd2dd45a4ad7ccc27220748de493362ee4e68a86cd"
         },
         {
           "path": "tests/token-account-module.test.mjs",
@@ -723,7 +723,7 @@
         },
         {
           "path": "tests/sdk.test.mjs",
-          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+          "sha256": "0621c98fdacd6f85524be7fd2dd45a4ad7ccc27220748de493362ee4e68a86cd"
         },
         {
           "path": "tests/token-mint-module.test.mjs",
@@ -795,7 +795,7 @@
         },
         {
           "path": "tests/sdk.test.mjs",
-          "sha256": "803a8c78f5018f84b25345e31e53ab1d1ba72a83406f24af23b775b4cf714964"
+          "sha256": "0621c98fdacd6f85524be7fd2dd45a4ad7ccc27220748de493362ee4e68a86cd"
         },
         {
           "path": "tests/transaction-module.test.mjs",
@@ -1005,7 +1005,7 @@
     },
     {
       "path": "packages/sdk/src/index.ts",
-      "sha256": "63d0639be3be7335f91749d5b37b4f8cf736567c354b7a68fc8d097eaa139cfa"
+      "sha256": "6f11a530a1d43e9f388bb15905e74dc746cd829c37ce7a1ee96a359286d20b7d"
     },
     {
       "path": "packages/sdk/src/rpc-json.ts",

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {QuotaController,quotaConfig,BUDGET_NAME,PUBLIC_BUDGET_NAME} from '../packages/remote/quota.mjs';
+import {QuotaController,quotaConfig,BUDGET_NAME,PUBLIC_BUDGET_NAME,ANKR_BUDGET_NAME} from '../packages/remote/quota.mjs';
 import worker,{createCloudflareWorker} from '../packages/remote/worker.mjs';
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 import {DEVNET} from '../packages/sdk/dist/index.js';
@@ -22,10 +22,11 @@ function rig(overrides={},start=Date.now()){
   let now=start;const s=storage(),e={...env,...overrides};
   let q=new QuotaController(s,e,{clock:()=>now});
   const publicStore=storage();let pub=new QuotaController(publicStore,e,{clock:()=>now});
+  const ankrStore=storage();let ankr=new QuotaController(ankrStore,e,{clock:()=>now});
   const calls=[];
-  const fetcher=async(url,init)=>{calls.push({url,body:JSON.parse(init.body)});return (new URL(url).pathname.startsWith('/public/')?pub:q).fetch(new Request(url,init));};
-  const namespace={idFromName(name){assert.ok([BUDGET_NAME,PUBLIC_BUDGET_NAME].includes(name));return name;},get(id){assert.ok([BUDGET_NAME,PUBLIC_BUDGET_NAME].includes(id));return {fetch:fetcher};}};
-  return {s,publicStore,e:{...e,GATEWAY_QUOTA:namespace},calls,advance:n=>{now+=n;},restart:()=>{q=new QuotaController(s,e,{clock:()=>now});pub=new QuotaController(publicStore,e,{clock:()=>now});},
+  const fetcher=async(url,init)=>{calls.push({url,body:JSON.parse(init.body)});return (new URL(url).pathname.startsWith('/public/')?pub:new URL(url).pathname.startsWith('/ankr/')?ankr:q).fetch(new Request(url,init));};
+  const namespace={idFromName(name){assert.ok([BUDGET_NAME,PUBLIC_BUDGET_NAME,ANKR_BUDGET_NAME].includes(name));return name;},get(id){assert.ok([BUDGET_NAME,PUBLIC_BUDGET_NAME,ANKR_BUDGET_NAME].includes(id));return {fetch:fetcher};}};
+  return {s,publicStore,ankrStore,e:{...e,GATEWAY_QUOTA:namespace},calls,advance:n=>{now+=n;},restart:()=>{q=new QuotaController(s,e,{clock:()=>now});pub=new QuotaController(publicStore,e,{clock:()=>now});ankr=new QuotaController(ankrStore,e,{clock:()=>now});},
     call:(path,id)=>fetcher('https://quota.invalid/'+path,{method:'POST',body:JSON.stringify({id})})};
 }
 const id=()=>crypto.randomUUID();
@@ -207,4 +208,72 @@ test('no fallback on provider rate limit, redirect, wrong genesis, ambiguous fai
     assert.ok(trace.every(u=>u===env.AISN_REMOTE_RPC_URL),mode);
     assert.equal(r.publicStore.data.size,0,mode);
   }
+});
+
+const ankrKey='fixture-ankr-private-key-123';
+const ankrUrl='https://rpc.ankr.com/solana_devnet/'+ankrKey;
+const ankrEnv={AISN_REMOTE_RPC_MODE:'ankr',AISN_REMOTE_ANKR_ENABLED:'true',AISN_REMOTE_ANKR_APPROVED:'true',
+  AISN_REMOTE_ANKR_RPC_KEY:ankrKey,AISN_REMOTE_PROVIDER_APPROVED:'false',
+  AISN_REMOTE_ANKR_REQUESTS_PER_MINUTE:'12',AISN_REMOTE_ANKR_REQUESTS_PER_HOUR:'120',AISN_REMOTE_ANKR_REQUESTS_PER_DAY:'500',AISN_REMOTE_ANKR_REQUESTS_PER_31_DAYS:'10000',
+  AISN_REMOTE_ANKR_RPC_UNITS_PER_MINUTE:'4',AISN_REMOTE_ANKR_RPC_UNITS_PER_HOUR:'160',AISN_REMOTE_ANKR_RPC_UNITS_PER_DAY:'1000',AISN_REMOTE_ANKR_RPC_UNITS_PER_31_DAYS:'20000',
+  AISN_REMOTE_ANKR_RPC_UNIT_WEIGHT:'1',AISN_REMOTE_ANKR_RPC_DISPATCH_PER_3_SECONDS:'4',AISN_REMOTE_ANKR_MAX_CONCURRENT:'8'};
+test('Ankr independent durable budget, global admission, telemetry and no fallback',async()=>{
+  const points=[],r=rig({...publicEnv,...ankrEnv,AISN_OBS_TELEMETRY_ENABLED:'true',AISN_OBSERVATIONS:{writeDataPoint:p=>points.push(p)}});
+  const mock=f.mock({getAccountInfo:f.account(f.system)});const w=createCloudflareWorker({rpcFetch:async(url,init)=>{
+    assert.deepEqual(init.headers,{'content-type':'application/json'});assert.equal(init.redirect,'error');
+    return mock.fetcher(url,init);
+  }});
+  const h=await (await w.fetch(get('/health'),r.e)).json();
+  assert.equal(h.rpc_route,'ankr');assert.equal(h.rpc_ready,true);assert.equal(h.public_backup_ready,false);
+  const x=await w.fetch(inspect(),r.e);assert.equal(x.status,200);assert.equal((await x.json()).status,'ok');
+  assert.deepEqual(mock.calls.map(c=>[c.url,c.method]),[[ankrUrl,'getGenesisHash'],[ankrUrl,'getAccountInfo']]);
+  assert.equal(r.s.data.get('budget-v1').month[0][2],0);
+  assert.equal(r.publicStore.data.size,0);
+  assert.equal(r.ankrStore.data.get('ankr-budget-v1').month[0][2],4);
+  assert.deepEqual(points.filter(p=>p.blobs[7]==='rpc_dispatched').map(p=>p.blobs.slice(10,12)),[['ankr','getGenesisHash'],['ankr','getAccountInfo']]);
+  assert(!JSON.stringify(points).includes(ankrKey));
+  assert(!JSON.stringify(r.calls).includes(ankrKey));
+  r.restart();await code(w.fetch(inspect(),r.e),429);assert.equal(mock.calls.length,2);
+});
+test('Ankr explicit approval, key, valid quotas and fixed endpoint are mandatory',async()=>{
+  assert.equal(quotaConfig({...env,...ankrEnv,AISN_REMOTE_ANKR_RPC_UNITS_PER_31_DAYS:'20001'},'ankr'),null);
+  assert.equal(quotaConfig({...env,...ankrEnv,AISN_REMOTE_ANKR_RPC_UNIT_WEIGHT:'2'},'ankr'),null);
+  assert.equal(quotaConfig({...env,...ankrEnv,AISN_REMOTE_ANKR_RPC_DISPATCH_PER_3_SECONDS:'5'},'ankr'),null);
+  for(const override of [{AISN_REMOTE_ANKR_ENABLED:'false'},{AISN_REMOTE_ANKR_APPROVED:'false'},{AISN_REMOTE_ANKR_RPC_KEY:undefined},{AISN_REMOTE_ANKR_RPC_KEY:'evil/path'},{AISN_REMOTE_ANKR_RPC_KEY:'https://evil.invalid'},{AISN_REMOTE_ANKR_RPC_UNITS_PER_MINUTE:'0'},{AISN_REMOTE_RPC_ENABLED:'false'}]){
+    const r=rig({...ankrEnv,...override});const w=createCloudflareWorker({rpcFetch:async()=>assert.fail('unexpected RPC')});
+    const h=await (await w.fetch(get('/health'),r.e)).json();assert.equal(h.rpc_ready,false);assert.equal(h.rpc_route,null);
+    await code(w.fetch(inspect(),r.e),503);
+    assert.equal(r.ankrStore.data.size,0);
+  }
+});
+test('Ankr failure never falls back to Helius/public, and does not leak secret',async()=>{
+  for(const response of [()=>new Response('',{status:403}),()=>new Response('',{status:429}),()=>new Response('',{status:503}),()=>new Response('',{status:302,headers:{location:'https://evil.invalid'}}),()=>Response.json({jsonrpc:'2.0',id:1,result:'wrong-genesis'}),()=>{throw Error(ankrKey)}]){
+    const r=rig({...publicEnv,...ankrEnv,AISN_REMOTE_PROVIDER_APPROVED:'true'});let n=0;
+    const w=createCloudflareWorker({rpcFetch:async(url)=>{assert.equal(url,ankrUrl);n++;return response()}});
+    const result=await w.fetch(inspect(),r.e);const data=await result.text();
+    assert.equal(JSON.parse(data).status,'error');assert(!data.includes(ankrKey));assert.equal(n,1);
+    assert.equal(r.publicStore.data.size,0);assert.equal(r.s.data.get('budget-v1').month[0][2],0);
+  }
+});
+test('Ankr secret echo in simulation result is blocked',async()=>{
+  const r=rig(ankrEnv);
+  const mock=f.mock({simulateTransaction:{context:{slot:123},value:{err:null,logs:['echo '+ankrKey],unitsConsumed:10}}});
+  const w=createCloudflareWorker({rpcFetch:mock.fetcher});
+  const request=new Request(root+'/v1/tools/simulate',{method:'POST',headers:{'content-type':'application/json','aisn-data-consent':'public-test-only'},body:JSON.stringify({schema_version:1,network:DEVNET,transaction_base64:f.serialized()})});
+  const response=await w.fetch(request,r.e);assert.equal(response.status,503);assert(!(await response.text()).includes(ankrKey));
+  assert.equal(mock.calls.length,2);
+});
+for(const era of ['legacy','modern'])test('Ankr '+era+' actual MCP read-only tool routes and records provider',async()=>{
+  const points=[],r=rig({...ankrEnv,AISN_OBS_TELEMETRY_ENABLED:'true',AISN_OBSERVATIONS:{writeDataPoint:p=>points.push(p)}});
+  const mock=f.mock({getAccountInfo:f.account(f.system)}),w=createCloudflareWorker({rpcFetch:mock.fetcher});
+  const transport=new StreamableHTTPClientTransport(new URL(root+'/mcp'),{fetch:(input,init)=>w.fetch(new Request(input,init),r.e)});
+  const c=new Client({name:'fixture',version:'1'},{versionNegotiation:{mode:era==='modern'?{pin:'2026-07-28'}:'legacy'}});
+  try{
+    await c.connect(transport);
+    const p=await c.callTool({name:'protocol_info',arguments:{schema_version:1,network:DEVNET}});assert.equal(p.structuredContent.status,'ok');assert.equal(mock.calls.length,0);
+    const x=await c.callTool({name:'inspect',arguments:{schema_version:1,network:DEVNET,target:f.address}});assert.equal(x.structuredContent.status,'ok');assert.equal(x.structuredContent.usage.rpc_calls,2);
+    assert.deepEqual(mock.calls.map(c=>c.url),[ankrUrl,ankrUrl]);
+  }finally{await c.close();}
+  assert.deepEqual(points.filter(p=>p.blobs[7]==='rpc_dispatched').map(p=>p.blobs[10]),['ankr','ankr']);
+  assert(!JSON.stringify(points).includes(ankrKey));
 });

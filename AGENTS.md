@@ -4,7 +4,8 @@ Follow the operator's task and permissions. Start with [SKILL](SKILL.md), [READM
 
 ## Use the tools
 
-- Hosted MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. Initialize, list tools, then use the selected operation. Local MCP: `node packages/mcp/server.mjs` after build.
+- Direct public REST read: follow the one-request System Program inspect example in [README](README.md#first-read-in-one-https-request); no discovery prelude required.
+- Hosted MCP: https://aisn-remote-gateway.infactosnews.workers.dev/mcp. Negotiate the revision (legacy initialize/initialized or modern server/discover), list tools as needed, then use the selected operation. Local MCP: `node packages/mcp/server.mjs` after build.
 - Node 22.16+ (22) or 24.14+ (24): `node aisn protocol_info` offline; use an authorized Devnet `AISN_RPC_URL` for reads. Shared public endpoints may be rate-limited; keep provider keys local.
 - Python 3.9+ stdlib: `python3 -I clients/python/aisn_read.py environment`; authorized live operation: `probe`.
 - Readiness, if needed: `node scripts/runtime-check.mjs`; live `--live-read-only --route node|python|both`; `--sponsor-health` is a separate GET.

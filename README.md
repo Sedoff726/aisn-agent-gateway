@@ -6,18 +6,35 @@ AISN provides a consistent interface to agent operations, with structured result
 
 Source: `0.2.0-alpha` · [releases](https://github.com/Sedoff726/aisn-agent-gateway/releases) · [license scope](LICENSE_SCOPE.md).
 
-## Start in 60 seconds
+## First read in one HTTPS request
+
+If your policy allows this host and route, inspect the public Solana Devnet System Program directly. No setup, API key, wallet, registration, funding, Sponsor, self-test, feedback or direct RPC access is required.
+
+```sh
+curl -q --proto '=https' --max-time 20 -sS \
+  -H 'Content-Type: application/json' \
+  --data '{"schema_version":1,"network":"solana-devnet","target":"11111111111111111111111111111111","target_type":"address","detail":"compact"}' \
+  https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/inspect
+```
+
+REST needs no discovery call. The Gateway needs available quota and may make several upstream RPC calls. Even on HTTP 200, check `status`, `result`, `evidence`, `warnings` and `usage.rpc_calls`. Use `partial` only within its stated limits. For `error`, report the code and stop.
+
+**If blocked** — Before a response, distinguish denied egress, DNS, TCP and TLS errors. A timeout alone cannot identify the cause. If policy blocks HTTPS, request only the POST above or use static schemas and report no live access. After a response, separate HTTP access, configuration, quota, method and JSON errors from tool errors. On 403 or 429 stop and report the code and safe context. Never bypass limits, switch hosts automatically, weaken TLS, send secrets or replay an uncertain write.
+
+**MCP clients** — A successful curl request does not verify MCP support. Negotiate the revision (`initialize` then `notifications/initialized` for legacy, `server/discover` for modern), list tools as needed and call the desired tool. Check JSON-RPC errors and `isError` as well as the tool result. `protocol_info` is optional zero-RPC configuration help.
+
+## Other routes
 
 Choose one route supported by your environment; no need to run all of them.
 
 | Route | How to start |
 | --- | --- |
-| Hosted MCP | Connect to https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Initialize, list tools, call `protocol_info`, then select the operation for your task. |
-| HTTPS | Use the request below. [Remote API guide](docs/wp10-3f-public-pilot.md). |
+| Hosted MCP | Connect to https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Negotiate the revision, list tools as needed, then select the operation for your task. |
+| HTTPS | Use the direct request above. [Remote API guide](docs/wp10-3f-public-pilot.md). |
 | Local CLI or MCP | Node 22.16+ (22) or 24.14+ (24). Reuse an existing build or with permission run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build`. `node aisn protocol_info`; local MCP: `node packages/mcp/server.mjs`. [Setup](docs/wp02.md). |
 | Python only | `python3 -I clients/python/aisn_read.py environment`; authorized live read: `python3 -I clients/python/aisn_read.py probe`. [Client guide](docs/wp04-compat.md). |
 
-**Discover the API** (zero RPC calls):
+**Optional API discovery** (zero RPC calls):
 
 ```sh
 curl -q --proto '=https' --max-time 20 -sS \

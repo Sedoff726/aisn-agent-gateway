@@ -16,3 +16,39 @@ test('feedback byte cap and field limits',async()=>{const r=await run({...base,g
 test('feedback transport schema and CLI stdin match SDK',async()=>{const t=listTools().find(t=>t.name==='prepare_feedback');assert.equal(t.annotations.openWorldHint,false);assert.equal(t.annotations.readOnlyHint,true);const p=spawnSync(process.execPath,['aisn','prepare_feedback','--stdin'],{input:JSON.stringify(base),encoding:'utf8'});assert.equal(p.status,0,p.stderr);const r=JSON.parse(p.stdout);assert.deepEqual(r.result,(await run(base)).result);assert.equal(asMcpResult(r).isError,false);assert.equal(spawnSync(process.execPath,['aisn','prepare_feedback','raw'],{encoding:'utf8'}).status,2);});
 
 test('feedback accepts legacy and current source versions, emits current metadata',async()=>{for(const sdk_version of ['0.1.0-alpha',VERSION]){const r=await run({...base,sdk_version});assert.equal(r.status,'ok');assert.equal(r.sdk_version,VERSION);assert.equal(r.result.report.sdk_version,VERSION);assert.equal(r.result.published,false);}});
+
+test('advertised preview keeps conditional requirements in the domain validator',async()=>{
+  async function rejected(input){
+    const r=await run(input);
+    assert.equal(r.status,'error');
+    assert.equal(r.error.code,'INVALID_INPUT');
+    assert.equal(r.result,null);
+    assert.ok(!JSON.stringify(r).includes('Private canary'));
+  }
+  for(const field of ['operation','goal_summary','expected','actual']){
+    const incomplete={...base};
+    delete incomplete[field];
+    await rejected(incomplete);
+    await rejected({...base,[field]:null});
+  }
+  const nullable={suggested_capability:null,agent_model:null,error_code:null,repro:null};
+  const ordinary=await run(base);
+  assert.equal(ordinary.status,'ok');
+  assert.deepEqual((await run({...base,...nullable})).result,ordinary.result);
+  const minimal={schema_version:1,network:base.network,type:'SECURITY'};
+  for(const input of [minimal,...['0.1.0-alpha',VERSION].map(sdk_version=>({...minimal,sdk_version,public_posting_consent:true}))]){
+    const r=await run(input);
+    assert.equal(r.status,'ok');
+    assert.equal(r.result.report,null);
+    assert.equal(r.result.published,false);
+    assert.equal(r.result.public_posting_allowed,false);
+  }
+  const details={operation:'inspect',goal_summary:'Private canary',expected:'Private canary',
+    actual:'Private canary',suggested_capability:'Private canary',agent_model:'Private canary',
+    error_code:'INVALID_INPUT',repro:{public_fixture_id:'fixture',steps:['Private canary']}};
+  for(const [field,value] of Object.entries(details)){
+    for(const v of [value,null])await rejected({...minimal,[field]:v});
+  }
+  await rejected({...minimal,extra:'Private canary'});
+  await rejected({...base,sdk_version:'unknown'});
+});

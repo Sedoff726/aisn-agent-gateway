@@ -1,3 +1,4 @@
+import capabilitiesManifest from '../../manifests/capabilities.json' with {type:'json'};
 // Portable server-side operation telemetry, OBS-01B/T1.
 // No network, filesystem, client identity, payload logging or new dependencies.
 // Sink is a trusted synchronous Analytics Engine binding, not a caller URL.
@@ -5,7 +6,7 @@ export const SCHEMA = 'aisn-operation-v1';
 const set = values => new Set(values);
 const OPS = set(['protocol_info','inspect','discover','simulate','build_self_test','verify_self_test','prepare_feedback']);
 const TRANSPORTS = set(['rest','mcp']);
-const PROVIDERS = set(['helius','public-devnet']);
+const PROVIDERS = set(['helius','public-devnet','ankr']);
 const METHODS = set(['getGenesisHash','getAccountInfo','getTransaction','simulateTransaction','getLatestBlockhash']);
 const REASONS = set(['NONE','INVALID_INPUT','INVALID_JSON','DATA_CONSENT_REQUIRED','QUOTA_EXHAUSTED','QUOTA_UNAVAILABLE','RPC_DISABLED','RPC_UNAVAILABLE','RESPONSE_LIMIT','CONFIG_UNAVAILABLE','INTERNAL_ERROR','NOT_FOUND','METHOD_FORBIDDEN','BODY_FORBIDDEN','BODY_LIMIT','LENGTH_MISMATCH','CONTENT_TYPE','CONTENT_ENCODING','QUERY_FORBIDDEN','HOST_FORBIDDEN','ORIGIN_FORBIDDEN','SUBSCRIPTIONS_DISABLED','BODY_TIMEOUT','NETWORK_FORBIDDEN','NETWORK_MISMATCH','RPC_RATE_LIMIT','TIMEOUT','UNSUPPORTED_ACCOUNT_TYPE','UNSUPPORTED_TX_VERSION','UNSUPPORTED_PROGRAM','DEPLOYMENT_NOT_CONFIGURED','SELF_TEST_NOT_VERIFIED','SIMULATION_ERROR','MCP_NOT_EXECUTED','UNCLASSIFIED_REASON']);
 const OUTCOMES = set(['completed','partial','denied','failed','unknown']);
@@ -18,7 +19,7 @@ const safeReason = value => REASONS.has(value) ? value : 'UNCLASSIFIED_REASON';
 const duration = (now, start) => Number.isFinite(now) && Number.isFinite(start) ? Math.max(0,Math.min(MAX_DURATION,Math.floor(now-start))) : -1;
 const noop = Object.freeze({dispatch:()=>false,finish:()=>false});
 const validId = v => typeof v==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v);
-const profile = Object.freeze({module:'Gateway',worker:'aisn-remote-gateway',version:'0.1.0-alpha',network:'solana-devnet'});
+const profile = Object.freeze({module:'Gateway',worker:'aisn-remote-gateway',version:capabilitiesManifest.discovery.source.version,network:'solana-devnet'});
 // No payload or arbitrary attributes are accepted. "controlled" is an explicit
 // server-side test option only, never determined from request headers/body.
 export function createGatewayTelemetry({enabled=false,binding=null,controlled=false,clock=()=>performance.now(),randomId=()=>crypto.randomUUID()}={}) {

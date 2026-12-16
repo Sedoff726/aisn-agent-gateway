@@ -13,6 +13,13 @@
 - Helius is an option for an authorized local RPC connection; it is not approved for the public hosted AISN Gateway without explicit provider authorization.
 - No Mainnet writes, real funds or custody. No claim of independently verified completion, adoption or token savings without measured evidence. [Architecture](docs/ARCHITECTURE.md).
 
+## Hosted Core update — AC03 / AC04 (2026-12-16 UTC)
+
+- Owner deployment/readback: Core Worker version `525265a4-31d4-4a8e-8b69-47c95cdfddc4`, deployment `760f3b62-ccf9-4982-92c2-9a92de811fec`, bundle SHA-256 `5f5b5122d76bf2760936abc8d78d8b15f914a411d2e26aefb6b6caf13fbf9b2f`. At acceptance, eight live checks passed; Ankr inspect reported four RPC calls, partial with IDL_UNAVAILABLE and NON_ATOMIC_SLOTS. Not a current uptime guarantee or independent upstream attestation.
+- Independent Dot AC04: one HTTPS request to inspect the System Program, two reported RPC calls; legacy and modern MCP wire checks, projected feedback schema, invalid fee payer with zero reported RPC, inspect/discover and unsigned build verified. GO_WITH_LIMITATIONS. Native host import and external Count API not run. Simulation returned failed execution; historical self-test signature not found. Token savings, signing, submission and Mainnet support not established.
+- Additional Dot T5A: five live REST feedback-preview cases passed (ordinary, SECURITY, forbidden null detail, missing actual, missing consent). No private intake, publication, merge or Contribution Worker deployment. No protected qualification, independent cross-provider attestation or actual production rollback.
+- This records a dated hosted observation, not a new source tag or release. Protected admission remains denied.
+
 ## Historical evidence (not a current service status)
 
 | Scope | Recorded result and limitation |
