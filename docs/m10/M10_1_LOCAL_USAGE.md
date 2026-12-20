@@ -1,8 +1,8 @@
-# M10.1 — optional local MDK usage
+# Optional local MDK usage counters
 
 Local use requires no registration, a cloud
-account, payments or mandatory metrics. The existing MDK creates an editable
-synthetic module and runs its reviewed local fixture; this patch adds opt-in
+account, payments or mandatory metrics. The MDK creates an editable
+synthetic module and runs its reviewed local fixture; supports opt-in
 aggregate counters to those actual successful operation boundaries.
 
 ## Quickstart (WSL/Linux)
@@ -68,8 +68,4 @@ succeeds and must not be repeated just to record a count. No automatic retry.
 Report refuses invalid or unavailable state. This is a POSIX local path; no
 promise of equivalent permissions on Windows-native filesystems.
 
-M10 next: package/export of module proposals, reviewed admission, signed
-artifact bindings and existing Contribution Bridge integration with separate
-publication consent. Licensing, public listing, release and cloud changes
-remain gated. M07 deferred until the full implementation and independent
-review. Protected qualification NOT_RUN; authority UNVERIFIED.
+Local usage counters are optional and have no effect on security, publication or runtime authority.

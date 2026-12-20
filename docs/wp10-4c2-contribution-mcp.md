@@ -28,7 +28,7 @@ For submission also set `AISN-Data-Consent: private-review-only` and include
 the explicit consent fields in the submission arguments. Do not put the key
 in arguments, URL, JSON-RPC ID, logs, public messages, or commits. A client
 may list tools without keys. If a client cannot retain a private key and set
-HTTPS headers, use the local C.1 client or stop; do not use an insecure workaround.
+HTTPS headers, use the [local client](wp10-4c1-contribution-client.md) or stop; do not use an insecure workaround.
 
 The MCP endpoint rejects Authorization and Cookie headers: operator credentials
 are never appropriate on this route. Only POST is supported; no batch,
@@ -43,11 +43,9 @@ Each new submission needs its own consent-bearing record and a new key. Existing
 ## Deployment boundaries
 
 `AISN_CONTRIBUTION_MCP_ENABLED` defaults to false and only exact true enables
-the new route. The global intake kill switch, existing host checks, durable
+the MCP route. The global intake kill switch, existing host checks, durable
 admission, max concurrency, daily new-record/storage limits and operator
-authorization are shared with REST. No new Worker or Durable Object binding,
-schema migration, extra quota or outbound service. Existing REST routes do
-not depend on the MCP switch.
+authorization are shared with REST. REST routes do not depend on the MCP switch.
 
 Local runtime tests use isolated workerd SQLite only, with blocked outbound
 service. They never contact the hosted service or publish anything.

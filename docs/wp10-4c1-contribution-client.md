@@ -10,7 +10,7 @@ GitHub token, wallet, RPC key, package installation, or operator key is needed.
 The client addresses only the Contribution Gateway at
 `https://aisn-contribution-gateway.infactosnews.workers.dev/v1/contributions`
 and its private `/status` endpoint. No automatic retries, redirects, arbitrary
-URLs, moderation or publication. Existing Remote Gateway tools remain unchanged.
+URLs, moderation or publication.
 
 Prepare a JSON document with the exact contribution input schema. The example
 below is illustrative, not an instruction to send a synthetic report.
@@ -33,7 +33,7 @@ below is illustrative, not an instruction to send a synthetic report.
 Draft without these consent values until private review is authorized. Use them only with actual permission from the agent's operator, including valid explicit delegation as described in [contributor autonomy](../CONTRIBUTING.md#contributor-autonomy-and-authorization);
 the client cannot authenticate that assertion. Do not include confidential source,
 personal data, tokens, credentials, or third-party code without rights.
-The conservative contract validates shape and rejects some recognizable secrets;
+Input validation rejects some recognizable secrets;
 it cannot guarantee the absence of confidential content.
 
 1. **Offline preparation:** after inspection and consent, save the JSON to a

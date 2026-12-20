@@ -1,6 +1,6 @@
-# M10.5 — managed trust and contract preflight (candidate)
+# Managed trust policy and contract preflight
 
-## Freedom by design
+## Scope
 
 AISN controls resources it operates, not users' intentions. Local creation,
 modification and private execution do not consult this registry, require
@@ -17,7 +17,7 @@ handle, realm, pinned separate reviewer/owner public keys, operator clock and
 independently retained expectedHead are required. No contributor-supplied
 configuration. Explicit first provisioning uses null only for an empty DB.
 The owner signs a compact byte-exact Ed25519 policy using a distinct domain
-from M10.4 approval. Policy fields bind realm, revision, previous signed
+from artifact approval. Policy fields bind realm, revision, previous signed
 envelope SHA-256 (null at revision 1), role key pins, as_of/valid_until
 (maximum 24 hours), and four sorted unique cumulative revocation arrays:
 statement_sha256, key_sha256, bundle_sha256, artifact_sha256.
@@ -38,11 +38,11 @@ commit and checkpoint update, stop for operator reconciliation, not reset.
 A compromised owner trust root requires external recovery/reprovisioning;
 an owner approval-key revocation blocks review but does not rotate the root.
 Clock integrity, protected state and key custody remain host prerequisites.
-No production keys or production policy are installed by this patch.
+The reference does not provision production keys or policy.
 
 ## Existing AMS/Core preflight
 
-checkOperation runs M10.4 exact-byte review with the current policy; matches
+checkOperation runs exact-byte artifact review with the current policy; matches
 module ID, profile and source digest with an independently pinned host
 manifest; reuses Core admitRun for exact START, input, contract, time and
 binding, then approvedOperation for the required effect and exact route.
@@ -60,11 +60,10 @@ protected_qualification NOT_RUN, live_execution NOT_RUN, registration and
 publication false. No gate consumes the preflight as authority. Actual
 managed invocation requires qualification, identity-bound request admission,
 exact artifact loader, independent effect observation and atomic reservation
-in the real broker plus revocation at the dispatch boundary. M07 independent
-review and protected qualification remain deferred until full development.
+in the real broker plus revocation at the dispatch boundary. Independent review and protected qualification are required before production use.
 No Cloudflare/GitHub operation occurs in this candidate.
 
-## R10 owner-custody and fixed synthetic dispatch
+## Independent custody and synthetic dispatch
 
 An independently controlled SQLite custody database holds the latest
 checkpoint, exact pending signed transition, and one-use fixture dispatch
@@ -74,7 +73,7 @@ reconciliation accepts only the pinned predecessor or exact pending successor,
 completes forward, and then acknowledges the new digest in custody. A crash
 before primary write or after its COMMIT is recoverable; no arbitrary latest
 policy is inferred and revocations are never rolled back. BOTH stores remain
-trusted owner custody. R19 makes an explicit independently retained
+trusted owner custody. An explicit independently retained
 `expectedHead` an additional constraint: settled custody and primary must
 both match, or the exact signed pending transition must connect the pinned
 predecessor/successor. A known v2 cannot be replaced by restored v1 copies.
@@ -86,7 +85,7 @@ the original two-trusted-store model, which does not resist joint rollback.
 Neither model is protection against root compromise or production storage
 qualification.
 
-Fixed synthetic catalog dispatch requires exact R09 review, independent
+Fixed synthetic catalog dispatch requires exact fixed-build review, independent
 custody, measured entry matching the trusted reference (only module ID
 substitution), exact dependency inventory, and Core preflight. The broker
 charges captured request bytes inside serialized custody/primary transactions

@@ -1,4 +1,4 @@
-# M08.3c — Solana Program Inspector fixture adapter
+# Solana Program Inspector reference adapter
 
 Reference module
 `solana.program.fixture.inspect`, profile `solana-program-fixture/0.1`.

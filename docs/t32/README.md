@@ -1,6 +1,6 @@
-# M05/T3.2 protected fixture journal
+# Durable observation journal
 
-T3.2 adds durable route-level observation to the explicit T3.1 loopback fixture. The approved Solana network intent still runs against a synthetic HTTP server on `127.0.0.1`. The broker continues to use the existing Inspector and public SDK. The caller grant contains a run-scoped submit channel. Database provisioning, checkpoint signing, trusted pointers and exact record resolution belong to the operator.
+The durable journal records route-level observations for the loopback fixture. The approved Solana network intent still runs against a synthetic HTTP server on `127.0.0.1`. The broker continues to use the existing Inspector and public SDK. The caller grant contains a run-scoped submit channel. Database provisioning, checkpoint signing, trusted pointers and exact record resolution belong to the operator.
 
 ## Operator sequence
 

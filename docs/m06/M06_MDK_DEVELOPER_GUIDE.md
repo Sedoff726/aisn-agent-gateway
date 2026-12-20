@@ -49,27 +49,27 @@ npm run typecheck
 Scaffold conformance creates a uniquely named disposable starter, tests invalid/traversal names, existing and symbolic targets, deterministic metadata, no adapter build/import at check time, source-pin mismatch, successful independent build and explicit local registry/run. It deletes only its own test directory in `finally`; no source/core/schema changes. Use the [repository map](M06_REPOSITORY_MAP.md) to check deterministic catalog exports. These tests are local fixtures, not protected runtime qualification.
 
 
-## Optional local usage measurement (M10.1)
+## Optional local usage measurement
 
 The default commands above are unchanged and do not record usage. An explicit,
 per-invocation opt-in can count successful local scaffold and demo events in a
 private directory outside the repository. No module ID or network transmission.
 See [local usage counters](../m10/M10_1_LOCAL_USAGE.md).
 
-## Optional source package (M10.2)
+## Optional source package
 
 Export only the reviewed starter's exact five source files with declared
 license and rights, then verify the portable package offline. No upload,
 registration or publication follows from export. See [module package](../m10/M10_2_MODULE_PACKAGE.md).
 
-## Optional private review proposal (M10.3)
+## Optional private review proposal
 
 A checked package with an explicit license and exact bundle pin can be
 converted offline to an existing Bridge code_patch proposal. See
 [private Bridge mapping](../m10/M10_3_CONTRIBUTION_BRIDGE.md). No automatic
 submission, publication or registry admission.
 
-## External artifact trust (M10.4)
+## External artifact trust
 
 An accepted Bridge proposal is private review only. The offline
 [artifact review contract](../m10/M10_4_ARTIFACT_REVIEW.md) binds exact
@@ -78,7 +78,7 @@ reviewer/owner signatures. Local free use is unchanged. No external
 module is admitted to managed execution, publication or registry by
 the local review workflow; protected runtime is not qualified.
 
-## Managed trust policy (M10.5)
+## Managed trust policy
 
 Only the future managed external module lane consults the
 [operator trust registry](../m10/M10_5_MANAGED_TRUST.md).
@@ -86,7 +86,7 @@ Signed monotonic policies revoke artifacts without inspecting user intentions;
 local creation, private execution and public tools remain unchanged.
 Existing AMS/Core contract checks are reused in a dry-run, not a live grant.
 
-## Full local lifecycle fixture (M10.6)
+## Full local lifecycle fixture
 
 Run the [offline integration harness](../m10/M10_6_LIFECYCLE_INTEGRATION.md)
 in a trusted built checkout to verify the joined local author, private

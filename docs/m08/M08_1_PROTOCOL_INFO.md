@@ -1,4 +1,4 @@
-# M08.1 — Offline protocol metadata adapter
+# Protocol metadata reference adapter
 
 The existing legacy operation runs locally via AMS and the approved local Core registry: `protocol.metadata.info`, profile
 `protocol-metadata/0.1`, input `{"network":"solana-devnet"}`.
@@ -10,7 +10,7 @@ flags, telemetry state, RPC count). No nested discovery, arbitrary endpoint or p
 input. These are legacy declarations, not grants, module IDs, live availability or
 deployment evidence. The SDK/CLI/transport and their full legacy envelopes are unchanged.
 
-The M06 synthetic approval builder and in-memory observation capture are reused solely
+The synthetic approval builder and in-memory observation capture are reused solely
 for a private developer demonstration. One LOCAL metadata read, no external side effect,
 one attempt, zero RPC, request/result retained against exact START and contract. The result
 is UNVERIFIED_RESULT. Schema pins cover schemas; the source pin covers the adapter source
@@ -18,9 +18,7 @@ only, not a measured runtime or transitive SDK attestation. No independent verif
 this profile, no signed receipt or verdict, no protected qualification. No production API
 registration, network, telemetry, wallet, signing or policy changes.
 
-The existing reference vertical now includes the fourth explicitly selected module;
-generated discovery and repository map include its locally approved metadata, not
-authorization. Reproduce from checkout root using existing pinned dependencies:
+Generated discovery and the repository map describe this adapter; metadata is not authorization. Reproduce from checkout root using existing pinned dependencies:
 
     npm run build
     node scripts/generate-ams-schemas.mjs --check

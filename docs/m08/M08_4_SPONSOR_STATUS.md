@@ -1,4 +1,4 @@
-# M08.4 — Sponsor Status Adapter
+# Sponsor Status reference adapter
 
 Reference module
 `solana.sponsor.status.fixture.read`, profile `sponsor-status-fixture/0.1`.
@@ -10,8 +10,7 @@ The synthetic wallet and request ID are independently host-pinned and the
 exact response fixture digest is required.
 
 Scope is the exact {status:"finalized",signature,slot} synthetic report
-shape from the repository's existing sponsor tests. No assertion about
-deployed R5 service behavior, current funding policy, or availability.
+shape from the repository's existing sponsor tests. No claim about deployed service behavior or availability.
 The response does not echo the wallet/request ID; this is explicitly ABSENT.
 Host fixture selection is not an authenticated response binding. The legacy
 status client discards HTTP success metadata; the adapter constructs only
@@ -24,5 +23,4 @@ do not resubmit. UNVERIFIED_RESULT; authority UNVERIFIED.
 Local synthetic identifiers must not be replaced with actual private
 requests or real wallet records. Any future live read needs an explicit
 private-data policy, endpoint contract, operator authorization and separate
-evidence qualification. No legacy sponsor/client, SDK, CLI, MCP, Core,
-Broker, Evidence Engine, or prior AMS individual schema changes.
+evidence qualification.

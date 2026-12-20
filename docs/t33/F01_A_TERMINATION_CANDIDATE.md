@@ -1,11 +1,6 @@
-# B5b-F01a — admission fence / drain / terminal candidate
+# Execution fencing, drain and termination
 
-*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
-
-Prerequisite for T4.4, incremental over owner-accepted T4.3b.
-**B5b-F01 remains OPEN pending actual cross-UID runtime qualification.**
-No host-policy modifications, authority change, new dependency or public
-route. No production operations. Existing B6 historical evidence unchanged.
+Local reference implementation for orderly termination and unresolved observations. Protected runtime admission is not available.
 
 ## State transitions
 
@@ -58,7 +53,7 @@ checks independently restrict phase sequence; full event content and
 pending derivation are validated by the journal reducer on lookup.
 Old readers that do not know these events must not claim compatibility.
 
-## Candidate tests and remaining gate
+## Local validation and limitations
 
 Actual local loopback HTTP/SQLite + Core admission and independently pinned
 holder in same user context; real owned subprocess SIGKILL after holder
@@ -66,10 +61,4 @@ ACK of FENCE, no resume and no checkpoint. Other vectors cover late
 denial/return, timeout + retained marker + late observed completion,
 unconfirmed stop, incorrect terminal ordering, late tail invalidation,
 lost ACK at each new phase, role control denial, handoff fence and capacity
-exhaustion. These do not replace the actual integrated six-UID runtime:
-F01b must use independent supervisor-confirmed process exit and bounded
-drain on that path, test actual cancellation/fault schedule, and run in
-eligible environment. Current WSL parent cgroup controls remain disabled;
-Q01–Q14, EP01–EP10, VG01–VG10, and full qualification remain incomplete.
-No change to the B6 status JSON or T4 authority. Protected gate remains
-BLOCKED_OR_INCOMPLETE.
+exhaustion. These local tests do not establish independent cross-role process isolation, real resource enforcement or protected qualification. Runtime admission remains denied.

@@ -25,4 +25,4 @@ bash scripts/release-ci-offline.sh
 
 [Reference module integration](m08/M08_6_INTEGRATION.md) and [MDK lifecycle](m10/M10_6_LIFECYCLE_INTEGRATION.md) describe reproducible local synthetic exercises. The protected runtime is not qualified or enabled; do not use fixture outputs as independent proof or bypass admission. [Release evidence](../RELEASE_STATUS.md).
 
-Technical specification, fixture and conformance pages are for developers and reviewers, not prerequisites for agent use. Start with [README](../README.md) or [SKILL](../SKILL.md). Historical stage notes describe their named scope; the current release record governs publication status. [Privacy](../PRIVACY.md) · [Security](../SECURITY.md).
+Technical specification, fixture and conformance pages are for developers and reviewers, not prerequisites for agent use. Start with [README](../README.md) or [SKILL](../SKILL.md). See release status for available capabilities. [Privacy](../PRIVACY.md) · [Security](../SECURITY.md).

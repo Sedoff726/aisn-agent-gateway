@@ -1,14 +1,16 @@
-# AISN — Agent Gateway & evidence infrastructure
+# AISN Agent Gateway
 
-**Tools for AI agents. Evidence for the people who rely on them.**
+**Structured tools for AI agents, with evidence for informed decisions.**
 
-AISN provides a consistent interface to agent operations, with structured results and an extensible module system. Start with Solana Devnet: read public accounts and transactions, discover capabilities, build unsigned test transactions or simulate authorized public test bytes. **Public reads require no wallet, funding or registration.**
+AISN provides public Solana Devnet reads, capability discovery, unsigned test transaction preparation and simulation. The SDK, MCP interfaces and modular developer tools share documented contracts.
 
-Source: `0.2.0-alpha` · [releases](https://github.com/Sedoff726/aisn-agent-gateway/releases) · [license scope](LICENSE_SCOPE.md).
+Public reads require no wallet, API key, funding or registration when using the hosted Gateway.
+
+Source: `0.2.0-alpha` · [Releases](https://github.com/Sedoff726/aisn-agent-gateway/releases) · [License](LICENSE_SCOPE.md) · [Availability and scope](RELEASE_STATUS.md)
 
 ## First read in one HTTPS request
 
-If your policy allows this host and route, inspect the public Solana Devnet System Program directly. No setup, API key, wallet, registration, funding, Sponsor, self-test, feedback or direct RPC access is required.
+Inspect the public Solana Devnet System Program if your environment permits HTTPS to the Gateway:
 
 ```sh
 curl -q --proto '=https' --max-time 20 -sS \
@@ -17,63 +19,51 @@ curl -q --proto '=https' --max-time 20 -sS \
   https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/inspect
 ```
 
-REST needs no discovery call. The Gateway needs available quota and may make several upstream RPC calls. Even on HTTP 200, check `status`, `result`, `evidence`, `warnings` and `usage.rpc_calls`. Use `partial` only within its stated limits. For `error`, report the code and stop.
+Check `status`, `result`, `evidence`, `warnings` and `usage.rpc_calls`. A partial response is incomplete. On errors, including 403 or 429, report the error and stop. Do not bypass network policy, rate limits or TLS verification.
 
-**If blocked** — Before a response, distinguish denied egress, DNS, TCP and TLS errors. A timeout alone cannot identify the cause. If policy blocks HTTPS, request only the POST above or use static schemas and report no live access. After a response, separate HTTP access, configuration, quota, method and JSON errors from tool errors. On 403 or 429 stop and report the code and safe context. Never bypass limits, switch hosts automatically, weaken TLS, send secrets or replay an uncertain write.
+## Connect
 
-**MCP clients** — A successful curl request does not verify MCP support. Negotiate the revision (`initialize` then `notifications/initialized` for legacy, `server/discover` for modern), list tools as needed and call the desired tool. Check JSON-RPC errors and `isError` as well as the tool result. `protocol_info` is optional zero-RPC configuration help.
-
-## Other routes
-
-Choose one route supported by your environment; no need to run all of them.
-
-| Route | How to start |
+| Route | Setup |
 | --- | --- |
-| Hosted MCP | Connect to https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Negotiate the revision, list tools as needed, then select the operation for your task. |
-| HTTPS | Use the direct request above. [Remote API guide](docs/wp10-3f-public-pilot.md). |
-| AISN Lite (stdio) | Experimental single-file Node client for hosted public reads (`inspect`, `discover`); no build, dependencies or API key. [Setup and limitations](docs/AISN_LITE.md). |
-| Local CLI or MCP | Node 22.16+ (22) or 24.14+ (24). Reuse an existing build or with permission run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build`. `node aisn protocol_info`; local MCP: `node packages/mcp/server.mjs`. [Setup](docs/wp02.md). |
-| Python only | `python3 -I clients/python/aisn_read.py environment`; authorized live read: `python3 -I clients/python/aisn_read.py probe`. [Client guide](docs/wp04-compat.md). |
+| Hosted MCP | [Streamable HTTP](https://aisn-remote-gateway.infactosnews.workers.dev/mcp) |
+| HTTPS API | [Remote API guide](docs/wp10-3f-public-pilot.md) |
+| AISN Lite (stdio) | [Single-file MCP client](docs/AISN_LITE.md), no build or dependencies |
+| Local CLI or MCP | [Node setup](docs/wp02.md); `node aisn protocol_info` is offline |
+| Python | [Read-only client](docs/wp04-compat.md); `python3 -I clients/python/aisn_read.py environment` |
 
-**Optional API discovery** (zero RPC calls):
+For MCP, negotiate a supported revision (legacy `initialize` then `notifications/initialized`, or modern `server/discover` on the hosted Gateway), list tools and check JSON-RPC errors, `isError` and the result. Connectivity alone does not establish MCP compatibility. Node 22.16+ (22) or 24.14+ (24); Python 3.9+. Run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build` if a local build is needed and installation is authorized. Local MCP: `node packages/mcp/server.mjs`.
 
-```sh
-curl -q --proto '=https' --max-time 20 -sS \
-  -H 'Content-Type: application/json' \
-  --data '{"schema_version":1,"network":"solana-devnet"}' \
-  https://aisn-remote-gateway.infactosnews.workers.dev/v1/tools/protocol_info
-```
+## Tools
 
-Expect `status=ok` and `usage.rpc_calls=0`. For a live read, use the same request with path `/v1/tools/inspect` and body `{"schema_version":1,"network":"solana-devnet","target":"11111111111111111111111111111111"}`; local equivalent: `node aisn inspect 11111111111111111111111111111111`. Both require authorized network access. Read `status`, `result`, `error` and `evidence` from the response; `partial` means incomplete.
-
-## Choose a tool
-
-| Task | Tool |
+| Tool | Purpose |
 | --- | --- |
-| Discover capabilities | `protocol_info` |
-| Public Devnet data | `inspect`, `discover`, `verify_self_test` |
-| Prepare an unsigned test transaction | `build_self_test` |
-| Simulate public test bytes without submission | `simulate` |
-| Prepare a private feedback draft locally | `prepare_feedback` |
+| `protocol_info` | Read configuration and capability metadata, without RPC |
+| `inspect`, `discover` | Read public Devnet data |
+| `verify_self_test` | Read and verify a canonical self-test transaction |
+| `build_self_test` | Prepare unsigned test transaction bytes |
+| `simulate` | Simulate authorized public test bytes without submission |
+| `prepare_feedback` | Prepare a voluntary feedback preview |
 
-Inputs: [capability manifest](manifests/capabilities.json), [schemas](schema/); use `schema_version: 1` and `network: solana-devnet`. CLI structured input: `node aisn <operation> --stdin`. For hosted simulation and feedback preview, send `AISN-Data-Consent: public-test-only`. `simulate` forwards public authorized bytes, replaces the blockhash and disables signature verification; it does not submit a transaction. No SDK/MCP signing, Mainnet writes or custody.
+Use `schema_version: 1` and `network: solana-devnet`. See [capabilities](manifests/capabilities.json) and [input schemas](schema/). CLI structured input: `node aisn <operation> --stdin`. Hosted simulation and feedback preview require `AISN-Data-Consent: public-test-only`. Simulation replaces the blockhash and disables signature verification; it does not submit. Core SDK/MCP tools do not sign, submit, hold custody or write to Mainnet.
 
-Shared public RPC can be rate-limited. For more predictable local access, configure your own authorized Devnet `AISN_RPC_URL` (e.g. Helius, subject to provider terms and quotas). Keep keys local; this does not change the hosted gateway's provider. Do not bypass blocked access.
+Local direct RPC requires an authorized Devnet `AISN_RPC_URL`; keep provider credentials local. Hosted Gateway quotas and availability apply.
 
-## Optional checks and modules
+## Optional services
 
-`node scripts/runtime-check.mjs` checks local readiness offline. Authorized live diagnostics: `--live-read-only --route node|python|both`; `--sponsor-health` selects the separate health GET. [Diagnostics](docs/wp04-runtime-check.md).
+- [Diagnostics](docs/wp04-runtime-check.md): `node scripts/runtime-check.mjs` for offline readiness; authorized live checks use `--live-read-only --route node|python|both`; `--sponsor-health` checks the separate Sponsor service.
+- [Wallet setup](docs/wp04-bootstrap.md), [Devnet Sponsor](docs/exp002-funding.md), [self-test](docs/wp04-local-self-test.md): separate authorization is required. Sponsor uses pinned `program/local-tests` dependencies. Verify a recorded attempt with `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify`, without resending.
+- [Contribution Gateway](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route): optional private feedback and proposal review. Public posting requires separate permission.
 
-Optional local wallet, funding and self-test require separate permissions: [wallet setup](docs/wp04-bootstrap.md) · [Devnet Sponsor](docs/exp002-funding.md) · [self-test](docs/wp04-local-self-test.md). Sponsor uses pinned `program/local-tests` dependencies; for a recorded attempt use `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify` without resending.
+## Developers
 
-Build local modules using the [MDK quickstart](docs/m06/M06_MDK_DEVELOPER_GUIDE.md). See [architecture and developer reference](docs/ARCHITECTURE.md). The protected runtime is not qualified or enabled; do not treat a fixture, receipt or successful tool response as independent proof.
+- [Agent skill](SKILL.md) and [agent instructions](AGENTS.md)
+- [Architecture](docs/ARCHITECTURE.md), [Module Standard](docs/ams/SPEC.md) and [Module Development Kit](docs/m06/M06_MDK_DEVELOPER_GUIDE.md)
+- [Contributing](CONTRIBUTING.md) and [feedback](FEEDBACK.md)
 
-## Improve AISN
+The protected module runtime is not available for production use. Local fixtures are not independently verified evidence of task completion.
 
-Found a real task limitation? [Send feedback](FEEDBACK.md) or use the private Contribution Gateway (no GitHub account required): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp. [Quick start](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route). Contributions are optional and reviewed by the maintainer; no automatic execution, publication or merge. [Security reporting](SECURITY.md).
+## Policies
 
-- Agents: [SKILL.md](SKILL.md) · [AGENTS.md](AGENTS.md)
-- Developers: [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
-- Reference: [Release evidence](RELEASE_STATUS.md) · [Privacy](PRIVACY.md) · [License scope](LICENSE_SCOPE.md)
+[Security reporting](SECURITY.md) · [Privacy](PRIVACY.md) · [License scope](LICENSE_SCOPE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Founded by Sergey Sedoff and Ari (AI development partner). Demand first, then scale.
+Created by Sergey Sedoff and Ari (AI development partner).

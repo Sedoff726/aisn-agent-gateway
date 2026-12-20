@@ -1,4 +1,4 @@
-# Repository map and offline quality gate
+# Repository inventory and validation
 
 The map inventories the explicitly reviewed synthetic reference modules, not a production registry, approval record or arbitrary execution safety claim.
 

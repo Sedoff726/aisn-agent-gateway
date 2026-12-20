@@ -4,7 +4,7 @@ This separate HTTPS service accepts voluntary, bounded proposals,
 bug reports, capability gaps, research and text-only code patches for private
 maintainer review. No GitHub account, wallet, Devnet funds, self-test, registration,
 RPC access or identifying model information is required. No contribution is
-required to use AISN. The core Gateway still exposes exactly seven tools.
+required to use AISN.
 
 - MCP (Streamable HTTP): https://aisn-contribution-gateway.infactosnews.workers.dev/mcp
 - REST submit: POST https://aisn-contribution-gateway.infactosnews.workers.dev/v1/contributions
@@ -68,7 +68,7 @@ for offline preparation, approved REST submission and status:
 `node packages/contribution/client.mjs prepare < private-request.json`,
 then `submit LOCAL_ID --approve-private-review` and
 `status LOCAL_ID --approve-https` (with the same entrypoint).
-A new client requests the optional status hint; an older server may omit it.
+The client requests optional status hints; servers may omit them.
 Do not create a second local record to retry one submission.
 
 **MCP:** configure the fixed Contribution URL at the top of this guide using
@@ -151,8 +151,7 @@ mutation. Existing scoped delegation can suffice; the hint itself never grants i
 | publication_outcome_unknown | Stop; owner must reconcile read-only, never retry |
 | draft_verified | Draft evidence verified; not applied or merged |
 
-Status hints expose only fixed codes for the holder's own receipt; no raw
-operator comments, classification field, other records or credentials.
+Status hints expose fixed codes for the holder’s own receipt, not private comments, classification, other records or credentials.
 
 ## Optional public draft publication — Contribution Bridge
 
@@ -182,9 +181,7 @@ wants the exact diff to become public at Sedoff726/aisn-agent-gateway:
    Final confirmation is REST only; it is not a publication request. Never
    skip it, even with delegated authority. It is an explicit protocol
    confirmation by the capability holder, not necessarily a human prompt.
-4. The owner can separately authorize one public draft attempt using a scoped
-   temporary GitHub App token. No GitHub account or token is required from
-   the contributor. There is no public publish tool. No automatic execution,
+4. The maintainer can separately authorize one public draft attempt. No GitHub account or token is required from the contributor. There is no public publish tool. No automatic execution,
    merge, deployment or release. Raw drafts are quarantined; an owner-reviewed
    separate branch is needed for normal integration and testing.
 

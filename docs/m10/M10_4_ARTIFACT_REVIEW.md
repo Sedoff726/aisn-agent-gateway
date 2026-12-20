@@ -1,4 +1,4 @@
-# M10.4 — artifact review and owner approval (candidate)
+# Artifact review and approval
 
 ## Trust boundary
 
@@ -9,8 +9,8 @@ authorizes hosted operations. We do not inspect private local modules or
 require telemetry for local use. Managed AISN endpoints must validate each
 authorized operation independently, irrespective of where the client runs.
 
-An M10.3 private Bridge submission accepted for review is not an executable
-module. In M10.4, distribution-candidate review requires both an independent
+A private Bridge submission accepted for review is not an executable
+module. Artifact review requires both an independent
 security reviewer and an explicit owner decision, with different Ed25519
 public keys pinned by the trusted host. Contributor-supplied keys, self
 attestations and receipt text cannot establish trust. The trusted owner must
@@ -72,7 +72,7 @@ artifact loading, enforceable per-operation capabilities, quota, revocation
 and owner-controlled policy. Rebuilds or new bytes need fresh review.
 No live provider, GitHub write, key provisioning or policy change.
 
-## R09 fixed-build candidate
+## Fixed-build review
 The exact fixed local build candidate requires an independently retained build
 inventory digest and private owner attestation digest. Review and signature
 verification remeasure the inventory, match all five source package files,

@@ -1,6 +1,6 @@
-# M10.6 — synthetic offline module lifecycle
+# Local module lifecycle reference
 
-This integration harness joins implemented M10.1–M10.5 paths. It is not
+This integration harness exercises the local MDK workflow from authoring to managed trust. It is not
 a generic external-code runner, a new production endpoint, or protected
 qualification. It does not modify hosted services.
 
@@ -31,7 +31,7 @@ transport, not HTTP. Only its own private temporary workspace is removed.
 | Bridge | Existing client prepare/send approval and local SQLite inbox, dedup and status |
 | Review | Existing owner transitions, pinned exact accepted receipt and private exact-base applicability without public consent |
 | Artifact | Actual compiled index.js bytes, six synthetic evidence envelopes, two fixture signatures |
-| Managed trust | Signed policy install and review check through M10.5 |
+| Managed trust | Signed policy install and review check through the managed trust policy |
 | Operation | Exact existing fixture AMS/Core contract dry-run, no dispatch or quota reservation |
 | Revocation | Owner policy revokes artifact; review and preflight denied; local demo unaffected |
 
@@ -48,42 +48,18 @@ Local execution after revocation remains available; no identifier or
 metrics are sent externally. Report contains no source, tokens, private keys,
 module identity or user data.
 
-## Boundaries for pre-qualification independent audit
+## Limitations
 
-The integration result is ordinary component evidence only. Independent
-auditor must inspect actual code and requirements before experiments and
-identify any missing or inconsistent links. In particular:
+This synthetic exercise does not qualify artifact loading, runtime isolation, live provider behavior, independent custody or production execution. It provides no release or publication authorization.
 
-- M02–M06 AMS contracts, Core, execution broker, protected journal,
-  proof/evidence/lifecycle and fixture gates: inspect source and unit tests;
-  passing checks do not prove protected qualification.
-- M08 eleven reference adapters and M09 runtime candidate: inspect exact
-  supported profile/source/boundaries and the fail-closed admission.
-- M10 local development, metrics, packaging, private Bridge, artifact review,
-  operator trust/revocation and this lifecycle: inspect implementation and
-  limits, not claims of ecosystem adoption.
-- Actual independent review and host-owned trust-root provisioning,
-  protected runtime/rootfs/cgroup/I/O qualification, real live providers,
-  artifact loader and dependency closure, atomic broker reservation and
-  enforcement at dispatch, production checkpoint custody, cloud integration
-  and public publication are not established by this test.
+## Build and dispatch binding
 
-After the full code scope is frozen, provide a private AI Pack with exact
-source inventory, original requirements, maps, schemas, tests and known
-limitations to an independent Work completeness auditor. Require concrete
-file/function/test evidence per requirement and explicit
-IMPLEMENTED/PARTIAL/MISSING/INCONSISTENT/UNVERIFIED classification.
-Resolve findings before local Codex WSL qualification; only then stage
-updated workers separately, followed by external Work and DOT scenarios.
-DOT adoption/usefulness remains UNMEASURED. No production deployment or
-release authorization follows from M10.6.
-
-R09: the synthetic lifecycle retains a build inventory and private owner
+The synthetic lifecycle retains a build inventory and private owner
 attestation pin and uses the exact fixed-build review path. The six evidence
 reports are expressly synthetic. Dependency drift denies review and signing;
 restoring the exact copy restores preflight. No managed artifact is loaded.
 
-R10 adds a fixed managed synthetic catalog dispatch stage. It links only the
+The harness includes a fixed managed synthetic catalog dispatch stage. It links only the
 exact measured scaffold entry (verified against the trusted fixed reference)
 and verified host dependencies, wraps the Core fixture attempt with durable
 custody accounting, and records the one synthetic response. Separate handles

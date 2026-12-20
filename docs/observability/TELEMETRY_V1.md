@@ -1,10 +1,10 @@
 # Hosted operational telemetry — technical reference
 
-The operator-enabled Gateway telemetry records minimized operational events. This document describes the original design and sampling refinement; current deploy configuration must be checked separately. For public data handling see [privacy](../../PRIVACY.md). These records are not independent attestation, completion proof or unique agent identity.
+The operator-enabled Gateway telemetry records minimized operational events. This reference specifies the record format and counting rules. Check actual deployment configuration separately. For public data handling see [privacy](../../PRIVACY.md). These records are not independent attestation, completion proof or unique agent identity.
 
 ## Record format
 Analytics Engine dataset: aisn_operations_v1.
-One sampling index: worker|operation|transport|stage|outcome|classification (all fixed vocabulary; no identity or UUID). Older candidates used the worker alone. Blob columns (1-based):
+One sampling index: worker|operation|transport|stage|outcome|classification (all fixed vocabulary; no identity or UUID). Legacy records may use the worker alone. Blob columns (1-based):
 1 schema (aisn-operation-v1), 2 module (Gateway), 3 worker
 (aisn-remote-gateway), 4 source release label (not actual deployment ID),
 5 network (solana-devnet), 6 operation/control kind (fixed allowlist),
@@ -21,25 +21,9 @@ invocation, not identity. No incoming IDs, IP, UA, wallet, payload, prompt, head
 full URL, raw errors, external entity IDs, transaction bytes or result body.
 Reasons outside vocabulary collapse to UNCLASSIFIED_REASON.
 
-## Implementation and counting rules (original design)
-Pin exact deployed source before release. REST and MCP converge in execute();
-hook begin and finish there plus route/pre-execute denials (avoid double count).
-At guardedFetcher observe immediately before real fetcher dispatch, after quota
-reservation, dispatch admission and policy checks. No additional fetch calls.
-Distinguish successful metadata, preview, read, simulation, unsigned build;
-partial remains partial, policy denial distinct from failure. Inspect actual SDK
-envelope and early validation failures; do not infer outcome from HTTP 200 or
-from rpc_calls reported in a result. Preserve response framing and exact semantics.
-Instrument control events separately, track provider/fallback, classify owner
-tests via trusted internal test settings or separate dataset; caller cannot alter
-classification. Deployment/version identity and early denials to be verified in T2.
-No default enablement. Binding exception does not throw to the application;
-successful writeDataPoint call is not ingestion confirmation. SDK/Worker hard
-termination, failed writes, quotas, late and sampled records can cause coverage
-gaps. Never infer exact unknown counts from unmatched sampled rows. T3 collector
-must treat data as estimates or incomplete when coverage is unverified, handle
-_sample_interval and boundaries, and never silently report missing data as zero.
-No retention or analytics provider permissions changed at T1.
+## Counting and sampling
+
+RPC dispatch events describe attempted fetches, not successful responses. Operation outcomes derive from the SDK envelope; partial responses remain partial. Count terminal operations, dispatches and control traffic separately. Failed writes, quotas, hard termination, late records and sampling can leave gaps. An accepted telemetry write is not confirmation of ingestion. Use sampling weights and report incomplete coverage; do not treat missing events as zero.
 
 ## Configuration and event semantics
 The remote worker emits via binding AISN_OBSERVATIONS only when the trusted
@@ -73,16 +57,11 @@ explicit 4xx policy denials are denied, upstream errors failed, partial remains
 partial. Simulation failure may produce partial with SIMULATION_ERROR; this
 is not a submitted transaction. Actual RPC dispatch count is independent of
 quota reservations. The RPC event is an attempted fetch, not proof of return.
-T3 must aggregate observed terminal outcomes, actual dispatch events, and start
+Aggregators must aggregate observed terminal outcomes, actual dispatch events, and start
 coverage separately (never count control traffic as operations; don't infer
 exact missing events from sampled/late data). No client telemetry, no result or
 payload logging. Follow the current public [privacy notice](../../PRIVACY.md).
 
-## T4B sampling refinement
-The first controlled hosted probe returned five successful local sink dispatches;
-the SQL query returned three rows with weights 2, 2, 1. This proves ingestion
-but not five individually reconciled events. Partitioning by fixed dimensions
-reduces cross-category sampling during bursts. Sampling can still occur within
-a category; no exact per-operation guarantee, and no replacement for an
-independent journal. Collector must accept the worker-prefixed new key and
-legacy worker-only key with the same blob constraints.
+## Sampling compatibility
+
+The fixed-dimension sampling key reduces cross-category sampling. Sampling can still occur within a category. Aggregators support current dimension keys and legacy worker-only keys, with the same record constraints. Telemetry is not an independent journal or exact task count.
