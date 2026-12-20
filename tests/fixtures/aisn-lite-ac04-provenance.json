@@ -1,0 +1,46 @@
+{
+  "classification": "Historical read-only responses; replay only, not current live evidence",
+  "source_archive": "AISN_AC04_DOT_REACCEPTANCE_20261216T212920Z.zip",
+  "source_archive_sha256": "306423c0b3ca6d60a663b7b3a5ecc1935dd281c0515623406f6f0dc9055c9a30",
+  "records": [
+    {
+      "name": "T1_05_inspect",
+      "request": {
+        "path": "tests/fixtures/aisn-lite-T1_05_inspect.request.json",
+        "source_member": "evidence/T1_05_inspect.request.json",
+        "sha256": "800f18b9808923b3909801135746cdc9bf943a425925e39a2460e2b417112c0a"
+      },
+      "response": {
+        "path": "tests/fixtures/aisn-lite-T1_05_inspect.response.json",
+        "source_member": "evidence/T1_05_inspect.response",
+        "sha256": "b899ef48dcc191a1f32cf65c7c235afaf29bae74b2c024fff6873f446454f8f3"
+      }
+    },
+    {
+      "name": "T3_inspect_program",
+      "request": {
+        "path": "tests/fixtures/aisn-lite-T3_inspect_program.request.json",
+        "source_member": "evidence/T3_inspect_program.request.json",
+        "sha256": "25523d814a20d0413839f1a1327845ca82c8cc13a51acc1df49ebaddef19c511"
+      },
+      "response": {
+        "path": "tests/fixtures/aisn-lite-T3_inspect_program.response.json",
+        "source_member": "evidence/T3_inspect_program.response",
+        "sha256": "02646d172a2a200b14187a5d9cfbec0ced5302683e69dd335880decf74c09254"
+      }
+    },
+    {
+      "name": "T3_06_discover",
+      "request": {
+        "path": "tests/fixtures/aisn-lite-T3_06_discover.request.json",
+        "source_member": "evidence/T3_06_discover.request.json",
+        "sha256": "c83995f7256277b79d552a4e1c19ef0629811dd8a1d477ceb43c65e60380ceff"
+      },
+      "response": {
+        "path": "tests/fixtures/aisn-lite-T3_06_discover.response.json",
+        "source_member": "evidence/T3_06_discover.response",
+        "sha256": "619168a3b3c366cdc222ac9001ad0d3c752c198e823de4296e499680e4181f8c"
+      }
+    }
+  ]
+}
