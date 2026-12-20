@@ -1,4 +1,4 @@
-# M08.3a — SPL Token Mint fixture adapter
+# SPL Token Mint reference adapter
 
 Reference module
 `solana.token.mint.fixture.inspect`, profile `spl-token-mint-fixture/0.1`.

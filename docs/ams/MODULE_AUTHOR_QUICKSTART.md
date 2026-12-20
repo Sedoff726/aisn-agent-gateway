@@ -1,4 +1,4 @@
-# Validate an AMS module fixture
+# Validate an AMS module
 
 Use the repository's locked dependencies and supported Node runtime. Build the SDK and the independent AMS sources from the repository root.
 
@@ -46,7 +46,7 @@ node --test tests/ams.test.mjs
 
 Review the profile and operator-approved sources separately when designing the later adapter. The test corpus uses synthetic JSON and local checks.
 
-### M06.1: reviewed profile onboarding gate
+### Reviewed profile onboarding
 
 `getProfileDescriptor(profile_id)` returns immutable, deterministic static metadata
 from the same declaration used by AMS admission: exact input/output/result

@@ -1,4 +1,4 @@
-# M08.3d — Solana Transaction Inspector fixture adapter
+# Solana Transaction Inspector reference adapter
 
 Reference module
 `solana.transaction.fixture.inspect`, profile `solana-transaction-fixture/0.1`.
@@ -24,5 +24,4 @@ not proof of no token transfers. Missing transaction meta or absent token
 balance arrays fail closed. Legacy warning/status is preserved; no signature
 cryptography, account ownership, chain execution proof or live data claimed.
 UNVERIFIED_RESULT; authority UNVERIFIED; protected qualification NOT_RUN.
-Legacy SDK/CLI/MCP, Core, Broker, Evidence Engine and prior individual schema
-pins are unchanged. Run the synthetic reference vertical and conformance tests.
+ Run the synthetic reference vertical and conformance tests.

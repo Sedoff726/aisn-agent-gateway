@@ -1,21 +1,15 @@
-# T4.3a — immutable offline lifecycle candidate
+# Immutable offline lifecycle registry
 
-*Developer reference for the named implementation/test scope. Historical deferred checks are not a current product availability statement; see [release evidence](../../RELEASE_STATUS.md) for current scope.*
+Local synthetic START and commit-candidate storage. It does not issue authoritative AMS COMMIT/VERDICT or provide a production registry.
 
-Variant B, incremental over T4.2c. This is a local synthetic START / commit
-candidate prototype, NOT an authoritative AMS COMMIT/VERDICT or a new registry
-protocol. No new dependencies, no public API, no signing key in the registry.
-T4.3b will bind the signer intake to exact evaluator inputs/assessment and
-test independent result lookup. T4.4 protected qualification remains blocked.
+## Storage design
 
-## Reuse decision
-
-P0/P1 broker journal and holder formats are already fixed and have specific
+The broker journal and holder have specific
 append/replay state machines. Extending those schemas for lifecycle here
 would change accepted evidence storage and require a separately reviewed ADR.
 Instead reuse the existing holder's bounded no-overwrite publication primitive
 (private 0700 directory, 0600 files, temp file fsync, hard-link, directory fsync)
-and T4.2a exact-reference/Ed25519 START verification. No extra DB or migration.
+and exact-reference/Ed25519 START verification. No extra DB or migration.
 The existing START validation was factored into a shared helper; receipt checks
 are unchanged. One private local directory per synthetic run, owner selected.
 The fixture uses an already registered START/handle; production CSPRNG
@@ -75,9 +69,9 @@ No canonical result availability/delivery, live signer admission, independent
 holder publication, actual filesystem/resource isolation or global uniqueness
 claim. External holder must establish pin independently (not blindly trust
 writer proposal); synthetic test harness simulates independent pin retention.
-B5b-F01 OPEN; protected qualification NOT_RUN; zero production operations.
+Protected qualification has not been established.
 
-## R13: concurrent offline checkpoint reconciliation
+## Concurrent checkpoint reconciliation
 
 All cooperating initializers and candidate writers use an exclusive
 directory-local writer fence. Each successful publication retains the

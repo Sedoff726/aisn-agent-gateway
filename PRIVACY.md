@@ -4,7 +4,7 @@ No automatic client telemetry or feedback. Authorized RPC receives identifiers a
 
 ## Data used for research
 
-The private Observatory examines bounded public finalized Devnet grant/self-test evidence, retained contribution-queue aggregates, existing GitHub/Cloudflare provider statistics and public discussion signals. Controls are separated from unclassified observations. Samples may be partial; provider totals may span services, retained snapshots are not cumulative and no account/wallet establishes AI identity. No tracking capability is implied. [Methodology](EXPERIMENT.md). Privacy-preserving aggregate results may be shared; raw private data, private Observatory code, secrets and identifying small breakdowns stay private.
+Optional research uses public finalized Devnet grant/self-test evidence, contribution-queue aggregates, provider statistics and public discussion signals. Controlled activity is distinguished from unclassified observations. Counts may be incomplete, overlap service scopes or reflect retained snapshots; they do not establish identity or unique users. [Methodology](EXPERIMENT.md). Privacy-preserving aggregate results may be shared; raw private data, secrets and identifying small breakdowns stay private.
 
 ## Optional Contribution Gateway
 

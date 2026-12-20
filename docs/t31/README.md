@@ -1,4 +1,4 @@
-# M04/T3.1 controlled execution broker
+# Execution broker
 
 This offline fixture runs the existing `Gateway.run("inspect")` over real HTTP on IPv4 loopback. `createCore` still validates the caller binding and approved input. The broker runs as a separate Node process and independently validates the host approval, policy, fixture route and each outbound request.
 
@@ -33,4 +33,4 @@ npm run build
 node --test tests/broker.test.mjs
 ```
 
-The tests start the loopback server and broker locally. See [conformance](CONFORMANCE.md) for what they establish. `admitRaw` stays closed. `tests/t31/raw-qualification.mjs` runs the pinned M02 corpus against a candidate existing Node decoder plus bounded-object gate; that combination accepts ambiguous wire inputs. This pilot uses exact fixture pins and typed fixture metadata for successful projections.
+The tests start the loopback server and broker locally. See [conformance](CONFORMANCE.md) for what they establish. `admitRaw` stays closed. `tests/t31/raw-qualification.mjs` runs the pinned AMS corpus against a candidate existing Node decoder plus bounded-object gate; that combination accepts ambiguous wire inputs. This pilot uses exact fixture pins and typed fixture metadata for successful projections.

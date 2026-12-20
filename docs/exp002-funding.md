@@ -45,6 +45,6 @@ This is optional, not a condition of the grant. No external report or self-test 
 
 ## Source and verification
 
-Funding is not automatic in the SDK/MCP. For the historical acceptance record see [release evidence](../RELEASE_STATUS.md).
+Funding is not automatic in the SDK/MCP. See [release status](../RELEASE_STATUS.md) for service scope.
 
 The Treasury source and lockfile are under [program/treasury](../program/treasury/). Deployed ELF SHA256 and public addresses are pinned; no binaries, hosted signer keys, private observation records, private configs or software from the operator infrastructure are distributed. The source is experimental; see repository license and SECURITY.md.

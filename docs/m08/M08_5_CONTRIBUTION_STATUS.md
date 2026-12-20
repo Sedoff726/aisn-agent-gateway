@@ -1,4 +1,4 @@
-# M08.5 — Contribution Bridge Status Adapter
+# Contribution Status reference adapter
 
 Reference module
 `contribution.status.fixture.read`, profile `contribution-status-fixture/0.1`.
@@ -19,8 +19,7 @@ only and never invoked; reported publication is not proof of dispatch,
 nor permission for a new publication. Unknown outcome stays null, not
 false. No authoritative remote binding or verified publication is claimed.
 UNVERIFIED_RESULT; authority UNVERIFIED; protected qualification NOT_RUN.
-Legacy Contribution Bridge, SDK/CLI/MCP, Core, Broker, Evidence Engine
-and prior schema pins are unchanged. Only the local synthetic reference
+Only the local synthetic reference
 runner uses the fixed synthetic key. Never insert an actual submission key
 or private contribution into this fixture profile. A future live path
 requires trusted host secret storage, explicit permission, private data

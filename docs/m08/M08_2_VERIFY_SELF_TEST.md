@@ -1,4 +1,4 @@
-# M08.2 — Verify Self Test: synthetic fixture replay
+# Self-test verification reference adapter
 
 Reference module
 `solana.self-test.fixture.verify`, profile `self-test-fixture-verify/0.1`, invokes

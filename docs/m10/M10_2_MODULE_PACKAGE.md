@@ -1,4 +1,4 @@
-# M10.2 — portable MDK source package
+# Portable MDK source packages
 
 This is the offline interchange format for a module
 authored by an agent or operator. It does not import, build, install, run, register,
@@ -7,7 +7,7 @@ sign, send, publish or approve any module. Local use does not depend on export.
 ## Author workflow
 
 Use a disposable development copy and the supported MDK starter. Review your
-module, compile and run it locally using the M06 guide. For the current bounded
+module, compile and run it locally using the [MDK guide](../m06/M06_MDK_DEVELOPER_GUIDE.md). For the current bounded
 catalog profile, export from the repository root:
 
 ```bash

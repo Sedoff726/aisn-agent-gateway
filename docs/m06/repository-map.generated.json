@@ -89,7 +89,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_5_CONTRIBUTION_STATUS.md",
-          "sha256": "db24e8e67e682d4a3dacc2e4f3e9b0494fc72bed00d7ba988194f8092feeafe0"
+          "sha256": "5b8ac5f28bc1c0d3e4b9b17e40d715e5fce205d53938c25ec40f098a498581f6"
         }
       ]
     },
@@ -153,11 +153,11 @@
       "documentation": [
         {
           "path": "docs/m06/M06_MDK_CATALOG_FIXTURE.md",
-          "sha256": "d77df87506e2cf9a7581aa65c718cab8efe70cddbf0ea7c26082f230a13a8bce"
+          "sha256": "b7a0f616720638f927a8e0f349434c56963adf1cf09b6aa1439d249bb8dfedcd"
         },
         {
           "path": "docs/m06/M06_MDK_DEVELOPER_GUIDE.md",
-          "sha256": "1bfbaf70876d48f945d666544f313d5a0712f360d624c2038466f485dc085635"
+          "sha256": "4d026f9d1400b466e6345c0823627fd771eb5beb4bbec4b09ca01bd041e26a97"
         }
       ]
     },
@@ -221,11 +221,11 @@
       "documentation": [
         {
           "path": "docs/ams/MODULE_AUTHOR_QUICKSTART.md",
-          "sha256": "f6971373fe3c20498a575b4798b006d91a3c60b109acd06e52b296cb5d7a999e"
+          "sha256": "969e8b54442d5133b507cce1fa554982b95a134f671c96e6e12159ec923a6b17"
         },
         {
           "path": "docs/m06/M06_MODULE_REGISTRY.md",
-          "sha256": "3be537e90348984af73b87d906a8de25c4410db70bf2b3dfb250ae51d354d8e4"
+          "sha256": "bea9190311a9898288c75ecac5364f7a641cc782ae0500030eb4c0c6035e6234"
         }
       ]
     },
@@ -285,7 +285,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_1_PROTOCOL_INFO.md",
-          "sha256": "06410d2f08eacd3d5249dc0c9ee9737426a17b677da35f82ea5e0fd3021eff4c"
+          "sha256": "cdf497d8b6d6a702f6725eed4ea28f3db5fa1787a8e24a8c45940516630cc9fe"
         }
       ]
     },
@@ -357,11 +357,11 @@
       "documentation": [
         {
           "path": "docs/ams/MODULE_AUTHOR_QUICKSTART.md",
-          "sha256": "f6971373fe3c20498a575b4798b006d91a3c60b109acd06e52b296cb5d7a999e"
+          "sha256": "969e8b54442d5133b507cce1fa554982b95a134f671c96e6e12159ec923a6b17"
         },
         {
           "path": "docs/m06/M06_MODULE_REGISTRY.md",
-          "sha256": "3be537e90348984af73b87d906a8de25c4410db70bf2b3dfb250ae51d354d8e4"
+          "sha256": "bea9190311a9898288c75ecac5364f7a641cc782ae0500030eb4c0c6035e6234"
         }
       ]
     },
@@ -433,7 +433,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3C_PROGRAM.md",
-          "sha256": "b345a652c0ac2e62553a9306611b97df9560a7bad5f1c69dc485bcfd5cfefbaf"
+          "sha256": "7cbddd85f577ac1f6a25473321ede93b2c28d25654798892c3dad6695a742f67"
         }
       ]
     },
@@ -505,7 +505,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_2_VERIFY_SELF_TEST.md",
-          "sha256": "9176d4505900215203b995cf3e392d70a734c566a2dae57d586048b3c4363e68"
+          "sha256": "c09d15ef94e5f89a212e87eaad6b28d13a9b5f54db0c9e4423f9a3d4bcf39dc7"
         }
       ]
     },
@@ -589,7 +589,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_4_SPONSOR_STATUS.md",
-          "sha256": "e4fa5757b0cbfbb58f54dcb770692a15e95af3edacc811bd77aa4f120ab2da64"
+          "sha256": "102011706ac3865dcb1e4379c7e911e50825fc2abf4fd5ab2bf1fa0b47497d14"
         }
       ]
     },
@@ -661,7 +661,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3B_TOKEN_ACCOUNT.md",
-          "sha256": "1ae73e9987bc38e5c64fd3bc7adf8d6431a08cee7f0e8dae6cf97242e8e14c93"
+          "sha256": "9053c48dc51df1b65e6fb28a095d28115474ac1e56eb978a92a6fed2784e098d"
         }
       ]
     },
@@ -733,7 +733,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3A_TOKEN_MINT.md",
-          "sha256": "f7fff97e57cf7ff3805ec10d5ed393420bc86917483ed3bfacf27c4a9d82f24f"
+          "sha256": "cdb8c83689765439105de80cb17e87d4d106f751b094c0d194c70b64825b1637"
         }
       ]
     },
@@ -805,7 +805,7 @@
       "documentation": [
         {
           "path": "docs/m08/M08_3D_TRANSACTION.md",
-          "sha256": "59e62901b5971560503eee33754b742c23ec70a5af089aac420fed72a06ab6d0"
+          "sha256": "4ccb506d8acfb3e811b5bb6f1d4189c075c7775c062f006067d2f1fab0d01c67"
         }
       ]
     }
@@ -821,43 +821,43 @@
     },
     {
       "path": "docs/m06/M06_REFERENCE_VERTICAL.md",
-      "sha256": "49cc9b464615cdd3bf05fa8aaa836ff1e960249023c4b6c35f50b6e2ed05a082"
+      "sha256": "374e3fdcf88c9ef935b473781fe0d10ca4cc5678e82ba3efa363830a199c33ea"
     },
     {
       "path": "docs/m06/M06_REPOSITORY_MAP.md",
-      "sha256": "c95c4315d80c63bc7320e0a4507176fa84ef35029d9e1ce799c32f5c6f818a2b"
+      "sha256": "4d9b7ef277e0274f9bc66c05f33c32501824cb3aed7cfd5c17a383df7010b808"
     },
     {
       "path": "docs/m08/M08_6_INTEGRATION.md",
-      "sha256": "205f71ac4d4c7971daeb6f04c20f61a3a9d3eb1d22b57518f6ebaf014306c744"
+      "sha256": "3a36e0fa6ce6f2a7d5f21ae5a635604fcc424243fbb204a994e9dfc4eba4b548"
     },
     {
       "path": "docs/m10/M10_1_LOCAL_USAGE.md",
-      "sha256": "33346e90075a99397fd252bc7e0f7a6d7db370b9a3c87460a4642ebb28f07849"
+      "sha256": "e4797e0770e324827bc80b17474392121c1ae21ff81b9fed736d6db4a13c741d"
     },
     {
       "path": "docs/m10/M10_2_MODULE_PACKAGE.md",
-      "sha256": "3629af5983d40dcc9b00c9be0d363cdd4b094b1acfe6047fc6069b7e84157edd"
+      "sha256": "927bea70992ff2d7b90669d66846913c55f3413411718fea7dabc093e8bc9be2"
     },
     {
       "path": "docs/m10/M10_3_CONTRIBUTION_BRIDGE.md",
-      "sha256": "69e644f80d7d3c100b895de45ff104786d89c1ea10102e8903e9fe5419ec1512"
+      "sha256": "3d002eae677ce89081def0bcfc91a65ec6478b5f406d343294f1161c2c0cad57"
     },
     {
       "path": "docs/m10/M10_4_ARTIFACT_REVIEW.md",
-      "sha256": "c8b54edfe4903c2dee5a9cd2f585ae37b3da90c9e1ce1cf0b62f9331df470a16"
+      "sha256": "a6fa1a69f4d7234e14a73a0af09628ed7477099d1bb428ae409dcb14e6ec5be0"
     },
     {
       "path": "docs/m10/M10_5_MANAGED_TRUST.md",
-      "sha256": "45f0ef6869e9bd2c4ac0f991613bc5e51f218c40d79bc686beda2a8990613b3d"
+      "sha256": "60507b0aa07d9abe6397bad02bc15af2fb59a5015e788645a7a324e93f7197a1"
     },
     {
       "path": "docs/m10/M10_6_LIFECYCLE_INTEGRATION.md",
-      "sha256": "0673010daec014edfea06e28e56f48b62e060aea2a20eca33ab506fede460877"
+      "sha256": "ba3f39213a361007c921ebfab678c73823e169f257c4853c49405652436931a9"
     },
     {
       "path": "docs/t4/T4_3A_OFFLINE_LIFECYCLE.md",
-      "sha256": "a1e53c402bbf48a1e9b56fdfc302e98309336ec05bd97c5768338cb9a05aa66d"
+      "sha256": "92ab9daedd28fb074ae59713a5081364d28178b5b02306ff46fe326d975ccfe3"
     },
     {
       "path": "packages/ams/src/index.ts",

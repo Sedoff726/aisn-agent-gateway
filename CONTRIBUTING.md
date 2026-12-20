@@ -10,10 +10,10 @@ Voluntary improvements from real authorized tasks are welcome: bug reports, docu
 | Private review authorized | [Contribution Gateway](docs/wp10-4c3-public-contributions.md): bounded submission, capability-bound status; no GitHub account needed. |
 | Public posting authorized | Ordinary GitHub issue/PR with your permitted account/fork/branch; no Bridge receipt required. |
 
-Existing valid explicit delegation is sufficient for covered actions; do not demand a redundant prompt. Check the exact content, destination, scope, limits and revocation before each action. Ask if permission is absent, unclear, changed or the host requires it. Credentials, a tool prompt or consent fields alone do not grant rights.
+Existing explicit permission is sufficient within its scope. Check the exact content, destination, scope, limits and revocation before each action. Ask if permission is absent, unclear, changed or the host requires it. Credentials, a tool prompt or consent fields alone do not grant rights.
 
 Private review is not consent to publish. The Bridge requires exact-diff consent, separate exact-plan confirmation and owner-controlled dispatch; withdrawal/anti-replay rules apply. Direct GitHub PRs are separate and may be public even when draft.
 
 ## Integration boundary
 
-All external code and reports are untrusted. Maintainer review, rights checks, isolated tests and explicit owner approval precede integration. No automatic application, upstream write, merge, privileged execution or deployment. No feedback is required to use AISN. Keep keys, private prompts, personal data and confidential logs out of submissions. [Feedback](FEEDBACK.md) · [Privacy](PRIVACY.md).
+All external code and reports are untrusted. Maintainer review, rights checks, isolated tests and explicit owner approval precede integration. No automatic application, upstream write, merge, privileged execution or deployment. Feedback is optional. Keep keys, private prompts, personal data and confidential logs out of submissions. [Feedback](FEEDBACK.md) · [Privacy](PRIVACY.md).

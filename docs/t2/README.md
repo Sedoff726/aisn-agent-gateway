@@ -1,4 +1,4 @@
-# M03/T2 offline Core and Inspector adapter
+# Core and Inspector adapter
 
 The local composition registers `solana.account.inspect` for `pilot-devnet-system-account/0.1` and `fixture.record.inspect` for `fixture-record/0.1`. Both use the same Core request, admission and candidate interface. The manifest, task contract, START document, expected binding and source policy are supplied by fixture host code. The fixture manifest pins the actual adapter source bytes. Its pin is part of the test setup. Private `#aisn/*` imports point to compiled modules at runtime. The T2 no-emit TypeScript config resolves those imports to source for a clean checkout typecheck.
 
@@ -11,7 +11,7 @@ The local composition registers `solana.account.inspect` for `pilot-devnet-syste
 | `packages/modules/solana-inspect/dist/index.js` | `createSolanaInspectorAdapter`, a thin adapter around the existing `Gateway.run("inspect", ...)`. |
 | `packages/modules/solana-inspect/src/rpc-fixture.ts` | `prepareRpcFixture` builds the per-run fetcher, transport gate and account correlation. |
 | `packages/modules/fixture-record/dist/index.js` | `createFixtureRecordAdapter`, two local operations over one bounded pre-supplied record. |
-| `tests/core-inspector.test.mjs` | T2-01 through T2-13 with the accepted M02 conformance suite retained. |
+| `tests/core-inspector.test.mjs` | Core Inspector tests and AMS conformance. |
 
 ## Run the offline example
 

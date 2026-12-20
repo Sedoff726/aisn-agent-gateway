@@ -68,4 +68,4 @@ For local MCP use the native absolute Node executable and absolute path to `pack
 
 ## Choose the route
 
-Use the selected live route only when needed. Offline readiness is available without RPC access; a live check reports the result for this invocation rather than certifying an agent host. Historical acceptance is recorded in [release evidence](../RELEASE_STATUS.md).
+Use the selected live route only when needed. Offline readiness is available without RPC access; a live check reports the result for this invocation rather than certifying an agent host. See [release status](../RELEASE_STATUS.md) for current scope.

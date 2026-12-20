@@ -1,4 +1,4 @@
-# M08.3b — SPL Token Account fixture adapter
+# SPL Token Account reference adapter
 
 Reference module
 `solana.token.account.fixture.inspect`, profile `spl-token-account-fixture/0.1`.
@@ -16,7 +16,6 @@ layout; distinct mint, multisig, Token-2022/extensions and partial results are
 excluded. Raw state must agree with the SDK projection and the exact supported
 state enum. Synthetic replay is not a live balance read or independent proof.
 UNVERIFIED_RESULT, authority UNVERIFIED, protected qualification NOT_RUN.
-No modification of SDK/CLI/MCP, Core, Broker, Evidence Engine or prior individual
-schema pins. Discovery grants no privileges. Program and transaction have separate reference profiles.
+Discovery grants no privileges. Program and transaction have separate reference profiles.
 
 Build and run the reference vertical and tests/token-account-module.test.mjs.
