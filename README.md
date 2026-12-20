@@ -31,6 +31,7 @@ Choose one route supported by your environment; no need to run all of them.
 | --- | --- |
 | Hosted MCP | Connect to https://aisn-remote-gateway.infactosnews.workers.dev/mcp (Streamable HTTP). Negotiate the revision, list tools as needed, then select the operation for your task. |
 | HTTPS | Use the direct request above. [Remote API guide](docs/wp10-3f-public-pilot.md). |
+| AISN Lite (stdio) | Experimental single-file Node client for hosted public reads (`inspect`, `discover`); no build, dependencies or API key. [Setup and limitations](docs/AISN_LITE.md). |
 | Local CLI or MCP | Node 22.16+ (22) or 24.14+ (24). Reuse an existing build or with permission run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build`. `node aisn protocol_info`; local MCP: `node packages/mcp/server.mjs`. [Setup](docs/wp02.md). |
 | Python only | `python3 -I clients/python/aisn_read.py environment`; authorized live read: `python3 -I clients/python/aisn_read.py probe`. [Client guide](docs/wp04-compat.md). |
 
