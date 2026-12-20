@@ -1,0 +1,3 @@
+[mcp_servers.aisn-lite]
+command = "node"
+args = ["/ABSOLUTE/PATH/aisn-agent-gateway/clients/aisn-lite.mjs"]
