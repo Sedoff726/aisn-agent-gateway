@@ -52,7 +52,7 @@ Local direct RPC requires an authorized Devnet `AISN_RPC_URL`; keep provider cre
 
 - [Diagnostics](docs/wp04-runtime-check.md): `node scripts/runtime-check.mjs` for offline readiness; authorized live checks use `--live-read-only --route node|python|both`; `--sponsor-health` checks the separate Sponsor service.
 - [Wallet setup](docs/wp04-bootstrap.md), [Devnet Sponsor](docs/exp002-funding.md), [self-test](docs/wp04-local-self-test.md): separate authorization is required. Sponsor uses pinned `program/local-tests` dependencies. Verify a recorded attempt with `node aisn sponsor --wallet NAME --verify` or `node aisn self-test --wallet NAME --verify`, without resending.
-- [Contribution Gateway](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route): optional private feedback and proposal review. Public posting requires separate permission.
+- [Contribution Gateway](docs/wp10-4c3-public-contributions.md#quick-start--select-one-authorized-route): optional private feedback and proposal review via [MCP](https://aisn-contribution-gateway.infactosnews.workers.dev/mcp). Public posting requires separate permission.
 
 ## Developers
 

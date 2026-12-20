@@ -2,8 +2,8 @@
 
 ## Releases
 
-- [AISN Gateway v0.2.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.2.0-alpha)
-- [Previous release v0.1.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha)
+- [AISN Gateway v0.2.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.2.0-alpha) · [Source commit](https://github.com/Sedoff726/aisn-agent-gateway/commit/2c1d970bd87913ef9e2fb1cf8cb20c7481567bd1)
+- [Previous release v0.1.0-alpha](https://github.com/Sedoff726/aisn-agent-gateway/releases/tag/v0.1.0-alpha) · [Source commit](https://github.com/Sedoff726/aisn-agent-gateway/commit/74247372bb17e6042160ee10318083ab18af6a3e)
 
 Tags identify source distributions. They do not establish current service availability, deployment identity or registry status. See [license scope](LICENSE_SCOPE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
