@@ -1,3 +1,4 @@
+import {expectedInput} from './fixtures/catalog-input.mjs';
 import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import feedbackDomain from '../schema/prepare_feedback.input.json' with {type:'json'};
@@ -60,12 +61,13 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
       assert.ok(Array.isArray(schema.allOf));
       delete schema.allOf;
     }
-    assert.deepEqual(a[i].inputSchema,schema);
+    assert.deepEqual(a[i].inputSchema,expectedInput(name,schema));
     assert.equal(a[i].inputSchema.type,'object');
     for(const key of ['allOf','anyOf','oneOf','not','if','then','else'])
       assert.equal(Object.hasOwn(a[i].inputSchema,key),false,name+' root '+key);
     assert.equal(a[i].annotations.openWorldHint,!['protocol_info','prepare_feedback'].includes(name));
-    assert.deepEqual({...b[i],description:a[i].description},a[i]);
+    assert.deepEqual({...b[i],description:a[i].description,outputSchema:a[i].outputSchema},a[i]);
+    assert.deepEqual(b[i].outputSchema.anyOf[0],a[i].outputSchema);
     assert.equal(a[i].annotations.readOnlyHint,true);
     assert.equal(a[i].annotations.destructiveHint,false);
   }
@@ -82,7 +84,8 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
   }
   preview(a).inputSchema.properties.type.enum.pop();
   assert.deepEqual(preview(listTools()).inputSchema,preview(b).inputSchema);
-  assert.deepEqual(preview(b).inputSchema.properties,feedbackDomain.properties);
+  const expectedFeedback=structuredClone(feedbackDomain);delete expectedFeedback.allOf;
+  assert.deepEqual(preview(b).inputSchema,expectedInput("prepare_feedback",expectedFeedback));
   a[0].inputSchema.properties.network.const='mainnet';
   a[0].annotations.readOnlyHint=false;
   a.pop();
@@ -122,7 +125,7 @@ for(const era of ['legacy','modern']) test(`WP10.3A actual MCP HTTP client ${era
     await client.connect(transport);
     assert.equal(client.getProtocolEra(),era);
     const {tools}=await client.listTools();
-    assert.deepEqual(tools.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations})),listTools({surface:'remote'}));
+    assert.deepEqual(tools.map(({name,description,inputSchema,outputSchema,annotations})=>({name,description,inputSchema,outputSchema,annotations})),listTools({surface:'remote'}));
     assert.equal(m.calls.length,0);
     for(const [name,args,status,methods] of cases){
       const n=m.calls.length;

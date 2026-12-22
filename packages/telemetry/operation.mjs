@@ -19,12 +19,34 @@ const safeReason = value => REASONS.has(value) ? value : 'UNCLASSIFIED_REASON';
 const duration = (now, start) => Number.isFinite(now) && Number.isFinite(start) ? Math.max(0,Math.min(MAX_DURATION,Math.floor(now-start))) : -1;
 const noop = Object.freeze({dispatch:()=>false,finish:()=>false});
 const validId = v => typeof v==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v);
+// Only these literal constants reach the binding. Header values are untrusted;
+// even a matching pair may be forged. No identifier or per-client state.
+const marker='aisn-attribution-v1';
+const absent=Object.freeze([marker,'unknown','unknown','absent']);
+const invalid=Object.freeze([marker,'unknown','unknown','unrecognized']);
+const liteUnknown=Object.freeze([marker,'aisn-lite','unknown','unrecognized']);
+const lite012=Object.freeze([marker,'aisn-lite','0.1.2','recognized']);
+function attribution(headers){
+  if(headers==null)return absent;
+  try{
+    const client=headers.get('AISN-Client'),version=headers.get('AISN-Client-Version');
+    if(client===null&&version===null)return absent;
+    // Exact, bounded ASCII enums; no trimming of caller input, regex, parsing
+    // or retention. Duplicate/comma-separated values can never match.
+    if(typeof client!=='string'||client.length>16||client!=='aisn-lite')return invalid;
+    if(typeof version!=='string'||version.length>16||version!==lite012[2])return liteUnknown;
+    return lite012;
+  }catch{return invalid;}
+}
 const profile = Object.freeze({module:'Gateway',worker:'aisn-remote-gateway',version:capabilitiesManifest.discovery.source.version,network:'solana-devnet'});
 // No payload or arbitrary attributes are accepted. "controlled" is an explicit
 // server-side test option only, never determined from request headers/body.
-export function createGatewayTelemetry({enabled=false,binding=null,controlled=false,clock=()=>performance.now(),randomId=()=>crypto.randomUUID()}={}) {
+export function createGatewayTelemetry({enabled=false,binding=null,controlled=false,headers=null,clock=()=>performance.now(),randomId=()=>crypto.randomUUID()}={}) {
   const active=enabled===true;
   const classification=controlled===true?'controlled':'unclassified';
+  const now = () => {try{return clock();}catch{return NaN;}};
+  const tail=active?attribution(headers):null;
+  const controlStart=tail?now():NaN;
   // No retries. A true return means local dispatch to the binding, NOT durable
   // receipt, successful ingestion or independent attestation.
   const emit = (id,operation,transport,stage,outcome,reason,provider,method,elapsed,dispatches) => {
@@ -34,14 +56,13 @@ export function createGatewayTelemetry({enabled=false,binding=null,controlled=fa
       binding.writeDataPoint({
         // Partition sampling by bounded, server-selected dimensions; never by identity.
         indexes:[[profile.worker,operation,transport,stage,outcome,classification].join('|')],
-        blobs:[SCHEMA,profile.module,profile.worker,profile.version,profile.network,operation,transport,stage,outcome,reason,provider,method,classification,id],
-        doubles:[elapsed,dispatches]
+        blobs:[SCHEMA,profile.module,profile.worker,profile.version,profile.network,operation,transport,stage,outcome,reason,provider,method,classification,id,...tail],
+        doubles:[elapsed,dispatches,stage==='control_finished'?duration(now(),controlStart):-1]
       });
       return true;
     }catch{return false;}
   };
   const id = () => {try{const value=randomId();return validId(value)?value:null;}catch{return null;}};
-  const now = () => {try{return clock();}catch{return NaN;}};
   return Object.freeze({
     begin(operation,transport){
       if(!active||!OPS.has(operation)||!TRANSPORTS.has(transport))return noop;

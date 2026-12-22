@@ -10,14 +10,15 @@ One sampling index: worker|operation|transport|stage|outcome|classification (all
 5 network (solana-devnet), 6 operation/control kind (fixed allowlist),
 7 transport (rest/mcp), 8 stage (operation_started, rpc_dispatched,
 operation_finished, control_finished), 9 outcome, 10 reason (fixed enum),
-11 provider route (helius/public-devnet/none), 12 method (allowlist or none),
+11 provider route (helius/public-devnet/ankr/none), 12 method (allowlist or none),
 13 classification (controlled/unclassified, server-selected), 14 random invocation UUID.
+Optional attribution suffix: 15 attribution format (aisn-attribution-v1), 16 client label (aisn-lite/unknown), 17 client version (0.1.2/unknown), 18 recognition status (recognized/absent/unrecognized). These are normalized self-reported labels, not identities or authorization. Historical records do not have this suffix.
 Numeric columns: double1 elapsed monotonic ms, -1 if clock unavailable, 0 for start
 or control (no latency measured); double2 1 per rpc_dispatched, 0 for start/control,
-total observed dispatches in terminal. Do not sum terminal and per-dispatch counts.
+total observed dispatches in terminal. Double3 is bounded elapsed monotonic ms for control events (otherwise -1); only interpret it with the attribution format marker. Do not sum terminal and per-dispatch counts.
 Cloudflare records ingestion timestamp; local monotonic time is not a UTC timestamp.
 Control entries are separate from tool operations. UUID correlates a single
-invocation, not identity. No incoming IDs, IP, UA, wallet, payload, prompt, headers,
+invocation, not identity. No incoming IDs, IP, UA, wallet, payload, prompt, raw headers,
 full URL, raw errors, external entity IDs, transaction bytes or result body.
 Reasons outside vocabulary collapse to UNCLASSIFIED_REASON.
 
@@ -59,7 +60,7 @@ is not a submitted transaction. Actual RPC dispatch count is independent of
 quota reservations. The RPC event is an attempted fetch, not proof of return.
 Aggregators must aggregate observed terminal outcomes, actual dispatch events, and start
 coverage separately (never count control traffic as operations; don't infer
-exact missing events from sampled/late data). No client telemetry, no result or
+exact missing events from sampled/late data). A recognized Lite label only contributes to Lite tool-use metrics on REST inspect/discover events; MCP uses its actual transport. No separate client telemetry request, no result or
 payload logging. Follow the current public [privacy notice](../../PRIVACY.md).
 
 ## Sampling compatibility
