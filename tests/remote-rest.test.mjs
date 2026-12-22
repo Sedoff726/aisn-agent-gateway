@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 import {createRemoteHandler} from '../packages/remote/worker.mjs';
 import {DEVNET,GENESIS,encode58} from '../packages/sdk/dist/index.js';
-import {listTools} from '../packages/transport/core.mjs';
+import {listTools,instructions} from '../packages/transport/core.mjs';
+import {AjvJsonSchemaValidator} from '@modelcontextprotocol/server/validators/ajv';
+import canonicalEnvelope from '../schema/response.envelope.json' with {type:'json'};
+const validator=new AjvJsonSchemaValidator(),canonical=validator.getValidator(canonicalEnvelope);
 import * as f from './fixtures/rpc.mjs';
 
 const worker={fetch:createRemoteHandler()};
@@ -136,7 +139,7 @@ async function withClient(era,run,handler,headers={}){
     return handler(new Request(request,{headers:h}));
   }});
   const c=new Client({name:'aisn-worker-offline',version:'1'},{versionNegotiation:{mode:era==='modern'?{pin:'2026-07-28'}:'legacy'}});
-  try{await c.connect(transport);assert.equal(c.getProtocolEra(),era);await run(c);}finally{await c.close();}
+  try{await c.connect(transport);assert.equal(c.getProtocolEra(),era);assert.equal(c.getInstructions(),instructions.remote);await run(c);}finally{await c.close();}
 }
 const normalize=r=>({...r,usage:{...r.usage,elapsed_ms:0}});
 for(const era of ['legacy','modern']){
@@ -145,7 +148,7 @@ for(const era of ['legacy','modern']){
     await withClient(era,async c=>{
       const {tools}=await c.listTools();
       const cap=await (await s.call(get('/v1/capabilities'))).json();
-      assert.deepEqual(tools.map(({name,description,inputSchema,annotations})=>({name,description,inputSchema,annotations})),cap.tools.map(({availability,...t})=>t));
+      assert.deepEqual(tools.map(({name,description,inputSchema,outputSchema,annotations})=>({name,description,inputSchema,outputSchema,annotations})),cap.tools.map(({availability,...t})=>t));
       assert.equal(s.calls.length,0);assert.equal(s.reserves.length,0);
       const cases=[
         ['protocol_info',{},'ok'],
@@ -160,6 +163,10 @@ for(const era of ['legacy','modern']){
         const n=s.calls.length,q=s.reserves.length;
         const a=await c.callTool({name,arguments:{...base,...args}});
         assert.equal(a.isError,false);assert.equal(a.structuredContent.status,status);
+        const check=validator.getValidator(tools.find(t=>t.name===name).outputSchema);
+        assert.equal(canonical(a.structuredContent).valid,true,name+" canonical");
+        assert.equal(check(a.structuredContent).valid,true,name+" advertised");
+        assert.equal(check({...a.structuredContent,result:{}}).valid,false);
         assert.deepEqual(JSON.parse(a.content[0].text),a.structuredContent);
         const calls=s.calls.slice(n).map(x=>x.method),reserved=s.reserves.slice(q);
         const b=await (await s.call(post(name,args,consent))).json();

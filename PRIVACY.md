@@ -25,8 +25,12 @@ service reliability, quota monitoring and research on actual tool usage. The
 data includes fixed operation and transport labels, operation lifecycle stage,
 normalized outcome/reason, RPC method and provider route (if attempted),
 bounded elapsed time, counts, network/release labels, ingestion time and
-a random per-invocation correlation identifier. This is not client telemetry,
-does not identify unique agents and is not a proof of task completion.
+a random per-invocation correlation identifier. A supported client may include
+its fixed client label and version on existing HTTPS requests. The Gateway
+records only normalized, allowlisted values when server analytics is enabled;
+these self-reported labels do not change access, quotas or provider routing.
+No heartbeat or installation identifier is required. This is not independent
+client identification or proof of task completion.
 No prompts, wallet addresses, account identifiers, keys, RPC input/output,
 transaction bytes, IP addresses, user-agent strings, arbitrary URLs or raw
 errors are intentionally included in these application telemetry records.

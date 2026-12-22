@@ -18,7 +18,7 @@ test('zero RPC protocol_info counts a single completed tool, not RPC',()=>{
  assert.equal(op.dispatch('helius','getGenesisHash'),false);f.tick(12);
  assert.equal(op.finish('completed'),true);assert.equal(op.finish('completed'),false);
  assert.deepEqual(f.points.map(p=>row(p).stage),['operation_started','operation_finished']);
- assert.deepEqual(f.points[1].doubles,[12,0]);assert.equal(row(f.points[1]).outcome,'completed');
+ assert.deepEqual(f.points[1].doubles,[12,0,-1]);assert.equal(row(f.points[1]).outcome,'completed');
 });
 test('actual RPC dispatches including fallback; one terminal outcome, no double count',()=>{
  const f=fixture();const op=f.telemetry.begin('inspect','rest');
@@ -27,7 +27,7 @@ test('actual RPC dispatches including fallback; one terminal outcome, no double 
  op.finish('partial','RPC_UNAVAILABLE');
  assert.deepEqual(f.points.map(p=>row(p).stage),['operation_started','rpc_dispatched','rpc_dispatched','rpc_dispatched','operation_finished']);
  assert.equal(f.points.filter(p=>row(p).stage==='rpc_dispatched').length,3);
- assert.deepEqual(f.points.at(-1).doubles,[9,3]);assert.equal(row(f.points.at(-1)).outcome,'partial');
+ assert.deepEqual(f.points.at(-1).doubles,[9,3,-1]);assert.equal(row(f.points.at(-1)).outcome,'partial');
  assert(f.points.every(p=>row(p).invocation===uuid));
  assert.equal(op.dispatch('helius','getAccountInfo'),false);
 });
@@ -52,7 +52,7 @@ test('strict vocabulary: rejects unknown names, methods, providers and maps raw 
  op.finish(secret,secret);assert.equal(row(f.points.at(-1)).outcome,'unknown');
  assert.equal(row(f.points.at(-1)).reason,'UNCLASSIFIED_REASON');assert(!JSON.stringify(f.points).includes(secret));
  assert(!JSON.stringify(f.points).includes('PRIVATE_PROMPT'));
- assert(f.points.every(p=>p.blobs[0]===SCHEMA&&p.blobs.length===14&&p.doubles.length===2&&p.indexes.length===1));
+ assert(f.points.every(p=>p.blobs[0]===SCHEMA&&p.blobs.length===18&&p.doubles.length===3&&p.indexes.length===1));
 });
 test('binding outage and invalid internal IDs never throw or retry',()=>{
  let writes=0;const f=fixture({binding:{writeDataPoint(){writes++;throw Error('SECRET')}}});
@@ -64,7 +64,7 @@ test('durations and number of actual dispatch observations bounded',()=>{
  const f=fixture();const o=f.telemetry.begin('inspect','rest');
  for(let i=0;i<8;i++)assert.equal(o.dispatch('helius','getAccountInfo'),true);
  assert.equal(o.dispatch('helius','getAccountInfo'),false);f.tick(9999999);o.finish('failed','INTERNAL_ERROR');
- assert.deepEqual(f.points.at(-1).doubles,[300000,8]);assert.equal(f.points.length,10);
+ assert.deepEqual(f.points.at(-1).doubles,[300000,8,-1]);assert.equal(f.points.length,10);
 });
 test('default ID is independently generated, distinct per operation',()=>{
  const f=fixture({randomId:()=>crypto.randomUUID()});
@@ -98,4 +98,39 @@ test('every allowlisted operation and control sampling key fits the 96-byte inde
   for(const o of control)for(const status of ['completed','denied','failed','unknown'])f.telemetry.control(o,t,status);
  }
  assert(f.points.every(p=>Buffer.byteLength(p.indexes[0])<=96));
+});
+
+test('attribution is closed-vocabulary, reads just two names and never runs when disabled',()=>{
+ const seen=[];const headers={get(k){seen.push(k);return {'AISN-Client':'aisn-lite','AISN-Client-Version':'0.1.2'}[k];}};
+ const off=fixture({enabled:false,headers});off.telemetry.control('health','rest','completed');
+ assert.deepEqual(seen,[]);const on=fixture({headers});on.tick(17);
+ on.telemetry.control('health','rest','completed');
+ assert.deepEqual(seen,['AISN-Client','AISN-Client-Version']);
+ assert.deepEqual(on.points[0].blobs.slice(14),['aisn-attribution-v1','aisn-lite','0.1.2','recognized']);
+ assert.deepEqual(on.points[0].doubles,[0,0,17]);
+ for(const [client,version,expected] of [
+  [null,null,['unknown','unknown','absent']], ['aisn-lite',null,['aisn-lite','unknown','unrecognized']],
+  [null,'0.1.2',['unknown','unknown','unrecognized']], ['', '',['unknown','unknown','unrecognized']],
+  ['aisn-lite','0.1.3',['aisn-lite','unknown','unrecognized']], ['AISN-LITE','0.1.2',['unknown','unknown','unrecognized']],
+  ['aisn-lite','x'.repeat(2048),['aisn-lite','unknown','unrecognized']],['x'.repeat(2048),'0.1.2',['unknown','unknown','unrecognized']],
+  ['aisn-lite, aisn-lite','0.1.2',['unknown','unknown','unrecognized']],['aisn-lite','0.1.2, 0.1.2',['aisn-lite','unknown','unrecognized']]
+ ]){
+  const f=fixture({headers:{get:k=>k==='AISN-Client'?client:version}});
+  f.telemetry.begin('inspect','rest').finish('completed');
+  for(const p of f.points)assert.deepEqual(p.blobs.slice(15),expected);
+ }
+ const broken=fixture({headers:{get(){throw Error('DO_NOT_EMIT');}}});broken.telemetry.control('health','rest','completed');
+ assert.deepEqual(broken.points[0].blobs.slice(15),['unknown','unknown','unrecognized']);
+ assert(!JSON.stringify(broken.points).includes('DO_NOT_EMIT'));
+});
+
+test('Ankr provider remains allowed with the original v1 field positions',()=>{
+ const f=fixture({headers:new Headers({'AISN-Client':'aisn-lite','AISN-Client-Version':'0.1.2'})});
+ const op=f.telemetry.begin('inspect','rest');
+ assert.equal(op.dispatch('ankr','getGenesisHash'),true);
+ assert.equal(op.dispatch('ankr','getAccountInfo'),true);
+ op.finish('partial','RPC_UNAVAILABLE');
+ assert.deepEqual(f.points.filter(p=>row(p).stage==='rpc_dispatched').map(p=>row(p).provider),['ankr','ankr']);
+ assert(f.points.every(p=>p.blobs[14]==='aisn-attribution-v1'));
+ assert.equal(f.points.at(-1).doubles[1],2);
 });

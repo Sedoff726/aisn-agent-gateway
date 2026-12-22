@@ -79,3 +79,15 @@ test('disabled and throwing sink preserve actual response and RPC count',async()
   assert.equal(res.status,200);const data=await res.json();assert.equal(data.status,'ok');assert.equal(r.mock.calls.length,2);assert.equal(r.points.length,0);
  }
 });
+
+test('client attribution never changes response, admission, provider or dispatch',async()=>{
+ const saw=[];
+ for(const headers of [{},{'AISN-Client':'aisn-lite','AISN-Client-Version':'0.1.2'},{'AISN-Client':'private-canary','AISN-Client-Version':'arbitrary'}]){
+   const r=rig();const response=await r.call(post('inspect',{target:f.address},headers));const body=await response.json();
+   assert.equal(response.status,200);assert.equal(body.status,'ok');assert.deepEqual(r.reserves,[4]);
+   saw.push({body:{...body,usage:{...body.usage,elapsed_ms:0}},calls:r.mock.calls.map(x=>x.method),base:r.points.map(p=>p.blobs.slice(0,13))});
+   assert(!JSON.stringify(r.points).includes('private-canary'));
+   assert.deepEqual(r.points[0].blobs.slice(14),headers['AISN-Client']==='aisn-lite'?['aisn-attribution-v1','aisn-lite','0.1.2','recognized']:headers['AISN-Client']?['aisn-attribution-v1','unknown','unknown','unrecognized']:['aisn-attribution-v1','unknown','unknown','absent']);
+ }
+ assert.deepEqual(saw[0],saw[1]);assert.deepEqual(saw[0],saw[2]);
+});

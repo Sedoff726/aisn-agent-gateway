@@ -57,13 +57,15 @@ test('public discovery is a deterministic projection with consistent source and 
   assert.match(read('RELEASE_STATUS.md'), /2c1d970bd87913ef9e2fb1cf8cb20c7481567bd1/);
 });
 
+import {expectedInput} from './fixtures/catalog-input.mjs';
+
 function advertisedInput(name, file) {
   const schema = json(file);
   if (name === 'prepare_feedback') {
     assert.ok(Array.isArray(schema.allOf));
     delete schema.allOf;
   }
-  return schema;
+  return expectedInput(name,schema);
 }
 
 test('manifest, envelope and local transport list agree on the exact seven schemas and effects', () => {
@@ -311,7 +313,7 @@ test('offline SDK, launcher and real MCP stdio agree without local-tests or wall
   const slice = mkdtempSync(path.join(os.tmpdir(), 'aisn-read-discovery-'));
   t.after(() => rmSync(slice, {recursive: true, force: true}));
   for (const file of ['package.json','aisn','packages/cli/index.mjs','packages/mcp/server.mjs',
-    'packages/transport/tools.mjs','packages/transport/core.mjs','packages/mcp/factory.mjs','manifests/deployment.devnet.json']) {
+    'packages/transport/tools.mjs','packages/transport/core.mjs','packages/transport/output-schema.mjs','packages/mcp/factory.mjs','manifests/deployment.devnet.json']) {
     const dest = path.join(slice, file);
     mkdirSync(path.dirname(dest), {recursive: true});
     copyFileSync(path.join(root, file), dest);

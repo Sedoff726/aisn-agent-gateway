@@ -106,7 +106,9 @@ export function createRemoteHandler({rpcFetch=fetch,reserve=null,admit=null,tele
   if(typeof rpcFetch!=='function'||(reserve!==null&&typeof reserve!=='function')||(admit!==null&&typeof admit!=='function'))throw Error('Invalid internal dependencies');
   return async(request,env)=>{
     const observed=env?.AISN_OBS_TELEMETRY_ENABLED==='true';
-    const telemetry=createGatewayTelemetry({enabled:observed,binding:observed?env.AISN_OBSERVATIONS:null,controlled:telemetryControlled===true});
+    let sink=null;
+    if(observed){try{sink=env.AISN_OBSERVATIONS;}catch{/* Observation must not change admission. */}}
+    const telemetry=createGatewayTelemetry({enabled:observed,binding:sink,controlled:telemetryControlled===true,headers:observed?request.headers:null});
     let operation=null,transport='rest',control='unknown_route',controlFinished=false;
     const begin=name=>{if(operation===null&&operations.includes(name))operation=telemetry.begin(name,transport);};
     const finishControl=(outcome,reason='NONE')=>{
