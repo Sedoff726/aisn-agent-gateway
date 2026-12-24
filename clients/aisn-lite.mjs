@@ -3,6 +3,9 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const NETWORK = 'solana-devnet';
+const CLIENT_NAME = 'aisn-lite';
+const CLIENT_VERSION = '0.1.2';
+const INSTRUCTIONS = 'AISN Lite reads public Solana Devnet data only. Use inspect for an address or signature and discover for supported programs. Read status, evidence and warnings; partial means some details are unavailable. It never signs or sends transactions.';
 const GATEWAY = 'https://aisn-remote-gateway.infactosnews.workers.dev';
 const VERSIONS = ['2025-11-25', '2025-06-18'];
 const MAX_LINE_BYTES = 16 * 1024;
@@ -15,28 +18,29 @@ const schema = properties => ({
   type: 'object',
   additionalProperties: false,
   properties: {
-    schema_version: { const: 1 },
-    network: { const: NETWORK },
-    target: { type: 'string', minLength: 1, maxLength: 88, pattern: '^[1-9A-HJ-NP-Za-km-z]+$' },
+    schema_version: { const: 1, description: 'AISN request schema version.' },
+    network: { const: NETWORK, description: 'Solana Devnet only.' },
+    target: { type: 'string', minLength: 1, maxLength: 88, pattern: '^[1-9A-HJ-NP-Za-km-z]+$', description: 'Public Base58 target; never send private material.' },
     ...properties,
   },
   required: ['schema_version', 'network', 'target'],
 });
-const TOOLS = [
+function liteTools() { return [
   {
     name: 'inspect',
-    description: 'Read an authorized public Solana Devnet address or transaction signature via AISN.',
-    inputSchema: schema({target_type: {enum: ['auto','address','signature']}, detail: {const:'compact'}}),
+    description: 'Inspect a public Devnet address or transaction signature. Provide target and network for compact details, RPC evidence and warnings. Gateway queries Devnet RPC.',
+    inputSchema: schema({target_type: {enum: ['auto','address','signature'], description:'Infer target type or specify address/signature.'}, detail: {const:'compact', description:'Request the compact response.'}}),
+    outputSchema: liteOutputSchema('inspect'),
     annotations: {readOnlyHint:true, destructiveHint:false, openWorldHint:true},
   },
   {
     name: 'discover',
-    description: 'Discover public Solana Devnet metadata about an authorized target via AISN.',
-    inputSchema: schema({}),
+    description: 'Discover supported Devnet programs by public address. Returns program, deployment or IDL metadata when available. Gateway queries Devnet RPC.',
+    inputSchema: schema({target: {type:'string',minLength:1,maxLength:88,pattern:'^[1-9A-HJ-NP-Za-km-z]+$',description:'Public Base58 program address.'}}),
+    outputSchema: liteOutputSchema('discover'),
     annotations: {readOnlyHint:true, destructiveHint:false, openWorldHint:true},
   },
-];
-const TOOL_BY_NAME = new Map(TOOLS.map(t => [t.name,t]));
+]; }
 
 function validArgs(tool,args) {
   return object(args) && tool.inputSchema.required.every(key => has(args,key))
@@ -52,7 +56,7 @@ function toolResult(body) {
   return { content: [{type:'text',text:JSON.stringify(body)}], structuredContent:body, isError:body.status === 'error' };
 }
 function toolError(code, fields = {}) {
-  return toolResult({source:'aisn-lite',status:'error',error:{code,...fields}});
+  return toolResult({source:CLIENT_NAME,status:'error',error:{code,...fields}});
 }
 
 class ResponseFault extends Error {}
@@ -87,9 +91,12 @@ async function readJson(response) {
 
 // Pinned to schema/response.envelope.json, SDK 0.2.0-alpha. Structural
 // validation only: this does not authenticate the content or prove RPC execution.
-const SDK_VERSION = '0.2.0-alpha';
-const RPC_METHODS = new Set(['getGenesisHash','getAccountInfo','getTransaction','simulateTransaction','getLatestBlockhash']);
-const DOMAIN_CODES = new Set(['INVALID_INPUT','NETWORK_FORBIDDEN','NETWORK_MISMATCH','RPC_UNAVAILABLE','RPC_RATE_LIMIT','TIMEOUT','NOT_FOUND','UNSUPPORTED_ACCOUNT_TYPE','UNSUPPORTED_TX_VERSION','RESPONSE_LIMIT','UNSUPPORTED_PROGRAM','INTERNAL_ERROR','DEPLOYMENT_NOT_CONFIGURED','SELF_TEST_NOT_VERIFIED']);
+// BEGIN GENERATED LITE OUTPUT CONTRACT
+const LITE_ENVELOPES = {"inspect":{"type":"object","properties":{"schema_version":{"const":1},"sdk_version":{"const":"0.2.0-alpha"},"operation":{"const":"inspect"},"status":{"enum":["ok","partial","error"]},"network":{"const":"solana-devnet"},"result":{"type":["object","null"],"description":"Compact account or transaction data returned by Gateway. Identifiers, type and detail depend on the target."},"evidence":{"type":"object","properties":{"rpc_methods":{"type":"array","items":{"enum":["getGenesisHash","getAccountInfo","getTransaction","simulateTransaction","getLatestBlockhash"]},"maxItems":8},"slots":{"type":"array","items":{"type":"integer","minimum":0,"maximum":9007199254740991},"uniqueItems":true},"commitment":{"enum":["confirmed","finalized",null]}},"required":["rpc_methods","slots","commitment"],"additionalProperties":false},"warnings":{"type":"array","items":{"type":"string"},"uniqueItems":true},"usage":{"type":"object","properties":{"rpc_calls":{"type":"integer","minimum":0,"maximum":8},"elapsed_ms":{"type":"integer","minimum":0,"maximum":9007199254740991}},"required":["rpc_calls","elapsed_ms"],"additionalProperties":false},"error":{"anyOf":[{"type":"object","properties":{"code":{"enum":["INVALID_INPUT","NETWORK_FORBIDDEN","NETWORK_MISMATCH","RPC_UNAVAILABLE","RPC_RATE_LIMIT","TIMEOUT","NOT_FOUND","UNSUPPORTED_ACCOUNT_TYPE","UNSUPPORTED_TX_VERSION","RESPONSE_LIMIT","UNSUPPORTED_PROGRAM","INTERNAL_ERROR","DEPLOYMENT_NOT_CONFIGURED","SELF_TEST_NOT_VERIFIED"]},"retryable":{"type":"boolean"},"message":{"type":"string"},"remediation":{"type":"string"}},"required":["code","retryable","message","remediation"],"additionalProperties":false},{"type":"null"}]}},"required":["schema_version","sdk_version","operation","status","network","result","evidence","warnings","usage","error"],"additionalProperties":false,"allOf":[{"if":{"properties":{"status":{"const":"error"}}},"then":{"properties":{"result":{"type":"null"},"error":{"type":"object","properties":{"code":{"enum":["INVALID_INPUT","NETWORK_FORBIDDEN","NETWORK_MISMATCH","RPC_UNAVAILABLE","RPC_RATE_LIMIT","TIMEOUT","NOT_FOUND","UNSUPPORTED_ACCOUNT_TYPE","UNSUPPORTED_TX_VERSION","RESPONSE_LIMIT","UNSUPPORTED_PROGRAM","INTERNAL_ERROR","DEPLOYMENT_NOT_CONFIGURED","SELF_TEST_NOT_VERIFIED"]},"retryable":{"type":"boolean"},"message":{"type":"string"},"remediation":{"type":"string"}},"required":["code","retryable","message","remediation"],"additionalProperties":false}}},"else":{"properties":{"result":{"type":"object"},"error":{"type":"null"}}}}]},"discover":{"type":"object","properties":{"schema_version":{"const":1},"sdk_version":{"const":"0.2.0-alpha"},"operation":{"const":"discover"},"status":{"enum":["ok","partial","error"]},"network":{"const":"solana-devnet"},"result":{"type":["object","null"],"description":"Public program metadata returned by Gateway. Deployment and IDL details are present only when available."},"evidence":{"type":"object","properties":{"rpc_methods":{"type":"array","items":{"enum":["getGenesisHash","getAccountInfo","getTransaction","simulateTransaction","getLatestBlockhash"]},"maxItems":8},"slots":{"type":"array","items":{"type":"integer","minimum":0,"maximum":9007199254740991},"uniqueItems":true},"commitment":{"enum":["confirmed","finalized",null]}},"required":["rpc_methods","slots","commitment"],"additionalProperties":false},"warnings":{"type":"array","items":{"type":"string"},"uniqueItems":true},"usage":{"type":"object","properties":{"rpc_calls":{"type":"integer","minimum":0,"maximum":8},"elapsed_ms":{"type":"integer","minimum":0,"maximum":9007199254740991}},"required":["rpc_calls","elapsed_ms"],"additionalProperties":false},"error":{"anyOf":[{"type":"object","properties":{"code":{"enum":["INVALID_INPUT","NETWORK_FORBIDDEN","NETWORK_MISMATCH","RPC_UNAVAILABLE","RPC_RATE_LIMIT","TIMEOUT","NOT_FOUND","UNSUPPORTED_ACCOUNT_TYPE","UNSUPPORTED_TX_VERSION","RESPONSE_LIMIT","UNSUPPORTED_PROGRAM","INTERNAL_ERROR","DEPLOYMENT_NOT_CONFIGURED","SELF_TEST_NOT_VERIFIED"]},"retryable":{"type":"boolean"},"message":{"type":"string"},"remediation":{"type":"string"}},"required":["code","retryable","message","remediation"],"additionalProperties":false},{"type":"null"}]}},"required":["schema_version","sdk_version","operation","status","network","result","evidence","warnings","usage","error"],"additionalProperties":false,"allOf":[{"if":{"properties":{"status":{"const":"error"}}},"then":{"properties":{"result":{"type":"null"},"error":{"type":"object","properties":{"code":{"enum":["INVALID_INPUT","NETWORK_FORBIDDEN","NETWORK_MISMATCH","RPC_UNAVAILABLE","RPC_RATE_LIMIT","TIMEOUT","NOT_FOUND","UNSUPPORTED_ACCOUNT_TYPE","UNSUPPORTED_TX_VERSION","RESPONSE_LIMIT","UNSUPPORTED_PROGRAM","INTERNAL_ERROR","DEPLOYMENT_NOT_CONFIGURED","SELF_TEST_NOT_VERIFIED"]},"retryable":{"type":"boolean"},"message":{"type":"string"},"remediation":{"type":"string"}},"required":["code","retryable","message","remediation"],"additionalProperties":false}}},"else":{"properties":{"result":{"type":"object"},"error":{"type":"null"}}}}]}};
+const SDK_VERSION = "0.2.0-alpha";
+const RPC_METHODS = ["getGenesisHash","getAccountInfo","getTransaction","simulateTransaction","getLatestBlockhash"];
+const DOMAIN_CODES = ["INVALID_INPUT","NETWORK_FORBIDDEN","NETWORK_MISMATCH","RPC_UNAVAILABLE","RPC_RATE_LIMIT","TIMEOUT","NOT_FOUND","UNSUPPORTED_ACCOUNT_TYPE","UNSUPPORTED_TX_VERSION","RESPONSE_LIMIT","UNSUPPORTED_PROGRAM","INTERNAL_ERROR","DEPLOYMENT_NOT_CONFIGURED","SELF_TEST_NOT_VERIFIED"];
+// END GENERATED LITE OUTPUT CONTRACT
 const HTTP_CODES = new Map([
   [400,new Set(['BODY_FORBIDDEN','INVALID_JSON','LENGTH_MISMATCH','QUERY_FORBIDDEN'])],
   [403,new Set(['DATA_CONSENT_REQUIRED','HOST_FORBIDDEN','ORIGIN_FORBIDDEN'])],
@@ -102,6 +109,23 @@ const HTTP_CODES = new Map([
   [500,new Set(['INTERNAL_ERROR'])],
   [503,new Set(['CONFIG_UNAVAILABLE','QUOTA_UNAVAILABLE','RESPONSE_LIMIT','RPC_DISABLED','RPC_UNAVAILABLE'])],
 ]);
+function closedObject(properties, required=Object.keys(properties)) {
+  return {type:'object',properties,required,additionalProperties:false};
+}
+const LOCAL_CODES = ['INVALID_INPUT','TIMEOUT','TRANSPORT_UNAVAILABLE','REDIRECT_REFUSED','RESPONSE_LIMIT','UPSTREAM_HTTP_ERROR','UPSTREAM_INVALID_RESPONSE'];
+function liteOutputSchema(name) {
+  return {type:'object',anyOf:[
+    LITE_ENVELOPES[name],
+    closedObject({schema_version:{const:1},status:{const:'error'},error:closedObject({
+      code:{enum:[...new Set([...HTTP_CODES.values()].flatMap(values=>[...values]))]},
+    })}),
+    closedObject({source:{const:CLIENT_NAME},status:{const:'error'},error:closedObject({
+      code:{enum:LOCAL_CODES},http_status:{anyOf:[{const:0},{type:'integer',minimum:100,maximum:599}]},
+    },['code'])}),
+  ]};
+}
+const TOOLS = liteTools();
+const TOOL_BY_NAME = new Map(TOOLS.map(t => [t.name,t]));
 const exactKeys = (v,keys) => object(v) && Object.keys(v).length === keys.length && keys.every(k=>has(v,k));
 const uint = n => Number.isSafeInteger(n) && n >= 0;
 const unique = a => new Set(a).size === a.length;
@@ -112,7 +136,7 @@ function coreEnvelope(v,name) {
       || !['ok','partial','error'].includes(v.status)) return false;
   const e=v.evidence, u=v.usage, w=v.warnings;
   if (!exactKeys(e,['rpc_methods','slots','commitment'])
-      || !Array.isArray(e.rpc_methods) || e.rpc_methods.length > 8 || !e.rpc_methods.every(x=>RPC_METHODS.has(x))
+      || !Array.isArray(e.rpc_methods) || e.rpc_methods.length > 8 || !e.rpc_methods.every(x=>RPC_METHODS.includes(x))
       || !Array.isArray(e.slots) || !e.slots.every(uint) || !unique(e.slots)
       || !['confirmed','finalized',null].includes(e.commitment)
       || !Array.isArray(w) || !w.every(x=>typeof x==='string') || !unique(w)
@@ -120,7 +144,7 @@ function coreEnvelope(v,name) {
   if (v.status === 'error') {
     const err=v.error;
     return v.result===null && exactKeys(err,['code','retryable','message','remediation'])
-      && DOMAIN_CODES.has(err.code) && typeof err.retryable==='boolean'
+      && DOMAIN_CODES.includes(err.code) && typeof err.retryable==='boolean'
       && typeof err.message==='string' && typeof err.remediation==='string';
   }
   return object(v.result) && v.error === null;
@@ -136,7 +160,7 @@ async function callTool(tool,args,request) {
   let response;
   try {
     response = await request(`${GATEWAY}/v1/tools/${tool.name}`, {
-      method:'POST', headers:{'content-type':'application/json','accept':'application/json'},
+      method:'POST', headers:{'content-type':'application/json','accept':'application/json','AISN-Client':CLIENT_NAME,'AISN-Client-Version':CLIENT_VERSION},
       body:JSON.stringify(args), redirect:'error', signal,
     });
   } catch {
@@ -237,7 +261,7 @@ export async function run({input=process.stdin,output=process.stdout,request=glo
       }
       const protocolVersion = VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0];
       phase = 'initializing';
-      await send(success(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'aisn-lite',version:'0.1.1'}}));
+      await send(success(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:CLIENT_NAME,version:CLIENT_VERSION},instructions:INSTRUCTIONS}));
       continue;
     }
     if (phase !== 'ready') {

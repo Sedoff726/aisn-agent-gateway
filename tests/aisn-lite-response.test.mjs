@@ -28,7 +28,7 @@ async function invoke(request,{version='2025-11-25',op='inspect',inputArgs=args}
   const rows=Buffer.concat(parts).toString().trim().split('\n').map(s=>JSON.parse(s));
   assert.deepEqual(rows.map(x=>x.id),[1,2]);
   assert.equal(rows[0].result.protocolVersion,version);
-  assert.equal(rows[0].result.serverInfo.version,'0.1.1');
+  assert.equal(rows[0].result.serverInfo.version,'0.1.2');
   assert.equal(calls.length,1);
   assert.equal(calls[0].url,origin+'/v1/tools/'+op);
   assert.equal(calls[0].method,'POST');assert.equal(calls[0].redirect,'error');

@@ -61,13 +61,22 @@ test('real entry: offline initialize, initialized, ping and tools/list with no n
   assert.deepEqual(stdout.map(r => r.id), [1, 2, 3]);
   assert.equal(get(stdout, 1).result.protocolVersion, version);
   assert.ok(get(stdout, 1).result.capabilities.tools);
+  assert.equal(get(stdout, 1).result.serverInfo.version, '0.1.2');
+  assert.match(get(stdout, 1).result.instructions, /partial.*never signs or sends transactions/);
+  const generate = spawnSync(process.execPath,[path('../scripts/generate-lite-output-schema.mjs'),'--check'],{encoding:'utf8'});
+  assert.equal(generate.status,0,generate.stderr);
   assert.deepEqual(get(stdout, 2).result, {});
   const tools = get(stdout, 3).result.tools;
   assert.deepEqual(tools.map(t => t.name).sort(), ['discover', 'inspect']);
-  for (const { name, inputSchema } of tools) {
+  for (const { name, inputSchema, outputSchema } of tools) {
+    assert.equal(outputSchema.type, 'object');
+    assert.equal(outputSchema.anyOf[0].properties.operation.const, name);
+    assert.deepEqual(outputSchema.anyOf.slice(1).map(x=>x.properties.status.const),['error','error']);
+    assert.ok(Object.values(inputSchema.properties).every(property=>typeof property.description==='string'));
+    const stripDescriptions = (k,v) => k === 'description' ? undefined : v;
     const pinned = JSON.parse(readFileSync(path(`../schema/${name}.input.json`), 'utf8'));
     for (const k of ['type', 'properties', 'required', 'additionalProperties']) {
-      assert.deepEqual(inputSchema[k], pinned[k], `${name} schema differs: ${k}`);
+      assert.equal(JSON.stringify(inputSchema[k],stripDescriptions), JSON.stringify(pinned[k],stripDescriptions), `${name} schema differs: ${k}`);
     }
   }
   assert.deepEqual(calls, []);
@@ -87,6 +96,8 @@ test('from catalog to useful inspect and discover: only two canonical Worker req
     assert.deepEqual(observed.input, args);
     const headers = new Headers(observed.headers);
     assert.match(headers.get('content-type'), /^application\/json\b/);
+    assert.equal(headers.get('aisn-client'),get(stdout,1).result.serverInfo.name);
+    assert.equal(headers.get('aisn-client-version'),get(stdout,1).result.serverInfo.version);
     assert.equal(headers.has('authorization'), false);
     assert.equal(headers.has('cookie'), false);
     assert.equal(headers.has('aisn-data-consent'), false);
