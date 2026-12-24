@@ -2,7 +2,7 @@
 
 A single-file MCP client for public Solana Devnet reads through AISN Gateway. It supports `inspect` and `discover` without npm dependencies, a build, wallet, registration or API key.
 
-Version 0.1.1 · Node 22.16+ (22) or 24.14+ (24) · [License scope](../LICENSE_SCOPE.md)
+Version 0.1.2 · Node 22.16+ (22) or 24.14+ (24) · [License scope](../LICENSE_SCOPE.md)
 
 ## Setup
 
@@ -25,7 +25,7 @@ Use `schema_version: 1` and `network: solana-devnet`.
 | Tool | Purpose |
 | --- | --- |
 | `inspect` | Read a public address or transaction signature |
-| `discover` | Discover public metadata for an authorized target |
+| `discover` | Discover metadata for a supported public program address |
 
 Example input:
 
@@ -33,7 +33,9 @@ Example input:
 {"schema_version":1,"network":"solana-devnet","target":"11111111111111111111111111111111"}
 ```
 
-Use the [inspect schema](../schema/inspect.input.json) and [discover schema](../schema/discover.input.json). Check `status`, `result`, `evidence`, `warnings` and `isError`. A partial result is incomplete.
+Use the [inspect schema](../schema/inspect.input.json) and [discover schema](../schema/discover.input.json). Check `status`, `result`, `evidence`, `warnings` and `isError`. A partial result can still contain useful data. For example, the System Program can return program metadata with the warning `IDL_UNAVAILABLE`.
+
+Lite includes its client label and runtime version on those same requests. It does not send an installation identifier or a separate analytics request. [Privacy](../PRIVACY.md).
 
 ## Scope and limits
 
