@@ -51,10 +51,17 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --engine-strict --registry=https://registry.npmjs.org/
           npm ci --prefix program/local-tests --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+          npm ci --prefix scripts/mn02-bundler --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
       - name: Typecheck and offline tests
         run: |
           npm run typecheck
           npm test
+          node scripts/check-mainnet-read-contract.mjs
+          node scripts/check-mainnet-local-contract.mjs
+          node scripts/check-mainnet-local-module-registry.mjs
+          node scripts/mn02-bundler/build.mjs --check
+          node scripts/check-local-connections.mjs
+          node scripts/check-local-distribution.mjs --check
           node --test packages/funding/*.test.mjs
           python3 tests/compat_test.py
           node program/local-tests/wp03b-wire.mjs

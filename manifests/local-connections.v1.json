@@ -1,0 +1,45 @@
+{
+  "id": "aisn.local.connections",
+  "interface_version": 1,
+  "registry_schema_version": 1,
+  "runtime": "operator-local/trusted-process",
+  "control_plane": "local-cli-only",
+  "management_mcp_tools": 0,
+  "install_or_live_authorization": false,
+  "admission": "none",
+  "adapter_enrollment": "static-reviewed-only",
+  "runtime_contract": "packages/local-connections/transport.mjs#createConnectionTransport",
+  "adapters": [
+    {
+      "id": "solana-rpc-v1",
+      "network": "solana-mainnet",
+      "protocol": "https-jsonrpc-2.0",
+      "auth": ["none","bearer","x-api-key","query-url"],
+      "header_key_name": "x-api-key",
+      "query_key_name": "api-key",
+      "scopes": ["read","read-simulate"],
+      "operation_method_budget_source": "packages/sdk/src/mn02-policy.ts",
+      "wire_schema_source": "schema/mainnet-local",
+      "first_method": "getGenesisHash",
+      "capabilities": ["inspect","discover","portfolio","history","network_status","batch_read","transaction_status","simulate"],
+      "simulate_requires": ["read-simulate","trusted operator process flag"],
+      "live_qualification": "EXPLICIT_UNVERIFIED"
+    },
+    {
+      "id": "synthetic-read-v1",
+      "network": "synthetic-local",
+      "protocol": "https-jsonrpc-2.0",
+      "auth": ["none","bearer"],
+      "scopes": ["read"],
+      "capabilities": ["version"],
+      "method": "fixture.version",
+      "max_calls": 1,
+      "request_params": [],
+      "result": {"type":"object","properties":{"version":{"const":1}},"required":["version"],"additionalProperties":false},
+      "registration": "fixture extension only, not a Solana tool",
+      "live_qualification": "NOT_APPLICABLE_FIXTURE"
+    }
+  ],
+  "test": {"requires_explicit_operator_confirmation":true,"max_requests":1,"deadline_ms":5000,"records_verified_state":false},
+  "policy": {"tls":"https-required","redirects":0,"retries":0,"automatic_fallback":false,"concurrency":1,"max_rpc_body_bytes":2097152,"max_guard_operation_ms":30000,"telemetry":false}
+}

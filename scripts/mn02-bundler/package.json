@@ -1,0 +1,8 @@
+{
+  "name":"aisn-mn02-build-only",
+  "description":"Deterministic local distribution builder; not installed by Lite users",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "dependencies":{"esbuild":"0.27.3"}
+}

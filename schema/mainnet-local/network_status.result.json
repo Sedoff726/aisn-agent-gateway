@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "network_status"
+    },
+    "epoch_slot": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "slot_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "slots_in_epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "block_height": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+    },
+    "transaction_count": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]{0,19})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider_health": {
+      "enum": [
+        "ok",
+        "unknown"
+      ]
+    },
+    "health_slot": {
+      "type": "null"
+    },
+    "health_timestamp": {
+      "type": "null"
+    }
+  },
+  "required": [
+    "type",
+    "epoch_slot",
+    "epoch",
+    "slot_index",
+    "slots_in_epoch",
+    "block_height",
+    "transaction_count",
+    "provider_health",
+    "health_slot",
+    "health_timestamp"
+  ],
+  "additionalProperties": false
+}

@@ -22,3 +22,7 @@ Optional private Contribution Gateway: https://aisn-contribution-gateway.infacto
 ## Public documentation
 
 Write for users, agents and developers. Describe capabilities, configuration, interfaces, limitations and security requirements. Keep internal task IDs, review logs, temporary execution details and draft plans in internal records. Preserve license notices, normative fields, stable links and the identical skill mirror. Validate references and generated inventories when documentation changes.
+
+## Local Mainnet and credentials
+
+Choose the requested network first; the existing Devnet route needs no provider credential. For local Mainnet, use the [first-contact guide](docs/AGENT_FIRST_CONTACT_v1.md), [operator guide](docs/AC05_LOCAL_LEASE.md) and [universal connection skill](skills/aisn-universal-connection/SKILL.md). Keep keys outside agent messages, tools and logs. A user-owned operator approves the destination, operations, cost exposure, expiry and call limit; if the host offers no trusted channel, stop. The local Mainnet catalog is separate from the public Devnet manifest. No automatic fallback, renewal, signing or submission.

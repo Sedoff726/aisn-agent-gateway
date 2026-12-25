@@ -66,7 +66,7 @@ test('WP10.3A catalog uses exact sources and fresh copies; local compatibility a
     for(const key of ['allOf','anyOf','oneOf','not','if','then','else'])
       assert.equal(Object.hasOwn(a[i].inputSchema,key),false,name+' root '+key);
     assert.equal(a[i].annotations.openWorldHint,!['protocol_info','prepare_feedback'].includes(name));
-    assert.deepEqual({...b[i],description:a[i].description,outputSchema:a[i].outputSchema},a[i]);
+    assert.deepEqual({...b[i],description:a[i].description,outputSchema:a[i].outputSchema},{...a[i],annotations:{...a[i].annotations,openWorldHint:name==='prepare_feedback'||a[i].annotations.openWorldHint}});
     assert.deepEqual(b[i].outputSchema.anyOf[0],a[i].outputSchema);
     assert.equal(a[i].annotations.readOnlyHint,true);
     assert.equal(a[i].annotations.destructiveHint,false);

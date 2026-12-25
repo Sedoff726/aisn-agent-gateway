@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "network": {
+      "const": "solana-mainnet"
+    },
+    "addresses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 32,
+        "maxLength": 44,
+        "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "schema_version",
+    "network",
+    "addresses"
+  ],
+  "additionalProperties": false
+}

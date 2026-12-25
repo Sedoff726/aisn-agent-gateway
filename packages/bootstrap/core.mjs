@@ -12,8 +12,11 @@ export function environment(env=process.env){return {node_version:process.versio
 export function provider(env=process.env){let u;try{u=new URL(env.AISN_RPC_URL||RPC);}catch{throw new Fault('INVALID_RPC_URL');}need(u.protocol==='https:'&&!u.username&&!u.password&&!u.hash&&!u.port,'INVALID_RPC_URL');return {url:u.href,kind:u.hostname==='api.devnet.solana.com'?'public':u.hostname==='devnet.helius-rpc.com'?'helius':'custom'};}
 export function journal(home,mode){const dir=path.join(home,'.config','aisn','devnet');need(secureDir(dir,{create:true}),'JOURNAL_DIRECTORY_PERMISSIONS');const file=path.join(dir,mode+'-pending.json');return data=>{try{fs.writeFileSync(file,JSON.stringify({network:NETWORK,mode,...data},null,2)+'\n',{flag:'wx',mode:0o600});}catch(e){if(e.code==='EEXIST')throw new Fault('PREVIOUS_FUNDING_REQUEST_REVIEW_REQUIRED');throw e;}};}
 const fault=e=>e instanceof Fault?e.code:'LOCAL_ERROR';
-export async function bootstrap({name='default',checkOnly=false,funding='none',approve=false,home=os.homedir(),env=process.env,fetcher=fetch}={}){
+export async function bootstrap({name='default',checkOnly=false,funding='none',approve=false,home,env=process.env,fetcher=fetch}={}){
  walletName(name);need(['none','cdp','rpc'].includes(funding),'INVALID_FUNDING_MODE');need(funding==='none'?!approve:approve&&!checkOnly,'OPERATOR_APPROVAL_REQUIRED');
+ // Funding journal and wallet preparation are qualified only on Linux/WSL.
+ if(funding!=='none')need(process.platform==='linux','UNSUPPORTED_SECURE_STORAGE');
+ if(home===undefined)home=os.homedir();
  const p=provider(env);const w=getWallet(name,{home,create:!checkOnly});const result={wallet:w,rpc:{provider:p.kind,genesis_verified:false,program_executable:false},funding:{target_lamports:TARGET,balance_lamports:null,status:'not_checked',automatic:false},read_only_ready:false,self_test_funding_ready:false,signing:false,submission:false,telemetry:'off',next_actions:[]};
  const rpc=makeRpc(p.url,fetcher);let problem=null;
  try{await guard(rpc);result.rpc.genesis_verified=true;const account=(await rpc('getAccountInfo',[PROGRAM,{commitment:'finalized',encoding:'base64',dataSlice:{offset:0,length:0}}]))?.value;need(account?.executable===true&&account.owner===LOADER,'PROGRAM_NOT_EXECUTABLE');result.rpc.program_executable=true;result.read_only_ready=environment(env).gateway_built;if(!w){result.funding.status='wallet_missing';result.next_actions.push('Run aisn bootstrap to create a local Devnet wallet.');return {status:'partial',result,error:null};}

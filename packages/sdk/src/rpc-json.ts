@@ -58,3 +58,13 @@ export function parseRpcJson(source: string): unknown {
  }
  const result=value(0);ws();if(pos!==source.length)return fail();return result;
 }
+
+// Validate the raw input before ordinary JSON materialization can erase
+// duplicate decoded names. Use the same syntax, depth, node and Unicode
+// checks as RPC responses, but preserve ordinary JSON input value types
+// (no RPC-only bigint or non-integer sentinel reaches the MCP SDK).
+// Callers enforce a byte budget and strict UTF-8 before calling this.
+export function parseInputJson(source:string):unknown {
+ parseRpcJson(source);
+ return JSON.parse(source);
+}

@@ -1,0 +1,23 @@
+{
+  "distribution_version": "0.3.0-alpha",
+  "status": "release-candidate",
+  "publication": "HOLD",
+  "sdk_wire_version": "0.2.0-alpha",
+  "hosted_devnet_registry_version": "0.2.0-alpha",
+  "hosted_worker_changed": false,
+  "mainnet_hosted": false,
+  "mainnet_local": {
+    "manifest": "manifests/capabilities.mainnet-local.json",
+    "operator": "docs/AC05_LOCAL_LEASE.md",
+    "standalone": "clients/aisn-mainnet-local.mjs",
+    "standalone_pins": "manifests/mainnet-local-release-matrix.json",
+    "full_runtime_marker": "0.2.0-mn02.0",
+    "lite_runtime_marker": "0.1.0-mn02.0"
+  },
+  "devnet_lite": {
+    "file": "clients/aisn-lite.mjs",
+    "version": "0.1.2",
+    "sha256": "e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a"
+  },
+  "protected_admission": false
+}

@@ -62,6 +62,8 @@ export function listTools({surface='local'}={}) {
   const tools=structuredClone(catalog);
   if(surface==='remote') for(const tool of tools){
     tool.description=description(tool.name,true);
+    // Preview has no RPC/mutation, but its supplied text reaches the remote Gateway.
+    if(tool.name==='prepare_feedback')tool.annotations.openWorldHint=true;
     tool.outputSchema=outputSchema(tool.name,'remote');
   }
   return tools;

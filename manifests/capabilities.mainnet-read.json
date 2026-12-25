@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "module": "solana.mainnet.read",
+  "profile": "public_read",
+  "status": "offline_candidate",
+  "network": "solana-mainnet",
+  "enabled_by_default": false,
+  "signing": false,
+  "submission": false,
+  "simulation": false,
+  "requires_wallet": false,
+  "capabilities": [
+    {
+      "name": "inspect",
+      "input_schema": "schema/mainnet-read/inspect.input.json",
+      "output_schema": "schema/mainnet-read/response.envelope.json",
+      "effect": "rpc_read",
+      "permissions": [
+        "operator_configured_mainnet_read_rpc"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "Provider parsed token data",
+        "Partial instruction summaries",
+        "Unsafe JSON numeric u64 rejected"
+      ],
+      "rpc_receives": [
+        "public_address_or_signature"
+      ],
+      "allowed_rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo",
+        "getTransaction"
+      ]
+    },
+    {
+      "name": "discover",
+      "input_schema": "schema/mainnet-read/discover.input.json",
+      "output_schema": "schema/mainnet-read/response.envelope.json",
+      "effect": "rpc_read",
+      "permissions": [
+        "operator_configured_mainnet_read_rpc"
+      ],
+      "max_rpc_calls": 4,
+      "protocol_fee": "0",
+      "limitations": [
+        "Loader-v3 authority only; IDL unavailable"
+      ],
+      "rpc_receives": [
+        "public_program_address"
+      ],
+      "allowed_rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo"
+      ]
+    }
+  ],
+  "not_supported": [
+    "address_history",
+    "token_owner_enumeration",
+    "token_supply_lookup",
+    "pricing",
+    "simulate",
+    "build_self_test",
+    "verify_self_test",
+    "prepare_feedback",
+    "funding",
+    "send_transaction"
+  ],
+  "note": "Describes supported operations, not live availability, hosting rights or a verified runtime.",
+  "entrypoint": {
+    "kind": "static_public_module",
+    "module": "packages/modules/mainnet-read/index.mjs",
+    "factory": "createMainnetReadGateway",
+    "catalog": "packages/transport/mainnet-read-contract.mjs"
+  },
+  "protected_authority": "NONE",
+  "evidence_semantics": "Provider-reported observations at returned commitment and slots. Not authenticated effect receipts. Missing transaction data is not proof of nonexecution.",
+  "limits": {
+    "default_rpc_calls": 4,
+    "operator_max_rpc_calls": 4,
+    "automatic_retries": 0,
+    "default_deadline_ms": 15000,
+    "max_deadline_ms": 30000,
+    "default_response_bytes": 8192,
+    "max_response_bytes": 32768
+  },
+  "contract_pins": {
+    "file_bytes_sha256": {
+      "schema/mainnet-read/inspect.input.json": "ea236df7f806fd55d6c9c6bf9db83507a8864fc58df45e40db10549c555d63ba",
+      "schema/mainnet-read/discover.input.json": "97bb2b815c17d459662f00f71fafe1ce714ac149005361dfaaa34806a594e67c",
+      "schema/mainnet-read/response.envelope.json": "a5fe73d7bcf8d2db2bd9b0be4c3c375136624af2eaca4b005e74a54f46938f86",
+      "packages/transport/mainnet-read-contract.mjs": "bf5da1dc205104bca490a80fc34c9f1e651b72f7099d446d0c73e857d4696c03",
+      "packages/transport/mainnet-read-response.mjs": "bfa3ce43c32a0acf8dd7ab82506bc67b54f243844015a9c2156da1c138c87c00",
+      "packages/modules/mainnet-read/index.mjs": "26aa1faec99aa954b5257d9dc18c70154940ad66dc479760afc65c6025f4f304"
+    },
+    "tool_arrays_compact_json_sha256": {
+      "local": "588cbc80c1331a8a8a70ae968737835ee26772cba59dbf2c02b96b8441d1cc7f",
+      "remote": "75cc85364635f36babafb6fff66e9045ff03854777dbc43fffe8c3c1427e31b2"
+    }
+  }
+}
