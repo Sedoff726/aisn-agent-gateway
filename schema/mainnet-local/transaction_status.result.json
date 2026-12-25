@@ -1,0 +1,118 @@
+{
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "transaction_status"
+    },
+    "context_slot": {
+      "description": "Reported RPC bank slot, not an atomic as-of guarantee. Any later observed status slot requires partial with SIGNATURE_STATUS_SLOT_AFTER_CONTEXT.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "search_transaction_history": {
+      "type": "boolean"
+    },
+    "statuses": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9
+              },
+              "signature": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 88,
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+              },
+              "state": {
+                "const": "not_observed"
+              }
+            },
+            "required": [
+              "index",
+              "signature",
+              "state"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9
+              },
+              "signature": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 88,
+                "pattern": "^[1-9A-HJ-NP-Za-km-z]+$"
+              },
+              "state": {
+                "const": "observed"
+              },
+              "slot": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "confirmations": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "confirmation_status": {
+                "enum": [
+                  "processed",
+                  "confirmed",
+                  "finalized",
+                  null
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "rpc_reported_success",
+                  "rpc_reported_error"
+                ]
+              }
+            },
+            "required": [
+              "index",
+              "signature",
+              "state",
+              "slot",
+              "confirmations",
+              "confirmation_status",
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "type",
+    "context_slot",
+    "search_transaction_history",
+    "statuses"
+  ],
+  "additionalProperties": false
+}

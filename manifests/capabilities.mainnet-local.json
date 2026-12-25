@@ -1,0 +1,146 @@
+{
+  "manifest_version": 1,
+  "network": "solana-mainnet",
+  "profile": "local",
+  "distribution": "review-only",
+  "protected_authority": "NONE",
+  "default_enabled": false,
+  "simulation_enabled_by_default": false,
+  "capabilities": [
+    {
+      "id": "aisn.solana.mainnet.local.inspect",
+      "name": "inspect",
+      "description": "Inspect one public account or transaction, including v1 when correctly supported; compact observations.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo",
+        "getTransaction"
+      ],
+      "max_rpc_calls": 4,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.discover",
+      "name": "discover",
+      "description": "Inspect one executable program, including loader and upgrade authority. Not arbitrary search.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo"
+      ],
+      "max_rpc_calls": 4,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.portfolio",
+      "name": "portfolio",
+      "description": "SOL balance and bounded observed SPL/Token-2022 positions; no prices or completeness guarantee.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getBalance",
+        "getTokenAccountsByOwner"
+      ],
+      "max_rpc_calls": 4,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.history",
+      "name": "history",
+      "description": "One bounded page of address signatures; no transaction fan-out, no absence proof.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getSignaturesForAddress"
+      ],
+      "max_rpc_calls": 2,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.network_status",
+      "name": "network_status",
+      "description": "Confirmed epoch observation and RPC provider health, not global network health.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getEpochInfo",
+        "getHealth"
+      ],
+      "max_rpc_calls": 3,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.batch_read",
+      "name": "batch_read",
+      "description": "Read ordered compact metadata for up to 10 public accounts using one RPC; no arbitrary bytes.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getMultipleAccounts"
+      ],
+      "max_rpc_calls": 2,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.transaction_status",
+      "name": "transaction_status",
+      "description": "Read observed statuses for up to 10 public signatures; null does not prove absence.",
+      "effect": "public_read",
+      "rpc_methods": [
+        "getGenesisHash",
+        "getSignatureStatuses"
+      ],
+      "max_rpc_calls": 2,
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true
+    },
+    {
+      "id": "aisn.solana.mainnet.local.simulate",
+      "name": "simulate",
+      "description": "Opt-in unsigned public/synthetic transaction simulation. No signature verification, submission or fee payment; RPC provider may charge.",
+      "effect": "simulation_only",
+      "rpc_methods": [
+        "getGenesisHash",
+        "simulateTransaction"
+      ],
+      "max_rpc_calls": 2,
+      "permissions": [
+        "trusted_local_rpc",
+        "explicit_simulation_opt_in"
+      ],
+      "enabled_in_read_profile": false
+    }
+  ],
+  "limits": {
+    "timeout_ms_max": 30000,
+    "output_bytes_default": 8192,
+    "history_output_bytes_default": 16384,
+    "output_bytes_max": 32768,
+    "upstream_response_bytes_max": 2097152,
+    "rpc_params_bytes_max": 8192,
+    "automatic_retries": 0
+  },
+  "evidence": "Provider-reported observations only; no independent execution or chain proof.",
+  "telemetry": "off"
+}

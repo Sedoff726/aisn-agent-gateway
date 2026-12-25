@@ -1,6 +1,6 @@
-AISN Agent Gateway - proposed new release licensing
+AISN Agent Gateway - distribution licensing
 
-See LICENSE (Elastic License 2.0 candidate), LICENSE_SCOPE.md and LICENSE-APACHE-2.0. Prior Apache-2.0 rights and third-party terms are preserved. The maintainer confirms rights to the owner-controlled material; this is not an independent legal attestation or publication authorization.
+See LICENSE (Elastic License 2.0), LICENSE_SCOPE.md and LICENSE-APACHE-2.0. Prior Apache-2.0 rights and third-party terms are preserved. The maintainer confirms rights to the owner-controlled material; this is not an independent legal attestation or publication authorization.
 
 Historical EXP-001 notice (preserved verbatim):
 
@@ -53,3 +53,32 @@ The maintainer has changed the following retained files. This inventory does not
   tests/github-app-review.test.mjs
   tests/remote-rest.test.mjs
   tests/sdk.test.mjs
+
+Modification inventory for 0.3.0-alpha: local Mainnet SDK, operator connection module, Full/Lite entrypoints, tests and public documentation. See the release diff for exact files; no prior Apache-2.0 rights are revoked.
+
+Retained public files modified in this distribution:
+  .github/workflows/ci.yml
+  AGENTS.md
+  LICENSE_SCOPE.md
+  NOTICE
+  PRIVACY.md
+  README.md
+  RELEASE_STATUS.md
+  SKILL.md
+  THIRD_PARTY_NOTICES.md
+  aisn
+  docs/AISN_LITE.md
+  docs/m06/repository-map.generated.json
+  packages/bootstrap/core.mjs
+  packages/cli/index.mjs
+  packages/funding/cli.mjs
+  packages/mcp/server.mjs
+  packages/sdk/package.json
+  packages/sdk/src/index.ts
+  packages/sdk/src/rpc-json.ts
+  packages/sponsor/cli.mjs
+  packages/transport/core.mjs
+  skills/aisn-agent-gateway/SKILL.md
+  tests/mcp.test.mjs
+  tests/shared-transport.test.mjs
+  tests/transport.test.mjs

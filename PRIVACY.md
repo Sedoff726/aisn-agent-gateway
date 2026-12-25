@@ -42,3 +42,7 @@ until operator-managed removal; a local retention policy must be reviewed.
 Public reporting, if any, uses reviewed aggregates, not invocation IDs, raw
 records or private payloads. Counts may be sampled or incomplete.
 Source: https://developers.cloudflare.com/analytics/analytics-engine/limits/
+
+## Local Mainnet and connection credentials
+
+Local Mainnet requests go directly to the configured provider, not to an AISN Worker. The local connection module does not add telemetry. The operator may use a supported local secret service, a trusted configured environment or an in-memory temporary credential. Do not send provider keys, credential URLs or private input to AISN or to the model. A selected provider receives the authorized RPC parameters and any required credential and may log or charge requests under its own policies. Closing an ephemeral session drops the local reference; it does not revoke the provider token, erase external records, or attest to process isolation. See [operator boundaries](docs/AC05_LOCAL_LEASE.md). The separate Devnet route of Mainnet Lite uses the existing hosted Devnet client path and its self-declared version label; it does not add heartbeat or installation tracking.

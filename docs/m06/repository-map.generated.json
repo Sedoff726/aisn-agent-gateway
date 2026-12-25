@@ -1005,11 +1005,11 @@
     },
     {
       "path": "packages/sdk/src/index.ts",
-      "sha256": "6f11a530a1d43e9f388bb15905e74dc746cd829c37ce7a1ee96a359286d20b7d"
+      "sha256": "a00b6b7b6d50a6fc5c7c1398b6ec38825b08da0b23dfe69571bb3ba6f2ff156f"
     },
     {
       "path": "packages/sdk/src/rpc-json.ts",
-      "sha256": "8f17b3a2d202d0085f260e250b506e4da0ea75846ec422450f870808c1505b00"
+      "sha256": "517bf775b89517f5178a991be187598e9ff0b429e077c90581b636534f8c5683"
     },
     {
       "path": "scripts/generate-ams-schemas.mjs",
@@ -1177,7 +1177,7 @@
       },
       {
         "path": "THIRD_PARTY_NOTICES.md",
-        "sha256": "e72a141189e69be1e47c89c288e4799f3e39679f939d62cbf83219bc31fa429e"
+        "sha256": "5f1d6ff35d651120dfb356b458557d15100365adaa4c30e1e7c20b0e934ec98b"
       }
     ],
     "assessment": "LOCK_METADATA_ONLY"

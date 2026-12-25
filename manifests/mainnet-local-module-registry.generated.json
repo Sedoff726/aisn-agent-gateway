@@ -1,0 +1,166 @@
+{
+  "format": "aisn-mainnet-local-public-registry/0.1",
+  "network": "solana-mainnet",
+  "authority": "UNVERIFIED",
+  "scope": "LOCAL_PUBLIC_DESCRIPTOR_ONLY",
+  "ams_profile_registration": "HOLD_SCOPE",
+  "protected_admission": false,
+  "registered_ams_profile_count": 11,
+  "local_profile": "mainnet-local-public/0.1",
+  "default_enabled": false,
+  "simulation_enabled_by_default": false,
+  "provider_billing_possible": true,
+  "manifest_compact_json_sha256": "dd050af1c0108d134a9119fb7f0e67be734dbb43b383b95c2fcaa9f4bc856902",
+  "discovery_read_compact_json_sha256": "e22825e3eb4c7fbe49fa32614388d1d20d56ce1ee13e5e1b55c7df2a18a87278",
+  "discovery_with_simulation_compact_json_sha256": "e71f3ae1195672bfadd7ee487e5dca00d8fa6d490b38df88b15ff543b9b51c60",
+  "modules": [
+    {
+      "capability_id": "aisn.solana.mainnet.local.inspect",
+      "entrypoint": "inspect",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo",
+        "getTransaction"
+      ],
+      "max_rpc_calls": 4,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "d3a7d039259e955a9d4391f4615f7007fbac0b93d42da8c61f2fff107f5049a0",
+      "output_schema_compact_json_sha256": "4c8c96e107b0159143725bec02e510d6323d56b7905cdb27c7945ef5ebada7ab"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.discover",
+      "entrypoint": "discover",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getAccountInfo"
+      ],
+      "max_rpc_calls": 4,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "6b395fdee675c61aadc19d0e98d161d9a65b99d8cd93bf78dc2f782cb2836a04",
+      "output_schema_compact_json_sha256": "2d0621e885468bce19005eeeb579d7a38b687c30c17133d4103c435c9444905a"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.portfolio",
+      "entrypoint": "portfolio",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getBalance",
+        "getTokenAccountsByOwner"
+      ],
+      "max_rpc_calls": 4,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "c86833a333e61e06d0bad70f5ec93a7c96866cec5fcaf0becd6b7af75a050821",
+      "output_schema_compact_json_sha256": "ed2d69954977a8eb1a3b43d1a77e2d35652861b24bab8d2714e220727f028497"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.history",
+      "entrypoint": "history",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getSignaturesForAddress"
+      ],
+      "max_rpc_calls": 2,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "4c38c4933e9ae2fb04cd728085b8cb86fed29b8655789d0539cf465ce50346b8",
+      "output_schema_compact_json_sha256": "7e0017f4d2457e454ba12255c10c8f8d9e58f6c6c8d7eb18e7722af82a6b43c1"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.network_status",
+      "entrypoint": "network_status",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getEpochInfo",
+        "getHealth"
+      ],
+      "max_rpc_calls": 3,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "f0882f100b14a954e511241760be78b6eddd4826f6329324ae684d91010b64e1",
+      "output_schema_compact_json_sha256": "e1eb706876db46c1bedcc8b9bd132276632d0a3bc125faebbf13adba98f712fd"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.batch_read",
+      "entrypoint": "batch_read",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getMultipleAccounts"
+      ],
+      "max_rpc_calls": 2,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "c2f8542750cd615a24be2681a105c6d0721c179d922550338ca191a745957f1b",
+      "output_schema_compact_json_sha256": "7410ab9db15f6d96acb90535098c6f60da30bcee0e716b64661bcad713c3bca6"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.transaction_status",
+      "entrypoint": "transaction_status",
+      "local_effect": "public_read",
+      "permissions": [
+        "trusted_local_rpc"
+      ],
+      "enabled_in_read_profile": true,
+      "rpc_methods": [
+        "getGenesisHash",
+        "getSignatureStatuses"
+      ],
+      "max_rpc_calls": 2,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "c6ded52063babdebf37f0e00dad3f8e63e310782f86ec995b14d95625a304b97",
+      "output_schema_compact_json_sha256": "489d8f77fd53da354ceee945308924c6e6e2e5a573c51c2988b3d5f0c5184c35"
+    },
+    {
+      "capability_id": "aisn.solana.mainnet.local.simulate",
+      "entrypoint": "simulate",
+      "local_effect": "simulation_only",
+      "permissions": [
+        "trusted_local_rpc",
+        "explicit_simulation_opt_in"
+      ],
+      "enabled_in_read_profile": false,
+      "rpc_methods": [
+        "getGenesisHash",
+        "simulateTransaction"
+      ],
+      "max_rpc_calls": 2,
+      "chain_mutation": false,
+      "provider_observation_only": true,
+      "input_schema_compact_json_sha256": "ed5cf758ed242dffde3a27350e78daba884fb44b6a0e7cb029093f2ae4c0f54b",
+      "output_schema_compact_json_sha256": "c59ce6ce98c11f3c1623f0f44a9d0e4cd6536e85efb591e133e45be59afb3f31"
+    }
+  ]
+}

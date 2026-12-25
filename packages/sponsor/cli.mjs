@@ -31,6 +31,9 @@ export async function main(args=process.argv.slice(3)){
  try{
   if(args.length===0||args[0]==='--help'){console.log(JSON.stringify({network:'solana-devnet',commands:['node aisn sponsor --wallet default --approve-devnet','node aisn sponsor --wallet default --verify'],endpoint:ENDPOINT}));return 0;}
   need(args.length===3&&args[0]==='--wallet'&&['--approve-devnet','--verify'].includes(args[2]),'OPERATOR_APPROVAL_REQUIRED');
+  // Only the Linux/WSL wallet and persistent journal path is supported here.
+  // Refuse before touching HOME, a key, a profile, or either network.
+  need(process.platform==='linux','UNSUPPORTED_SECURE_STORAGE');
   const name=walletName(args[1]),verifyOnly=args[2]==='--verify',home=os.homedir(),w=getWallet(name,{home});need(w,'WALLET_NOT_FOUND');
   const dir=walletDir(home),journal=path.join(dir,name+'.exp002-sponsor.json');
   const m=publicManifest(JSON.parse(fs.readFileSync(file,'utf8')));

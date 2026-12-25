@@ -1,0 +1,48 @@
+{
+  "schema": "mn02-local-pins/1",
+  "files": {
+    "packages/sdk/src/index.ts": "a00b6b7b6d50a6fc5c7c1398b6ec38825b08da0b23dfe69571bb3ba6f2ff156f",
+    "packages/sdk/src/mn02-policy.ts": "bcc0845fe1efb6db71da44002750f22bf0c1ce50c16e02743a8aba0803ab913d",
+    "packages/sdk/src/mn02-types.ts": "33f7224ce1c9481ea537af16beef3086c72349d52f55f5c63e7f3fe4da61515c",
+    "packages/sdk/src/mn02-portfolio.ts": "fc62e1f72152ff89408347b1ecc798e416eb2ca433eb5cf33e49de62fbbf6eef",
+    "packages/sdk/src/mn02-reads.ts": "910dc03a435237759568605f60118f2c5abfaf2d9c16a990676e132e2989ba92",
+    "packages/sdk/src/mn02-simulate.ts": "794173625b5bb1ab096975fc8678f119a7e28dad8cc526943b25d6f58ccd32b6",
+    "packages/transport/mainnet-local-contract.mjs": "cf83069013a2319496f486fdb67811f3487d8434a84df83ea92d91e1796bea3e",
+    "packages/transport/mainnet-read-contract.mjs": "bf5da1dc205104bca490a80fc34c9f1e651b72f7099d446d0c73e857d4696c03",
+    "packages/transport/mainnet-read-response.mjs": "bfa3ce43c32a0acf8dd7ab82506bc67b54f243844015a9c2156da1c138c87c00",
+    "packages/transport/mn02-portfolio.mjs": "c521844b6c877960e42e11d7bd7cbd54c002b9e5238ed6e33c0e94eaf1f45a9c",
+    "packages/transport/mn02-reads.mjs": "5620c4fe25756d69373fe6ade1689e5bafc0dec014c68e962c844521dc33c15c",
+    "packages/transport/mn02-simulate.mjs": "75f771b3563d2accf087316cd642b85137590f7ebf0fe9cb374006cb9968ccf6",
+    "manifests/capabilities.mainnet-local.json": "8ee2c6cd7b8f21446fc0a993aacb28520e2916c6912bf6eb086213a3cb60bd6f",
+    "schema/mainnet-read/response.envelope.json": "a5fe73d7bcf8d2db2bd9b0be4c3c375136624af2eaca4b005e74a54f46938f86",
+    "schema/mainnet-read/inspect.input.json": "ea236df7f806fd55d6c9c6bf9db83507a8864fc58df45e40db10549c555d63ba",
+    "schema/mainnet-read/discover.input.json": "97bb2b815c17d459662f00f71fafe1ce714ac149005361dfaaa34806a594e67c",
+    "schema/mainnet-local/portfolio.input.json": "d6b725d9e9817c65c02478579c86c4bec895d7a2d8c54f239b5e8de50461e994",
+    "schema/mainnet-local/portfolio.result.json": "08529a4eca08bf7305c32eb4a1f192ff9a3ea755a1cb17f16fe402f33205b41f",
+    "schema/mainnet-local/history.input.json": "434717ca4970ad160552af4f1264a9c2dd06d0090c4cb00e8bd8c80f5f63043d",
+    "schema/mainnet-local/history.result.json": "585a8630bc31b060bf70da653a6a06abdff6d14b8f6177d62d0ed5e4aec72ad7",
+    "schema/mainnet-local/network_status.input.json": "e4fd006ae02506b45500f9e497298c75153f4ba7855e2132fcd6c99acefbc0d8",
+    "schema/mainnet-local/network_status.result.json": "8a0a9b765edd4f4adf6cb3c833c1b5cc8304e508746a66803a65687417f5ea7a",
+    "schema/mainnet-local/batch_read.input.json": "dbcfc35c64a91f649bff2f2898d44bf322e8bff9d490ebe474d0d0b4eb60be9b",
+    "schema/mainnet-local/batch_read.result.json": "f681fad18023c7373fab3c6cf5d3fd18fe1222ac581cc0f641b7e1842a08150d",
+    "schema/mainnet-local/transaction_status.input.json": "77675de37b3d08be54abe429c62d13cc653e3eede2cc8778511163d32a6b1ac1",
+    "schema/mainnet-local/transaction_status.result.json": "0df5ff6f3291e13f183ec4704ab8e6904b0cfeacf6d2aa63b90b2ead48af6412",
+    "schema/mainnet-local/simulate.input.json": "c3f2772c19834a1cbc93b51089d23230259f4b6abb3706b735eb43ade81a4d07",
+    "schema/mainnet-local/simulate.result.json": "fe69197b1e3d793abd81b563ee047496917408da9e7509e7db2d65582bca1f53"
+  },
+  "catalogs": {
+    "previous_local": {
+      "sha256": "588cbc80c1331a8a8a70ae968737835ee26772cba59dbf2c02b96b8441d1cc7f",
+      "bytes": 18176
+    },
+    "read": {
+      "sha256": "e22825e3eb4c7fbe49fa32614388d1d20d56ce1ee13e5e1b55c7df2a18a87278",
+      "bytes": 39260
+    },
+    "simulation_opt_in": {
+      "sha256": "e71f3ae1195672bfadd7ee487e5dca00d8fa6d490b38df88b15ff543b9b51c60",
+      "bytes": 42776
+    }
+  },
+  "legacy_devnet_lite_sha256": "e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a"
+}

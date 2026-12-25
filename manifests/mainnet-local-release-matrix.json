@@ -1,0 +1,65 @@
+{
+  "format": "aisn-mainnet-local-release-matrix/2",
+  "distribution_version": "0.3.0-alpha",
+  "status": "CANDIDATE_GENERATED",
+  "publication": "HOLD",
+  "provider_qualification": "NOT_ATTESTED_BY_BUILD",
+  "full": {
+    "entrypoint": "aisn mainnet-local",
+    "runtime_marker": "0.2.0-mn02.0",
+    "sdk_wire_version": "0.2.0-alpha"
+  },
+  "lite": {
+    "path": "clients/aisn-mainnet-local.mjs",
+    "runtime_marker": "0.1.0-mn02.0",
+    "sha256": "e402fea6e56ed092bc972f89582c0b4cf81d5b2bc010a498eb17ce63ce71aa96",
+    "size_bytes": 620633,
+    "build_only_lock_sha256": "e83010ee024f305e6a032f42e30d40a83a8c3c117e6570bd1da80f64041682b6",
+    "bundled_vendor_notices": [
+      {
+        "name": "@modelcontextprotocol/core",
+        "version": "2.4.0",
+        "declared_license": "Apache-2.0",
+        "documents": [
+          {
+            "original": "LICENSE",
+            "path": "docs/licenses/0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a.txt",
+            "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+          }
+        ]
+      },
+      {
+        "name": "@modelcontextprotocol/server",
+        "version": "2.4.0",
+        "declared_license": "Apache-2.0",
+        "documents": [
+          {
+            "original": "LICENSE",
+            "path": "docs/licenses/0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a.txt",
+            "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+          }
+        ]
+      },
+      {
+        "name": "zod",
+        "version": "4.6.7",
+        "declared_license": "MIT",
+        "documents": [
+          {
+            "original": "LICENSE",
+            "path": "docs/licenses/3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8.txt",
+            "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+          }
+        ]
+      }
+    ]
+  },
+  "local_connections_pins_sha256": "4568f4b967383a5af8d432df278670c194cf60b88fb00300b719500904ebf5d7",
+  "devnet_lite": {
+    "file": "clients/aisn-lite.mjs",
+    "version": "0.1.2",
+    "sha256": "e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a"
+  },
+  "mainnet_worker": "NOT_INCLUDED",
+  "protected_admission": false
+}

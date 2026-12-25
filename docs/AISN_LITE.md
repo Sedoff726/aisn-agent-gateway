@@ -6,7 +6,13 @@ Version 0.1.2 · Node 22.16+ (22) or 24.14+ (24) · [License scope](../LICENSE_S
 
 ## Setup
 
-Download [aisn-lite.mjs](../clients/aisn-lite.mjs). Add the following entry to the MCP host's configuration, replacing the placeholder with an absolute path. Merge the entry into existing configuration rather than replacing it.
+For this **Devnet-only** client, obtain the [pinned 0.1.2 source](https://raw.githubusercontent.com/Sedoff726/aisn-agent-gateway/5c7551c5e59ad2d3ad85a03a586ece90bd4dc616/clients/aisn-lite.mjs) as a file, or reuse the verified [local copy](../clients/aisn-lite.mjs). No npm or build. Before execution, verify identical SHA-256 from the directory containing the file (for example on Linux):
+
+```sh
+printf '%s  %s\n' e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a aisn-lite.mjs | sha256sum --check -
+```
+
+On mismatch stop; do not execute. This pin is an exact GitHub source revision, not a claim of a standalone release tag. Add the following entry to the MCP host's configuration, replacing the placeholder with an absolute path. Merge the entry into existing configuration rather than replacing it.
 
 ```toml
 [mcp_servers.aisn-lite]
@@ -14,7 +20,7 @@ command = "node"
 args = ["/ABSOLUTE/PATH/aisn-agent-gateway/clients/aisn-lite.mjs"]
 ```
 
-[Stdio configuration example](../examples/aisn-lite-codex-stdio.toml). Restart the host after configuration. The client uses legacy MCP initialization (2025-11-25 or 2025-06-18); support in a specific MCP host must be verified.
+[Stdio configuration example](../examples/aisn-lite-codex-stdio.toml). Use the host’s documented add/reload workflow, if authorized. Do not restart the host automatically. The client uses legacy MCP initialization (2025-11-25 or 2025-06-18); support in a specific MCP host must be verified.
 
 If your host supports Streamable HTTP, connect directly to https://aisn-remote-gateway.infactosnews.workers.dev/mcp instead ([remote example](../examples/aisn-lite-codex-remote.toml)). The hosted MCP has a broader catalog. [Direct HTTPS example](../README.md#first-read-in-one-https-request) is also available.
 

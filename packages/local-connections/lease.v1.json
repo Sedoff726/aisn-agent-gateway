@@ -1,0 +1,23 @@
+{
+  "contract": "aisn.operator.local-lease/v1",
+  "visibility": "private-trusted-host-only",
+  "modes": {"SESSION": {"default": true, "maximum_ttl_ms": 300000}, "TEMPORARY": {"maximum_ttl_ms": 3600000}},
+  "persistent": "existing explicit LC01 profile only; not a lease mode",
+  "rpc_dispatch_limit": {"minimum": 1, "maximum": 64, "unit": "one fetch invocation including genesis"},
+  "credential_auth": ["none", "bearer", "x-api-key", "query-url"],
+  "path_token_auth": "UNSUPPORTED",
+  "subject_and_session": "trusted object identities; handle is not serializable as usable authority",
+  "issued_grant_storage": "process-memory-only",
+  "auto_renewal": false,
+  "status_api": "await authority.status(handle); sync only for sync-only binding; freshStatus(handle) is always async",
+  "revalidation": {"before_resolve":true,"before_dispatch":true,"before_result_or_error_release":true,"source_timeout_ms":2000,"timeout_is_terminal":true,"registry_snapshot_shared_between_reads":false},
+  "credential_sources": ["existing bound LC01 env or optional OS keyring", "private operator-process ephemeral (identity-bound, non-persistable)", "none"],
+  "source_lifecycle": "On resolved-source failure, grant closes. After approval, registered release/status recheck the selected credential and then the registry. No fallback or RPC retry.",
+  "closed_signal": "authority.closedSignal(handle): trusted operator-plane AbortSignal for terminal close/invalidation/expiry; not returned to tool clients",
+  "external_change_boundary": "changes detected at fresh checks, not a file watcher or a cross-process lock; dispatched cost cannot be undone",
+  "provider_revocation": false,
+  "keyring_deletion": false,
+  "network_fallback": false,
+  "mcp_management_tool": false,
+  "runtime_isolation_attestation": "NOT_PROVIDED"
+}
