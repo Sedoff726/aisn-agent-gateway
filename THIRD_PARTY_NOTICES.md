@@ -6,7 +6,7 @@ This distribution contains source and standalone JavaScript clients. Third-party
 
 ## Separate remote deployment toolchain inventory
 
-`packages/remote/package-lock.json` pins 133 external npm package records (Wrangler toolchain). [Remote inventory](docs/licenses/remote-toolchain-inventory.json) records declared lockfile metadata, not verified archive license text or linked/bundled components. Only one name/version matches the older 260-record evidence index; 132 have no exact indexed match. Even that match is not a verification of remote archive bytes. LGPL and mixed expressions are among the declarations; resolve actual applicable obligations before bundling or distributing any toolchain or Worker artifact. No such remote toolchain or Worker artifact is included in this distribution. The original 260-record index and SBOM external component records remain unchanged and do not claim coverage of the remote toolchain.
+`packages/remote/package-lock.json` pins 133 external npm package records (Wrangler toolchain). [Remote inventory](docs/licenses/remote-toolchain-inventory.json) records declared lockfile metadata, not verified archive license text or linked/bundled components. None of these 133 remote records has an exact name/version match in the 260-record evidence index. Remote lock metadata is not verification of remote archive bytes. LGPL and mixed expressions are among the declarations; resolve actual applicable obligations before bundling or distributing any toolchain or Worker artifact. No such remote toolchain or Worker artifact is included in this distribution. The 260-record index and SBOM external component records do not claim coverage of the remote toolchain.
 
 ## Open upstream discrepancies
 

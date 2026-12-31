@@ -12,9 +12,9 @@
   "lite": {
     "path": "clients/aisn-mainnet-local.mjs",
     "runtime_marker": "0.1.0-mn02.0",
-    "sha256": "e402fea6e56ed092bc972f89582c0b4cf81d5b2bc010a498eb17ce63ce71aa96",
-    "size_bytes": 620633,
-    "build_only_lock_sha256": "e83010ee024f305e6a032f42e30d40a83a8c3c117e6570bd1da80f64041682b6",
+    "sha256": "85841927544ce8d04ab648d386414363daed555d5cd2049894c99e0508b1e2e5",
+    "size_bytes": 620686,
+    "build_only_lock_sha256": "7f9704d1cd82c8775031ed3fd8cbaef9a4623076f70c4b7b2bc264ad6a4b5674",
     "bundled_vendor_notices": [
       {
         "name": "@modelcontextprotocol/core",
@@ -54,7 +54,7 @@
       }
     ]
   },
-  "local_connections_pins_sha256": "4568f4b967383a5af8d432df278670c194cf60b88fb00300b719500904ebf5d7",
+  "local_connections_pins_sha256": "d065447108b48fceceaf4ad577ab7aa3996b534326174251ce611885aaf32dcc",
   "devnet_lite": {
     "file": "clients/aisn-lite.mjs",
     "version": "0.1.2",

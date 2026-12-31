@@ -13,7 +13,7 @@ const sha=x=>createHash('sha256').update(x).digest('hex');
 const devSha='e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a';
 const argv=process.argv.slice(2);
 if(argv.length!==1||!['--write','--check'].includes(argv[0]))throw Error('Use --write or --check.');
-assert.equal(version,'0.27.3');
+assert.equal(version,'0.28.1');
 for(const [pkg,pin] of [['typescript','7.0.2'],['@modelcontextprotocol/server','2.4.0'],['@modelcontextprotocol/core','2.4.0'],['zod','4.6.7']]){
   assert.equal(JSON.parse(await readFile(resolve(root,'node_modules',pkg,'package.json'),'utf8')).version,pin);
 }

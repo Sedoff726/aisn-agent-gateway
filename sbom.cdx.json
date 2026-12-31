@@ -4008,11 +4008,11 @@
       "version": "8.14.0"
     },
     {
-      "bom-ref": "pkg:npm/ws@8.23.1",
+      "bom-ref": "pkg:npm/ws@8.23.4",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "86236e8c3cc4fd2d136d413670efb5b105ebddfbda975f1143b8b0429d584ade"
+          "content": "59990f8b4b3109a7ad3ce00796bf5bfc59a87e2897e9d104b799e0517339ac76"
         }
       ],
       "licenses": [
@@ -4033,7 +4033,7 @@
         },
         {
           "name": "aisn:archive-sha256",
-          "value": "86236e8c3cc4fd2d136d413670efb5b105ebddfbda975f1143b8b0429d584ade"
+          "value": "59990f8b4b3109a7ad3ce00796bf5bfc59a87e2897e9d104b799e0517339ac76"
         },
         {
           "name": "aisn:lock-path",
@@ -4048,9 +4048,9 @@
           "value": "false"
         }
       ],
-      "purl": "pkg:npm/ws@8.23.1",
+      "purl": "pkg:npm/ws@8.23.4",
       "type": "library",
-      "version": "8.23.1"
+      "version": "8.23.4"
     },
     {
       "bom-ref": "pkg:cargo/allocator-api2@0.2.22",

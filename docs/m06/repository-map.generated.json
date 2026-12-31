@@ -1049,7 +1049,7 @@
     },
     {
       "path": "tests/broker.test.mjs",
-      "sha256": "2c43d67f0de8b8b0ba0c9eaef8e4f7df25b1e89692f72579ebab5bbcc9bdaf3b"
+      "sha256": "0856f4f05e470d824e9c88d42a98bcfc6e39445efe3ce939521b8c051a5b0395"
     },
     {
       "path": "tests/core-result-binding.test.mjs",
@@ -1057,7 +1057,7 @@
     },
     {
       "path": "tests/journal.test.mjs",
-      "sha256": "0b937c020d08941a06a53c556f0f35807910d5a81db60d0a7842b09c5db1575e"
+      "sha256": "13283896e7e26912859386e246ddc0ef31c5c17d657493c3400050be9629d00d"
     },
     {
       "path": "tests/m08-integration.test.mjs",
@@ -1177,7 +1177,7 @@
       },
       {
         "path": "THIRD_PARTY_NOTICES.md",
-        "sha256": "5f1d6ff35d651120dfb356b458557d15100365adaa4c30e1e7c20b0e934ec98b"
+        "sha256": "384e20d53a4afe98761e19f97d3956433cc1cf1b0295b78050644750eb954a2f"
       }
     ],
     "assessment": "LOCK_METADATA_ONLY"

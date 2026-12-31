@@ -3,7 +3,7 @@
   "files": {
     "aisn": "bb5a034967aedafab3c3b9f5c7fc52642c54a4518558610a1b53a05cdd4bce06",
     "clients/src/mn02-entry.mjs": "0e35b098006fe01b2b4279899378bf956b53e8b32482e714633f34bc14370baf",
-    "clients/aisn-mainnet-local.mjs": "e402fea6e56ed092bc972f89582c0b4cf81d5b2bc010a498eb17ce63ce71aa96",
+    "clients/aisn-mainnet-local.mjs": "85841927544ce8d04ab648d386414363daed555d5cd2049894c99e0508b1e2e5",
     "packages/cli/mainnet-local.mjs": "04a27edb3ac945e18eecde1eda7f3b9be24e600e06a1ce6de56e568ffa8f5f36",
     "packages/transport/mainnet-local-surface.mjs": "7f89db6aaaa77816d06186cc37b3f216dec9a282a67350a8d334ee47f61fcca7",
     "packages/sdk/package.json": "34f4a0f31428bb4c5b7de3b00e9902e2fa2828c4c963b22a33f2269a279d2883",
@@ -25,7 +25,7 @@
     "scripts/ac05-operator-list.mjs": "4d6257433553f341bf2f09a7bbd08a5e8c9d888409202fd1761cf99311d3d11a",
     "manifests/local-connections.v1.json": "c436fde7c5bbba2512381418313665181781725e31b6202874641c5d3ad63bd1",
     "package-lock.json": "1cba64c3a48eea481a580be1f57e5c1124b25299b8f9ca19f0786e76229c4a13",
-    "scripts/mn02-bundler/package-lock.json": "e83010ee024f305e6a032f42e30d40a83a8c3c117e6570bd1da80f64041682b6",
+    "scripts/mn02-bundler/package-lock.json": "7f9704d1cd82c8775031ed3fd8cbaef9a4623076f70c4b7b2bc264ad6a4b5674",
     "scripts/check-local-connections.mjs": "cc1d1d0a83ce79a89f0b24b8f925e49f1b7382f1ac874d7573908135c4ade233",
     "clients/aisn-lite.mjs": "e76c1488f35d6af6bb921d4dcb1c23e778d24c1ce57013106392ed2d90fd5e4a"
   },
