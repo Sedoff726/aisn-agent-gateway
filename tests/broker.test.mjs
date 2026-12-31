@@ -383,8 +383,8 @@ test("T3.1-09 preserved synthetic Inspector, local record and public discovery",
 test("T3.1-10 pinned legacy lockfiles and AMS registry remain in the acceptance suite", () => {
   for (const [path, sha] of [
     ["package-lock.json", "1cba64c3a48eea481a580be1f57e5c1124b25299b8f9ca19f0786e76229c4a13"],
-    ["program/local-tests/package-lock.json", "a28d85c7c4f62b22d913072ceedb2dbdd797d72fcbb7aca9f8d8ea8f179fb357"],
-    ["packages/remote/package-lock.json", "5b72398c06778d251b7fb88bae2529419fca6fbd1a4ae25abe333d8b292a5383"],
+    ["program/local-tests/package-lock.json", "5d20827232ed3c0cd7016ec9ac34b70ba0d0947098e07b86520aadcd9db81536"],
+    ["packages/remote/package-lock.json", "5ed90b1b09aeeba316abe0ce165e153bde420aaa23a2c5126fdc2ea45723c01b"],
   ]) assert.equal(digest(readFileSync(new URL("../" + path, import.meta.url))), sha);
   const catalog = JSON.parse(readFileSync(new URL("../schema/response.envelope.json", import.meta.url)));
   assert.equal(catalog.properties.operation.enum.length, 7);

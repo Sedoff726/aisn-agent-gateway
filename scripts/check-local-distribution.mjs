@@ -15,7 +15,7 @@ assert.equal(json('server.json').version,'0.2.0-alpha');
 assert.equal(sha('clients/aisn-lite.mjs'),dist.devnet_lite.sha256);
 const bundle=raw('clients/aisn-mainnet-local.mjs');
 const buildOnly=json('scripts/mn02-bundler/package-lock.json');
-assert.equal(buildOnly.packages['node_modules/esbuild'].version,'0.27.3');
+assert.equal(buildOnly.packages['node_modules/esbuild'].version,'0.28.1');
 const licenses=json('docs/licenses/index.json').components;
 const contributing=['@modelcontextprotocol/core','@modelcontextprotocol/server','zod'];
 const vendor=contributing.map(name=>{

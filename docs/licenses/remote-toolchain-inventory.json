@@ -1305,12 +1305,12 @@
     {
       "declared_license": "MIT",
       "dev": true,
-      "indexed_name_version_match": "archive_documents_present",
+      "indexed_name_version_match": null,
       "name": "ws",
       "optional": false,
       "path": "node_modules/ws",
       "review_status": "LOCK_METADATA_ONLY",
-      "version": "8.23.1"
+      "version": "8.23.2"
     },
     {
       "declared_license": "MIT",
@@ -1334,5 +1334,5 @@
     }
   ],
   "scope": "metadata only; not verified license documents or actual distribution",
-  "sha256": "5b72398c06778d251b7fb88bae2529419fca6fbd1a4ae25abe333d8b292a5383"
+  "sha256": "5ed90b1b09aeeba316abe0ce165e153bde420aaa23a2c5126fdc2ea45723c01b"
 }
